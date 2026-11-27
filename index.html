@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>محرك القرارات للأمن السيبراني</title>
 <meta name="description" content="Cybersecurity Decision Engine — Rational Cybersecurity for Business · محرك القرارات للأمن السيبراني">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%233b6cf6'/%3E%3Cstop offset='.55' stop-color='%237c5cff'/%3E%3Cstop offset='1' stop-color='%2322d3ee'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12l16 8v12c0 10-6.8 17.2-16 20-9.2-2.8-16-10-16-20V20z' fill='none' stroke='white' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M25 33l5 5 9-10' fill='none' stroke='white' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0a0f1c">
+<meta property="og:title" content="محرك القرارات للأمن السيبراني · Cybersecurity Decision Engine">
+<meta property="og:description" content="حوّل أي مشكلة أمنية إلى أرقام مالية وقرار وخطة عمل — Open FAIR · Monte Carlo · NIST CSF · RACI">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://atherbilal70-sketch.github.io/cyber-decision-engine/docs/preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
@@ -222,34 +228,197 @@ footer.site{margin-top:28px;border-top:1px solid var(--line);padding:18px 10px 6
 footer.site .credit{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,rgba(59,108,246,.15),rgba(34,211,238,.1));border:1px solid var(--line2);border-radius:999px;padding:8px 18px;font-size:13.5px;font-weight:600}
 footer.site .credit b{color:#a9c1ff}
 footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
+
+/* ================= v3 premium layer ================= */
+:root{--glass:rgba(16,24,44,.72);--grad:linear-gradient(135deg,#3b6cf6 0%,#7c5cff 55%,#22d3ee 100%);--gold:#f5c66b}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background-image:linear-gradient(rgba(124,140,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(124,140,255,.045) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 72%);mask-image:radial-gradient(ellipse at 50% 0%,#000 25%,transparent 72%)}
+.aurora{position:fixed;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(38% 32% at 18% 8%,rgba(124,92,255,.20),transparent 70%),radial-gradient(34% 30% at 86% 12%,rgba(34,211,238,.13),transparent 70%),radial-gradient(40% 40% at 60% 100%,rgba(59,108,246,.13),transparent 70%);filter:blur(24px);animation:aur 24s ease-in-out infinite alternate}
+@keyframes aur{to{transform:translate3d(3%,2%,0) scale(1.06)}}
+.wrap{position:relative;z-index:1}
+header.top{background:var(--glass);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(124,140,255,.2);border-radius:18px;padding:12px 14px;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.05)}
+.logo{background:var(--grad);box-shadow:0 8px 26px rgba(91,140,255,.5)}
+.ttl h1{background:linear-gradient(90deg,#fff 0%,#cfdcff 55%,#a5ecf7 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:linear-gradient(135deg,rgba(245,198,107,.2),rgba(245,198,107,.06));border:1px solid rgba(245,198,107,.45);color:var(--gold);vertical-align:middle;margin-inline-start:6px;-webkit-text-fill-color:var(--gold)}
+@media(max-width:1640px){.ttl p{display:none}}
+@media(max-width:560px){.bigk{grid-template-columns:1fr}}
+#ovPf table{min-width:620px}
+@media(max-width:1520px){#aiStat{display:none}}
+.btn .ico{width:16px;height:16px}
+.btn.icon{padding:9px 11px}
+.btn.pri{background:var(--grad);background-size:200% 200%;animation:shine 7s ease infinite}
+@keyframes shine{50%{background-position:100% 50%}}
+.btn.ghost{background:transparent}
+.btn.gold{background:linear-gradient(135deg,rgba(245,198,107,.18),rgba(245,198,107,.05));border-color:rgba(245,198,107,.45);color:#fde7b0}
+.btn.danger{border-color:rgba(240,82,82,.5);color:#fecaca}
+.card{background:linear-gradient(180deg,rgba(22,31,56,.86),rgba(13,20,38,.86));backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(124,140,255,.13);transition:border-color .2s,box-shadow .2s}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,rgba(124,140,255,.38),transparent 32%,transparent 68%,rgba(34,211,238,.2));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.card{position:relative}
+.card:hover{border-color:rgba(124,140,255,.26);box-shadow:0 16px 44px rgba(0,0,0,.45)}
+.card h3 .ic{background:linear-gradient(135deg,rgba(91,140,255,.28),rgba(124,92,255,.16));color:#c3d3ff;box-shadow:inset 0 0 0 1px rgba(124,140,255,.32)}
+.ic .ico{width:15px;height:15px}
+svg.ico{display:inline-block;vertical-align:middle;flex:none;width:16px;height:16px}
+.pf-empty svg.ico{width:28px;height:28px;opacity:.6}
+.kpi{background:linear-gradient(180deg,rgba(15,22,41,.92),rgba(10,15,28,.92))}
+nav.tabs{background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-color:rgba(124,140,255,.18)}
+nav.tabs a .n{width:26px;height:26px;border-radius:8px}
+nav.tabs a .n .ico{width:14px;height:14px}
+nav.tabs a.act{background:linear-gradient(135deg,rgba(59,108,246,.28),rgba(124,92,255,.16));box-shadow:inset 0 0 0 1px rgba(124,140,255,.45),0 6px 22px rgba(59,108,246,.22)}
+nav.tabs a.act .n{background:var(--grad);color:#fff}
+.oi .ico{width:17px;height:17px}
+/* overview */
+.hero{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+@media(max-width:960px){.hero{grid-template-columns:1fr}}
+.hero-main{padding:22px;overflow:hidden}
+.hero-main::after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(124,92,255,.22),transparent 65%);pointer-events:none}
+.eyebrow{font-size:11.5px;letter-spacing:.08em;color:var(--ac2);font-weight:700;text-transform:uppercase}
+.hero h2{font-size:25px;margin:6px 0 10px;line-height:1.35;font-weight:700}
+.decision{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:14px;margin:14px 0 10px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 22%,transparent),rgba(10,15,28,.4));border:1px solid color-mix(in srgb,var(--c) 55%,transparent)}
+.decision .di{width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:var(--c);color:#fff;box-shadow:0 8px 24px color-mix(in srgb,var(--c) 45%,transparent);flex:none}
+.decision .di .ico{width:22px;height:22px}
+.decision .dv{font-size:21px;font-weight:700}
+.narr{color:#c9d2e6;font-size:13.5px;line-height:1.9;margin:0 0 14px}
+.gauge-wrap{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%}
+.gauge-cap{font-size:12px;color:var(--mu);text-align:center;margin-top:4px}
+.bigk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+@media(max-width:960px){.bigk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.bk{padding:16px 18px;display:flex;align-items:center;gap:14px}
+.bk .bi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
+.bk .bi .ico{width:20px;height:20px}
+.bk .l{font-size:12px;color:var(--mu)}
+.bk .v{font-size:24px;font-weight:700;direction:ltr;letter-spacing:-.3px}
+[dir=rtl] .bk .v{text-align:right}
+.bk .h{font-size:11.5px;color:var(--mu2)}
+.ring{position:relative;width:58px;height:58px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:15px}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative}
+.stepper::before{content:"";position:absolute;top:19px;inset-inline:10%;height:2px;background:linear-gradient(90deg,rgba(124,140,255,.15),rgba(124,140,255,.5),rgba(124,140,255,.15))}
+.step{position:relative;text-align:center;text-decoration:none;color:var(--tx);padding:0 4px}
+.step .bul{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;margin:0 auto 8px;background:var(--bg2);border:2px solid var(--line2);color:var(--mu);transition:.2s;position:relative;z-index:1}
+.step .bul .ico{width:17px;height:17px}
+.step.done .bul{background:var(--grad);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(91,140,255,.45)}
+.step:hover .bul{transform:translateY(-2px)}
+.step b{display:block;font-size:12.5px}
+.step span{font-size:11px;color:var(--mu)}
+@media(max-width:640px){.step span{display:none}.step b{font-size:11px}}
+.pf-empty{text-align:center;padding:26px 10px;color:var(--mu);border:1px dashed var(--line2);border-radius:12px}
+.pf-tot{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:640px){.pf-tot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pf-tot div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.pf-tot b{display:block;direction:ltr;font-size:16px}
+[dir=rtl] .pf-tot b{text-align:right}
+.pf-tot span{font-size:11px;color:var(--mu)}
+.tools{display:grid;gap:8px}
+.tools .btn{justify-content:flex-start;width:100%}
+.insight{margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(91,140,255,.08);border:1px solid rgba(91,140,255,.25);font-size:12.5px;color:#cfdcff}
+/* report */
+#reportView{position:fixed;inset:0;z-index:130;background:rgba(5,8,16,.82);display:none;overflow:auto;padding:16px}
+#reportView.on{display:block}
+.rpt-bar{position:sticky;top:0;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0 auto 12px;z-index:2;padding:8px;background:rgba(14,21,39,.92);border:1px solid var(--line2);border-radius:12px;max-width:900px}
+@media print{
+ body *{visibility:hidden!important}
+ #reportView,#reportView *{visibility:visible!important}
+ #reportView{position:absolute;inset:0;background:#fff;padding:0;overflow:visible}
+ .rpt-bar{display:none!important}
+ .rpt{box-shadow:none!important;max-width:none!important;margin:0!important;border-radius:0!important}
+ @page{size:A4;margin:12mm}
+}
+/* tour + splash */
+.tour .bx{max-width:540px;text-align:center}
+.slide-ic{width:68px;height:68px;border-radius:20px;background:var(--grad);display:grid;place-items:center;margin:6px auto 14px;box-shadow:0 12px 30px rgba(91,140,255,.45);color:#fff}
+.slide-ic .ico{width:30px;height:30px}
+.tour h3{font-size:19px;margin:0 0 8px}
+.tour p{color:#c9d2e6;font-size:13.5px;line-height:1.9;margin:0}
+.dots{display:flex;gap:6px;justify-content:center;margin:16px 0}
+.dots i{width:7px;height:7px;border-radius:9px;background:var(--line2);transition:.25s}
+.dots i.on{width:24px;background:var(--ac)}
+#splash{position:fixed;inset:0;z-index:300;display:grid;place-items:center;background:radial-gradient(60% 50% at 50% 40%,#131c38,#0a0f1c);transition:opacity .55s ease,visibility .55s}
+#splash.off{opacity:0;visibility:hidden}
+#splash .in{text-align:center}
+#splash .logo{width:72px;height:72px;border-radius:20px;margin:0 auto 16px;animation:pop 1.2s ease infinite alternate}
+#splash .logo svg{width:38px;height:38px}
+@keyframes pop{to{transform:scale(1.06);box-shadow:0 12px 44px rgba(124,92,255,.6)}}
+#splash .t{font-weight:700;font-size:17px}
+#splash .t2{color:var(--mu);font-size:12.5px;margin-top:2px}
+#splash .bar2{width:180px;height:3px;border-radius:9px;background:var(--line);margin:16px auto 0;overflow:hidden}
+#splash .bar2 i{display:block;height:100%;width:40%;background:var(--grad);animation:load 1s ease-in-out infinite}
+@keyframes load{from{transform:translateX(-120%)}to{transform:translateX(280%)}}
+footer.site .links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:10px;font-size:12px}
+footer.site .links a{color:var(--mu);text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+footer.site .links a:hover{color:var(--tx)}
+footer.site .credit{background:linear-gradient(135deg,rgba(245,198,107,.14),rgba(124,92,255,.12));border-color:rgba(245,198,107,.4);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.reveal{animation:rise .45s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<div class="aurora"></div>
+<div id="splash"><div class="in"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div><div class="t">محرك القرارات للأمن السيبراني</div><div class="t2">Cybersecurity Decision Engine</div><div class="bar2"><i></i></div></div></div>
 <div class="wrap">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-  <div class="ttl"><h1 data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
+  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v3.0</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
   <div class="sp"></div>
   <div class="status"><span class="dot" id="aiDot"></span><span id="aiStat"></span></div>
   <div class="langsw" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="en">English</button></div>
-  <button class="btn" id="btnSettings">⚙️<span class="hide-sm" data-en="AI">الذكاء الاصطناعي</span></button>
-  <button class="btn pri" id="btnAnalyze"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg><span data-en="Analyze scenario">تحليل السيناريو</span></button>
+  <button class="btn icon" id="btnHelp" aria-label="Guide"><span data-i="help"></span></button>
+  <button class="btn" id="btnSettings"><span data-i="gear"></span><span class="hide-sm" data-en="AI">الذكاء الاصطناعي</span></button>
+  <button class="btn gold" id="btnReport"><span data-i="printer"></span><span class="hide-sm" data-en="Executive report">التقرير التنفيذي</span></button>
+  <button class="btn pri" id="btnAnalyze"><span data-i="zap"></span><span data-en="Analyze scenario">تحليل السيناريو</span></button>
 </header>
 
 <nav class="tabs" id="tabs">
-  <a href="#calibrate" data-t="calibrate"><span class="n">1</span><span data-en="Calibration & Governance">معايرة المؤسسة والحوكمة</span></a>
-  <a href="#triage" data-t="triage"><span class="n">2</span><span data-en="Scenario & ARM Triage">السيناريو والفرز ARM</span></a>
-  <a href="#fair" data-t="fair"><span class="n">3</span><span data-en="Open FAIR & Ledger">حاسبة Open FAIR والدفتر</span></a>
-  <a href="#treat" data-t="treat"><span class="n">4</span><span data-en="Treatment, Controls & RACI">المعالجة والضوابط و RACI</span></a>
-  <a href="#plan" data-t="plan"><span class="n">5</span><span data-en="Policy, Culture & 90 Days">السياسات والثقافة و 90 يوماً</span></a>
+  <a href="#overview" data-t="overview"><span class="n" data-i="dash"></span><span data-en="Executive dashboard">لوحة القيادة</span></a>
+  <a href="#calibrate" data-t="calibrate"><span class="n" data-i="building"></span><span data-en="Calibration & Governance">معايرة المؤسسة والحوكمة</span></a>
+  <a href="#triage" data-t="triage"><span class="n" data-i="funnel"></span><span data-en="Scenario & ARM Triage">السيناريو والفرز ARM</span></a>
+  <a href="#fair" data-t="fair"><span class="n" data-i="calc"></span><span data-en="Open FAIR & Ledger">حاسبة Open FAIR والدفتر</span></a>
+  <a href="#treat" data-t="treat"><span class="n" data-i="shield"></span><span data-en="Treatment, Controls & RACI">المعالجة والضوابط و RACI</span></a>
+  <a href="#plan" data-t="plan"><span class="n" data-i="cal"></span><span data-en="Policy, Culture & 90 Days">السياسات والثقافة و 90 يوماً</span></a>
 </nav>
+
+<!-- ============ TAB 0: OVERVIEW ============ -->
+<section class="tab" id="t-overview">
+  <div class="hero">
+    <div class="card hero-main reveal" id="ovHero"></div>
+    <div class="card reveal">
+      <h3><span class="ic" data-i="gauge"></span><span data-en="Residual risk vs appetite">الخطر المتبقي مقابل الشهية</span></h3>
+      <div class="gauge-wrap" id="ovGauge"></div>
+    </div>
+  </div>
+  <div class="bigk" id="ovKpi"></div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3><span class="ic" data-i="route"></span><span data-en="Decision workflow">مسار القرار</span><span class="tag end" id="ovStepTag"></span></h3>
+    <div class="stepper" id="ovSteps"></div>
+  </div>
+  <div class="grid g3" style="margin-top:14px">
+    <div class="card s2 reveal">
+      <h3><span class="ic" data-i="brief"></span><span data-en="Risk portfolio">محفظة المخاطر</span><button class="btn sm end" id="btnPfSave"><span data-i="plus"></span><span data-en="Save current scenario">حفظ السيناريو الحالي</span></button></h3>
+      <div class="sub" data-en="Save each analyzed scenario to compare them and see the organization's total risk picture.">احفظ كل سيناريو تحلله لتقارن بينها وترى الصورة الكلية لمخاطر المؤسسة.</div>
+      <div id="ovPf"></div>
+    </div>
+    <div class="card reveal">
+      <h3><span class="ic" data-i="folder"></span><span data-en="Project tools">أدوات المشروع</span></h3>
+      <div class="tools">
+        <button class="btn gold" id="btnReport2"><span data-i="printer"></span><span data-en="Executive report (PDF / HTML)">التقرير التنفيذي (PDF / HTML)</span></button>
+        <button class="btn" id="btnExport"><span data-i="download"></span><span data-en="Export project (JSON)">تصدير المشروع (JSON)</span></button>
+        <button class="btn" id="btnImport"><span data-i="upload"></span><span data-en="Import project">استيراد مشروع</span></button>
+        <button class="btn" id="btnTour"><span data-i="help"></span><span data-en="Welcome tour">الجولة التعريفية</span></button>
+        <button class="btn danger" id="btnNew"><span data-i="trash"></span><span id="btnNewT"></span></button>
+        <input type="file" id="fileIn" accept=".json,application/json" hidden>
+      </div>
+      <div class="small muted" style="margin-top:10px" data-en="Your work is saved automatically in this browser. Export it to move it to another device or share it.">يُحفظ عملك تلقائياً في هذا المتصفح. صدّره لنقله إلى جهاز آخر أو مشاركته.</div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ TAB 1 ============ -->
 <section class="tab" id="t-calibrate">
   <div class="grid g4" id="k1"></div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">🏢</span><span data-en="Organization profile">ملف المؤسسة</span></h3>
+      <h3><span class="ic" data-i="building"></span><span data-en="Organization profile">ملف المؤسسة</span></h3>
       <label class="f"><span data-en="Organization name">اسم المؤسسة</span><input type="text" data-k="org.name"></label>
       <label class="f"><span data-en="Organization size (annual revenue)">حجم المؤسسة (الإيرادات السنوية)</span>
         <div class="seg" data-seg="org.size"><button data-v="small" data-en="Small &lt; $200M">صغيرة &lt; 200M$</button><button data-v="medium" data-en="Medium $200M–2B">متوسطة 200M–2B$</button><button data-v="large" data-en="Large &gt; $2B">كبيرة &gt; 2B$</button></div></label>
@@ -265,7 +434,7 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
       <label class="chk"><input type="checkbox" data-k="org.critical"><span data-en="Owns national / critical industrial assets (OT/ICS)">تملك أصولاً وطنية / بنية تحتية صناعية حرجة (OT/ICS)</span></label>
     </div>
     <div class="card">
-      <h3><span class="ic">⚙️</span><span data-en="Operating context & maturity">السياق التشغيلي والنضج</span></h3>
+      <h3><span class="ic" data-i="gear"></span><span data-en="Operating context & maturity">السياق التشغيلي والنضج</span></h3>
       <label class="f"><span data-en="Infrastructure complexity">تعقيد البنية التحتية</span><div class="seg" data-seg="org.complexity"><button data-v="low" data-en="Low">منخفض</button><button data-v="medium" data-en="Medium">متوسط</button><button data-v="high" data-en="High">عالٍ</button></div></label>
       <label class="f"><span data-en="Security pressure (threats & regulators)">مستوى الضغط الأمني (التهديدات والرقابة)</span><div class="seg" data-seg="org.pressure"><button data-v="low" data-en="Low">منخفض</button><button data-v="medium" data-en="Medium">متوسط</button><button data-v="high" data-en="High">عالٍ</button></div></label>
       <div class="hr"></div>
@@ -277,25 +446,25 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
       <label class="f"><span data-en="Risk appetite: max acceptable annual loss per scenario ($)">شهية المخاطر: أقصى خسارة سنوية مقبولة لسيناريو واحد ($)</span><input type="number" step="10000" data-k="org.appetite"></label>
     </div>
     <div class="card">
-      <h3><span class="ic">🕸️</span><span data-en="Maturity radar">رادار النضج</span></h3>
+      <h3><span class="ic" data-i="radar"></span><span data-en="Maturity radar">رادار النضج</span></h3>
       <div class="chartbox sm"><canvas id="cRadar"></canvas></div>
       <div class="small muted" style="margin-top:6px" data-en="Suggested 12-month target: +0.5 to +1.0 on each dimension, focusing on the weakest.">الهدف المقترح خلال 12 شهراً: +0.5 إلى +1.0 على كل محور، مع التركيز على المحور الأضعف.</div>
     </div>
   </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">🌳</span><span data-en="Governance model decision tree">شجرة قرار نموذج الحوكمة</span><span class="tag b end" id="govTag"></span></h3>
+      <h3><span class="ic" data-i="branch"></span><span data-en="Governance model decision tree">شجرة قرار نموذج الحوكمة</span><span class="tag b end" id="govTag"></span></h3>
       <div id="govTree"></div>
       <div id="govNote" class="small" style="margin-top:8px;color:#c5cde0"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">⚖️</span><span data-en="Automatic compliance map">خريطة الامتثال التلقائية</span></h3>
+      <h3><span class="ic" data-i="scale"></span><span data-en="Automatic compliance map">خريطة الامتثال التلقائية</span></h3>
       <div class="sub" data-en="Derived from sector, geography, listing status and asset type.">مستنتجة من القطاع والنطاق الجغرافي والإدراج وطبيعة الأصول.</div>
       <div id="compl"></div>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">📊</span><span data-en="Pareto analysis of the six priorities (80/20) — calibrated for you">تحليل باريتو للأولويات الست (80/20) — مُعايَر لمؤسستك</span></h3>
+    <h3><span class="ic" data-i="bars"></span><span data-en="Pareto analysis of the six priorities (80/20) — calibrated for you">تحليل باريتو للأولويات الست (80/20) — مُعايَر لمؤسستك</span></h3>
     <div class="sub" data-en="The priorities are not a fixed ordered list; the engine re-weights them by size, complexity, security pressure and maturity. Bars inside the 80% line are your focus scope.">الأولويات ليست قائمة مرتبة ثابتة؛ يعيد النظام وزنها وفق الحجم والتعقيد والضغط الأمني والنضج. الأعمدة الواقعة ضمن خط 80% هي نطاق التركيز.</div>
     <div class="chartbox"><canvas id="cPareto"></canvas></div>
   </div>
@@ -306,7 +475,7 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
   <div class="aibox" id="aiSummary"></div>
   <div class="grid g3">
     <div class="card s2">
-      <h3><span class="ic">📝</span><span data-en="Scenario description">وصف السيناريو</span><span class="tag b end" id="scTypeTag"></span></h3>
+      <h3><span class="ic" data-i="file"></span><span data-en="Scenario description">وصف السيناريو</span><span class="tag b end" id="scTypeTag"></span></h3>
       <div class="row" style="margin-bottom:8px"><select id="preset" style="max-width:360px"></select></div>
       <textarea data-k="scen.text" id="scText"></textarea>
       <div class="row" style="margin-top:10px">
@@ -315,18 +484,18 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
       </div>
     </div>
     <div class="card">
-      <h3><span class="ic">🔻</span><span data-en="Agile triage funnel">قمع الفرز الرشيق</span></h3>
+      <h3><span class="ic" data-i="funnel"></span><span data-en="Agile triage funnel">قمع الفرز الرشيق</span></h3>
       <div class="funnel" id="funnel"></div>
       <div class="small muted" style="margin-top:8px" data-en="Standard operating procedures filter ~90% of issues; only those exceeding the time window or risk appetite are escalated to quantitative analysis.">إجراءات التشغيل القياسية تصفّي نحو 90% من المشكلات؛ لا يُصعَّد للتحليل الكمي إلا ما يتجاوز النافذة الزمنية أو شهية المخاطر.</div>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">🧭</span><span data-en="Business context analysis (PESTLE)">تحليل السياق التجاري PESTLE</span></h3>
+    <h3><span class="ic" data-i="compass"></span><span data-en="Business context analysis (PESTLE)">تحليل السياق التجاري PESTLE</span></h3>
     <div class="pestle" id="pestle"></div>
   </div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">🗂️</span><span data-en="Asset Risk Profile (ARP) — in minutes">ملف مخاطر الأصل (ARP) — في دقائق</span></h3>
+      <h3><span class="ic" data-i="folder"></span><span data-en="Asset Risk Profile (ARP) — in minutes">ملف مخاطر الأصل (ARP) — في دقائق</span></h3>
       <label class="f"><span data-en="Asset / system name">اسم الأصل / النظام</span><input type="text" data-k="asset.name"></label>
       <label class="f"><span data-en="Data classification">تصنيف البيانات</span><select data-k="asset.cls"><option value="0" data-en="Public">عامة</option><option value="1" data-en="Internal">داخلية</option><option value="2" data-en="Confidential">سرية</option><option value="3" data-en="Restricted / regulated">مقيدة / منظمة</option></select></label>
       <label class="f"><span data-en="Business criticality">الأهمية للأعمال</span><select data-k="asset.crit"><option value="1" data-en="Supporting">داعمة</option><option value="2" data-en="Important">مهمة</option><option value="3" data-en="Vital to a revenue process">حيوية لعملية مدرة للدخل</option><option value="4" data-en="Mission / safety critical">حرجة للمهمة / سلامة</option></select></label>
@@ -340,14 +509,14 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
       <div id="arpOut" style="margin-top:8px"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">⏱️</span><span data-en="Remediation time window matrix (CHML)">مصفوفة نافذة المعالجة (CHML)</span></h3>
+      <h3><span class="ic" data-i="clock"></span><span data-en="Remediation time window matrix (CHML)">مصفوفة نافذة المعالجة (CHML)</span></h3>
       <label class="f"><span data-en="Issue severity">شدة المشكلة</span><div class="seg" data-seg="scen.sev"><button data-v="C" data-en="Critical">حرج</button><button data-v="H" data-en="High">عالٍ</button><button data-v="M" data-en="Medium">متوسط</button><button data-v="L" data-en="Low">منخفض</button></div></label>
       <div class="tw"><table class="rmx" id="rmx"></table></div>
       <label class="f" style="margin-top:10px"><span data-en="Estimated days to close via SOP">الزمن المقدّر للإغلاق عبر SOP (أيام)</span><input type="number" data-k="scen.sopDays"></label>
       <div id="sopVerdict"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">✅</span><span data-en="Lightweight Binary Risk Assessment (BRA)">التقييم الخفيف الثنائي (BRA)</span><span class="tag end" id="braTag"></span></h3>
+      <h3><span class="ic" data-i="check"></span><span data-en="Lightweight Binary Risk Assessment (BRA)">التقييم الخفيف الثنائي (BRA)</span><span class="tag end" id="braTag"></span></h3>
       <div class="bra" id="bra"></div>
       <div id="braOut" style="margin-top:10px"></div>
     </div>
@@ -359,7 +528,7 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
   <div class="grid g5" id="k3"></div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">🎯</span><span data-en="Open FAIR inputs (ISO 31000)">مدخلات Open FAIR (ISO 31000)</span></h3>
+      <h3><span class="ic" data-i="target"></span><span data-en="Open FAIR inputs (ISO 31000)">مدخلات Open FAIR (ISO 31000)</span></h3>
       <div class="sub" data-en="Three-point estimates (min · most likely · max), PERT distribution. Risk = loss event frequency × loss magnitude.">قيم ثلاثية (أدنى · الأرجح · أقصى) بتوزيع PERT. الخطر = تردد حدث الخسارة × حجم الخسارة.</div>
       <div class="fair3"><span></span><span class="h" data-en="Min">أدنى</span><span class="h" data-en="Likely">الأرجح</span><span class="h" data-en="Max">أقصى</span></div>
       <div class="fair3"><b data-en="Threat event frequency TEF (/yr)">تردد حدث التهديد TEF (سنوياً)</b><input type="number" step="0.1" data-k="fair.tef.0"><input type="number" step="0.1" data-k="fair.tef.1"><input type="number" step="0.1" data-k="fair.tef.2"></div>
@@ -375,7 +544,7 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
       <div class="small muted" id="fairNote" style="margin-top:8px"></div>
     </div>
     <div class="card s2">
-      <h3><span class="ic">📉</span><span data-en="Loss Exceedance Curve (LEC) — inherent vs residual">منحنى تجاوز الخسارة (LEC) — الكامن مقابل المتبقي</span></h3>
+      <h3><span class="ic" data-i="trend"></span><span data-en="Loss Exceedance Curve (LEC) — inherent vs residual">منحنى تجاوز الخسارة (LEC) — الكامن مقابل المتبقي</span></h3>
       <div class="chartbox"><canvas id="cLEC"></canvas></div>
       <div class="legend"><span><i style="background:var(--rd)"></i><span data-en="Inherent risk">الخطر الكامن</span></span><span><i style="background:var(--gr)"></i><span data-en="Residual risk after selected controls">الخطر المتبقي بعد الضوابط المختارة</span></span><span><i style="background:var(--am)"></i><span data-en="Risk appetite">شهية المخاطر</span></span></div>
       <div class="hr"></div>
@@ -387,32 +556,38 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
   </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">📒</span><span data-en="Risk ledger (annual)">دفتر الأستاذ للمخاطر (سنوي)</span></h3>
+      <h3><span class="ic" data-i="book"></span><span data-en="Risk ledger (annual)">دفتر الأستاذ للمخاطر (سنوي)</span></h3>
       <div class="ledger" id="ledger"></div>
       <div class="net" id="net"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">🧮</span><span data-en="Model breakdown">تفكيك النموذج</span></h3>
+      <h3><span class="ic" data-i="calc"></span><span data-en="Model breakdown">تفكيك النموذج</span></h3>
       <div class="tw"><table id="fairTbl"></table></div>
       <div class="small muted" style="margin-top:8px" data-en="Controls selected in tab 4 automatically adjust the residual model (lower TEF, higher RS, lower loss magnitude).">تعدّل الضوابط المختارة في التبويب الرابع معاملات النموذج المتبقي تلقائياً (خفض TEF، رفع RS، خفض حجم الخسارة).</div>
     </div>
+  </div>
+  <div class="card" style="margin-top:14px">
+    <h3><span class="ic" data-i="activity"></span><span data-en="Sensitivity analysis — what drives residual risk?">تحليل الحساسية — ما الذي يحرّك الخطر المتبقي؟</span></h3>
+    <div class="sub" data-en="Each input is moved down and up while the others stay fixed. The longest bars are where better data or stronger controls pay off most.">يُحرَّك كل مُدخل للأدنى وللأعلى مع تثبيت البقية. الأعمدة الأطول هي حيث تكون البيانات الأدق أو الضوابط الأقوى أكثر جدوى.</div>
+    <div class="chartbox"><canvas id="cSens"></canvas></div>
+    <div class="insight" id="sensNote"></div>
   </div>
 </section>
 
 <!-- ============ TAB 4 ============ -->
 <section class="tab" id="t-treat">
   <div class="card">
-    <h3><span class="ic">🧩</span><span data-en="The four treatment options">خيارات المعالجة الأربعة</span><span class="tag ai-badge end" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.4);color:#ddd6fe" data-en="✦ AI-enhanced">✦ مُعزّز بالذكاء الاصطناعي</span></h3>
+    <h3><span class="ic" data-i="puzzle"></span><span data-en="The four treatment options">خيارات المعالجة الأربعة</span><span class="tag ai-badge end" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.4);color:#ddd6fe" data-en="✦ AI-enhanced">✦ مُعزّز بالذكاء الاصطناعي</span></h3>
     <div class="grid g4" id="opts"></div>
   </div>
   <div class="grid g2" style="margin-top:14px">
     <div class="card">
-      <h3><span class="ic">🖋️</span><span id="memoTitle"></span></h3>
+      <h3><span class="ic" data-i="pen"></span><span id="memoTitle"></span></h3>
       <div class="row" style="margin-bottom:8px"><div class="seg" id="memoSeg" style="flex:1"><button data-v="accept" data-en="Risk acceptance">قبول الخطر</button><button data-v="exception" data-en="Temporary exception">استثناء مؤقت</button></div><button class="btn sm" data-copy="memo"><span data-en="Copy">نسخ</span></button></div>
       <div class="memo" id="memo"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">🛡️</span><span data-en="Cyber-resilience & response">المرونة السيبرانية والاستجابة</span></h3>
+      <h3><span class="ic" data-i="shield"></span><span data-en="Cyber-resilience & response">المرونة السيبرانية والاستجابة</span></h3>
       <div class="grid g2" style="gap:10px;margin-bottom:10px" id="dwellK"></div>
       <div class="small" style="font-weight:700;margin:6px 0" data-en="Reduce attacker dwell time">تقليل زمن بقاء المهاجم (Dwell Time)</div>
       <ol class="steps" id="dwellSteps"></ol>
@@ -423,21 +598,21 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
     </div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">🧱</span><span data-en="Controls across the five NIST CSF functions">الضوابط عبر وظائف NIST CSF الخمس</span><span class="tag end" id="ctlSum"></span></h3>
+    <h3><span class="ic" data-i="layers"></span><span data-en="Controls across the five NIST CSF functions">الضوابط عبر وظائف NIST CSF الخمس</span><span class="tag end" id="ctlSum"></span></h3>
     <div class="sub" data-en="● = directly relevant to the scenario type. Selecting a control updates residual risk and ROSI in tab 3. References: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4.">● = مرتبط مباشرة بنوع السيناريو. اختيار الضابط يحدّث الخطر المتبقي وROSI في التبويب الثالث. المراجع: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4.</div>
     <div class="csf" id="csf"></div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">👥</span><span data-en="Interactive RACI matrix">مصفوفة RACI التفاعلية</span><span class="tag end" id="raciChk"></span></h3>
+    <h3><span class="ic" data-i="users"></span><span data-en="Interactive RACI matrix">مصفوفة RACI التفاعلية</span><span class="tag end" id="raciChk"></span></h3>
     <div class="sub" data-en="Click any cell to cycle R → A → C → I → blank. Rule: exactly one Accountable (A) per activity.">انقر على أي خلية للتبديل بين R ← A ← C ← I ← فارغ. القاعدة: مُساءَل (A) واحد فقط لكل نشاط.</div>
     <div class="tw"><table class="raci" id="raci"></table></div>
     <div class="legend"><span><i style="background:#1d4ed8"></i><span data-en="R Responsible">R منفّذ</span></span><span><i style="background:#e11d48"></i><span data-en="A Accountable">A مُساءَل</span></span><span><i style="background:#b45309"></i><span data-en="C Consulted">C مستشار</span></span><span><i style="background:#475569"></i><span data-en="I Informed">I مُبلَّغ</span></span></div>
     <div class="hr"></div>
     <div class="small" style="font-weight:700;margin-bottom:8px" data-en="Three lines of defense model">نموذج خطوط الدفاع الثلاثة</div>
     <div class="lod">
-      <div style="border-color:rgba(91,140,255,.5)"><b data-en="🛠️ First line">🛠️ الخط الأول</b><span data-en="IT and security operations, plus LOB leaders as risk owners: run controls daily, manage vulnerabilities, first response.">عمليات تقنية المعلومات والأمن، وقادة وحدات الأعمال مالكو المخاطر: تشغيل الضوابط يومياً، إدارة الثغرات، الاستجابة الأولى.</span></div>
-      <div style="border-color:rgba(245,165,36,.5)"><b data-en="📐 Second line">📐 الخط الثاني</b><span data-en="Risk management (CRO), compliance and quality assurance, and the CISO office in its oversight role: set frameworks, monitor appetite, challenge decisions.">إدارة المخاطر (CRO) والامتثال وضمان الجودة، ومكتب CISO في دوره الرقابي: وضع الأطر، مراقبة شهية المخاطر، تحدي القرارات.</span></div>
-      <div style="border-color:rgba(34,197,94,.5)"><b data-en="🔍 Third line">🔍 الخط الثالث</b><span data-en="Independent internal audit reporting to the board audit committee: objective assurance over the first and second lines.">التدقيق الداخلي المستقل الذي يرفع تقاريره إلى لجنة التدقيق بمجلس الإدارة: ضمان موضوعي لفعالية الخطين الأول والثاني.</span></div>
+      <div style="border-color:rgba(91,140,255,.5)"><b data-en="First line">الخط الأول</b><span data-en="IT and security operations, plus LOB leaders as risk owners: run controls daily, manage vulnerabilities, first response.">عمليات تقنية المعلومات والأمن، وقادة وحدات الأعمال مالكو المخاطر: تشغيل الضوابط يومياً، إدارة الثغرات، الاستجابة الأولى.</span></div>
+      <div style="border-color:rgba(245,165,36,.5)"><b data-en="Second line">الخط الثاني</b><span data-en="Risk management (CRO), compliance and quality assurance, and the CISO office in its oversight role: set frameworks, monitor appetite, challenge decisions.">إدارة المخاطر (CRO) والامتثال وضمان الجودة، ومكتب CISO في دوره الرقابي: وضع الأطر، مراقبة شهية المخاطر، تحدي القرارات.</span></div>
+      <div style="border-color:rgba(34,197,94,.5)"><b data-en="Third line">الخط الثالث</b><span data-en="Independent internal audit reporting to the board audit committee: objective assurance over the first and second lines.">التدقيق الداخلي المستقل الذي يرفع تقاريره إلى لجنة التدقيق بمجلس الإدارة: ضمان موضوعي لفعالية الخطين الأول والثاني.</span></div>
     </div>
   </div>
 </section>
@@ -446,26 +621,26 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
 <section class="tab" id="t-plan">
   <div class="grid g2">
     <div class="card">
-      <h3><span class="ic">🔺</span><span data-en="Policy pyramid — required document">هرم السياسات — الوثيقة المطلوبة</span></h3>
+      <h3><span class="ic" data-i="pyramid"></span><span data-en="Policy pyramid — required document">هرم السياسات — الوثيقة المطلوبة</span></h3>
       <div id="pyr"></div>
       <div id="pyrNote" class="small" style="margin-top:8px;color:#c5cde0"></div>
     </div>
     <div class="card">
-      <h3><span class="ic">💬</span><span data-en="Positive awareness message">رسالة التوعية الإيجابية</span><span class="tag g" data-en="We can do this">يمكننا القيام بذلك</span><button class="btn sm end" data-copy="aware"><span data-en="Copy">نسخ</span></button></h3>
+      <h3><span class="ic" data-i="msg"></span><span data-en="Positive awareness message">رسالة التوعية الإيجابية</span><span class="tag g" data-en="We can do this">يمكننا القيام بذلك</span><button class="btn sm end" data-copy="aware"><span data-en="Copy">نسخ</span></button></h3>
       <div class="memo" id="aware"></div>
       <div class="small muted" style="margin-top:8px" data-en="Built on self-efficacy and positive social proof — no fear, no blame.">مبنية على الكفاءة الذاتية (Self-Efficacy) والإثبات الاجتماعي الإيجابي، دون تخويف أو لوم.</div>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">🌱</span><span data-en="The six security culture metrics">مقاييس الثقافة الأمنية الستة</span></h3>
+    <h3><span class="ic" data-i="sprout"></span><span data-en="The six security culture metrics">مقاييس الثقافة الأمنية الستة</span></h3>
     <div class="cult" id="cult"></div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">🏛️</span><span data-en="Board briefing — 5 cards">موجز مجلس الإدارة — 5 بطاقات</span><button class="btn sm end" data-copy="board"><span data-en="Copy briefing">نسخ الموجز</span></button></h3>
+    <h3><span class="ic" data-i="landmark"></span><span data-en="Board briefing — 5 cards">موجز مجلس الإدارة — 5 بطاقات</span><button class="btn sm end" data-copy="board"><span data-en="Copy briefing">نسخ الموجز</span></button></h3>
     <div class="board" id="board"></div>
   </div>
   <div class="card" style="margin-top:14px">
-    <h3><span class="ic">🗓️</span><span data-en="Success Plan Worksheet — 90 days">ورقة عمل خطة النجاح — 90 يوماً</span><span class="row end"><button class="btn sm" id="btnCsv"><span data-en="⬇ Export CSV">⬇ تصدير CSV</span></button><button class="btn sm" data-copy="plan"><span data-en="Copy as table">نسخ كجدول</span></button><button class="btn sm" id="btnPlanReset"><span data-en="↺ Regenerate">↺ إعادة توليد</span></button></span></h3>
+    <h3><span class="ic" data-i="cal"></span><span data-en="Success Plan Worksheet — 90 days">ورقة عمل خطة النجاح — 90 يوماً</span><span class="row end"><button class="btn sm" id="btnCsv"><span data-en="⬇ Export CSV">⬇ تصدير CSV</span></button><button class="btn sm" data-copy="plan"><span data-en="Copy as table">نسخ كجدول</span></button><button class="btn sm" id="btnPlanReset"><span data-en="↺ Regenerate">↺ إعادة توليد</span></button></span></h3>
     <div class="sub" data-en="Cells are directly editable. Tick in-scope priorities and rate the current state (1–5).">الخلايا قابلة للتعديل مباشرة. ضع علامة على الأولويات داخل النطاق وقيّم الوضع الحالي (1–5).</div>
     <div class="tw"><table class="plan" id="planTbl"></table></div>
     <div class="hr"></div>
@@ -475,8 +650,9 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
 </section>
 
 <footer class="site">
-  <div class="credit">🎓 <span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0)">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0)</div>
+  <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
+  <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v3.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 3.0</div>
 </footer>
 </div>
 
@@ -496,6 +672,17 @@ footer.site .disc{color:var(--mu2);font-size:11.5px;margin-top:10px}
   <div class="row"><button class="btn sm" id="kClear"><span data-en="Delete key">حذف المفتاح</span></button><button class="btn sm" id="kClose"><span data-en="Close">إغلاق</span></button></div>
  </div>
  <div class="small muted" style="margin-top:10px"><span data-en="Get a key at">احصل على مفتاح من</span> <a href="https://console.anthropic.com/settings/keys" target="_blank" rel="noopener">console.anthropic.com</a></div>
+</div></div>
+<div id="reportView">
+  <div class="rpt-bar">
+    <button class="btn pri sm" id="rpPrint"><span data-i="printer"></span><span data-en="Print / Save as PDF">طباعة / حفظ PDF</span></button>
+    <button class="btn sm" id="rpDl"><span data-i="download"></span><span data-en="Download HTML">تنزيل HTML</span></button>
+    <button class="btn sm" id="rpClose"><span data-en="Close">إغلاق</span></button>
+  </div>
+  <div id="rpBody"></div>
+</div>
+<div class="modal tour" id="tourM"><div class="bx"><div id="tourBody"></div><div class="dots" id="tourDots"></div>
+ <div class="row" style="justify-content:space-between"><button class="btn sm ghost" id="tourSkip"></button><div class="row"><button class="btn sm" id="tourPrev"></button><button class="btn pri sm" id="tourNext"></button></div></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -528,7 +715,8 @@ function money(v,full){ if(!isFinite(v))return "—"; const a=Math.abs(v),s=v<0?
   if(a>=1e9)return s+"$"+(a/1e9).toFixed(2)+"B"; if(a>=1e6)return s+"$"+(a/1e6).toFixed(2)+"M"; if(a>=1e3)return s+"$"+(a/1e3).toFixed(0)+"K"; return s+"$"+Math.round(a);}
 const pct=v=>(v*100).toFixed(0)+"%";
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove("on"),2800);}
-function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function todayStr(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function addDays(n){const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
 function getP(o,p){return p.split(".").reduce((a,k)=>a?.[k],o);}
 function setP(o,p,v){const ks=p.split(".");let a=o;ks.slice(0,-1).forEach(k=>a=a[k]);a[ks.at(-1)]=v;}
 const RTL=()=>LANG!=="en";
@@ -556,7 +744,7 @@ const SCTYPES={
  thirdparty:{n:"مخاطر طرف ثالث / مورد",nE:"Third-party / vendor risk",kw:/مورد|طرف ثالث|vendor|supplier|third|توريد|مزود خدمة/i,tef:[.5,1.5,4],tcap:[35,60,85],poa:[50,70,90],pl:[150e3,600e3,3e6],slef:60,sl:[250e3,1e6,5e6],policy:2,topic:"vendor",sev:"H"},
  vuln:{n:"ثغرة تقنية / ترقيع",nE:"Technical vulnerability / patching",kw:/ثغرة|vulnerab|cve|openssl|patch|ترقيع|log4j|تحديث أمني/i,tef:[2,6,20],tcap:[30,55,85],poa:[40,60,85],pl:[50e3,250e3,1.5e6],slef:30,sl:[100e3,400e3,2e6],policy:4,topic:"patch",sev:"H"},
  insider:{n:"إساءة صلاحيات / تهديد داخلي",nE:"Privilege misuse / insider",kw:/داخلي|insider|privileged|صلاحيات|مسؤول نظام|admin|break glass|حساب مميز|shared account/i,tef:[.3,1,3],tcap:[50,70,90],poa:[30,50,75],pl:[100e3,500e3,3e6],slef:50,sl:[150e3,700e3,3e6],policy:4,topic:"breakglass",sev:"H"},
- phishing:{n:"تصيد احتيالي / اختراق بريد الأعمال",nE:"Phishing / business email compromise",kw:/تصيد|phish|bec|بريد|email|احتيال|تحويل مالي|wire transfer|fraud/i,tef:[6,20,60],tcap:[15,35,65],poa:[70,90,99],pl:[20e3,120e3,900e3],slef:20,sl:[50e3,200e3,1e6],policy:5,topic:"phish",sev:"M"},
+ phishing:{n:"تصيد احتيالي / اختراق بريد الأعمال",nE:"Phishing / business email compromise",kw:/تصيد|phish|bec|بريد|email|احتيال|تحويل مالي|تحويلات|انتحال|تنتحل|impersonat|wire transfer|fraud/i,tef:[6,20,60],tcap:[15,35,65],poa:[70,90,99],pl:[20e3,120e3,900e3],slef:20,sl:[50e3,200e3,1e6],policy:5,topic:"phish",sev:"M"},
  privacy:{n:"خصوصية بيانات العملاء",nE:"Customer data privacy",kw:/خصوصية|بيانات العملاء|بيانات شخصية|gdpr|personal data|privacy|تسريب|customer data/i,tef:[.5,2,5],tcap:[20,45,75],poa:[40,60,85],pl:[50e3,200e3,1e6],slef:80,sl:[300e3,1.5e6,8e6],policy:1,topic:"privacy",sev:"H"},
  byod:{n:"العمل عن بعد / BYOD",nE:"Remote work / BYOD",kw:/عن بعد|byod|remote|أجهزة شخصية|vpn|منزل|personal device/i,tef:[2,6,15],tcap:[15,35,60],poa:[50,70,90],pl:[20e3,100e3,600e3],slef:30,sl:[50e3,250e3,1.5e6],policy:2,topic:"byod",sev:"M"},
  general:{n:"سيناريو عام",nE:"General scenario",kw:/$^/,tef:[1,3,8],tcap:[25,50,80],poa:[50,70,90],pl:[80e3,350e3,2e6],slef:40,sl:[100e3,500e3,2.5e6],policy:2,topic:"general",sev:"M"}
@@ -670,12 +858,13 @@ const DEF={
  asset:{name:"",cls:"2",crit:"3",records:100000,recValue:100,revDay:200000,regulated:true,internet:true},
  bra:[1,1,0,1,1,0,0,1,0,0],
  fair:{tef:[1,3,8],poa:[50,70,90],tcap:[25,50,80],rs:[35,50,62],pl:[80e3,350e3,2e6],slef:40,sl:[100e3,500e3,2.5e6]},
- ctl:[],raci:null,plan:null,planLang:null,planEdited:false,stake:null,stakeLang:null,stakeEdited:false,memo:"accept",chosen:null,preset:-1
+ ctl:[],raci:null,plan:null,planLang:null,planEdited:false,stake:null,stakeLang:null,stakeEdited:false,memo:"accept",chosen:null,preset:-1,portfolio:[]
 };
 let S=JSON.parse(JSON.stringify(DEF));
 let AI=null; // {lang, ...}
 let R={};
 try{const sv=JSON.parse(localStorage.getItem("rcde_v2")||"null");if(sv&&sv.org)S=Object.assign(S,sv);}catch(e){}
+if(!Array.isArray(S.portfolio))S.portfolio=[];
 function save(){try{localStorage.setItem("rcde_v2",JSON.stringify(S));}catch(e){}}
 const AIx=()=>AI&&AI.lang===LANG?AI:null; // AI text only shown in its language
 
@@ -806,6 +995,7 @@ function runMC(){
  R.eff=eff;R.N=Nn;R.ms=Math.round(performance.now()-t0);
  R.rr=R.inh.mean-R.res.mean;
  R.rosi=eff.cost>0?(R.rr-eff.cost)/eff.cost:0;
+ R.sens=sensitivity();
 }
 
 /* ===================== Scenario defaults ===================== */
@@ -860,7 +1050,7 @@ function localTreat(){
 function memoText(){
  const o=S.org,a=S.asset,res=R.res,inh=R.inh,b=R.bra,critical=b.k==="C"||R.arp.k==="C"||res.p90>o.appetite;
  const comp=CTL.filter(c=>S.ctl.includes(c.id)&&(c.f==="DE"||c.f==="RS"||c.f==="RC")).map(c=>"• "+N(c)).join("\n")||L("• مراقبة معززة للأصل (SIEM) وتنبيه فوري لفريق IR\n• تقييد الوصول الشبكي للأصل مؤقتاً","• Enhanced monitoring of the asset (SIEM) with immediate IR alerting\n• Temporary restriction of network access to the asset");
- const Tn=N(SCTYPES[S.scen.type]),today=new Date().toISOString().slice(0,10),an=esc(a.name||"—");
+ const Tn=N(SCTYPES[S.scen.type]),today=todayStr(),an=esc(a.name||"—");
  const sigs=L("التوقيع: ____________________   مالك الخطر التجاري\nالاطلاع: ____________________   CISO    ·    ____________________   CRO","Signature: ____________________   Business risk owner\nAcknowledged: ____________________   CISO    ·    ____________________   CRO");
  if(S.memo==="exception"){
   return L(`<b>مذكرة استثناء مؤقت من السياسة</b>
@@ -1023,7 +1213,7 @@ function recompute(runSim=true){
  if(!S.chosen)S.chosen=R.rec.k;
  renderAll();save();
 }
-function renderAll(){renderT1();renderT2();renderT3();renderT4();renderT5();}
+function renderAll(){renderT1();renderT2();renderT3();renderSens();renderT4();renderT5();renderOverview();}
 let charts={};
 function mkChart(id,cfg){if(typeof Chart==="undefined")return;if(charts[id]){charts[id].destroy();}charts[id]=new Chart(document.getElementById(id),cfg);}
 if(typeof Chart!=="undefined"){Chart.defaults.color="#8e9bbb";Chart.defaults.font.family='"IBM Plex Sans Arabic",system-ui';Chart.defaults.borderColor="rgba(47,63,107,.5)";}
@@ -1144,8 +1334,8 @@ function renderT3(){
 function renderT4(){
  const A=AIx();
  const tr=(A&&A.treatment)?Object.assign(localTreat(),A.treatment):localTreat();
- const O=[["mitigate",L("التخفيف","Mitigate"),"🛠️","#5b8cff"],["transfer",L("النقل","Transfer"),"🤝","#a78bfa"],["avoid",L("التجنب","Avoid"),"⛔","#f05252"],["accept",L("القبول / الاستثناء","Accept / Exception"),"🖋️","#f5a524"]];
- $("#opts").innerHTML=O.map(([k,n,ic,c])=>`<div class="opt ${R.rec.k===k?"rec":""} ${S.chosen===k?"sel":""}" data-k="${k}">${R.rec.k===k?`<span class="tag g rb">✓ ${L("الموصى به","Recommended")}</span>`:""}<div class="ot"><span class="oi" style="background:${c}22;color:${c}">${ic}</span>${n}</div><p>${esc(tr[k])}</p></div>`).join("")+`<div style="grid-column:1/-1"><div class="verdict g"><div style="font-size:20px">💡</div><div><b>${L("منطق التوصية:","Recommendation logic:")}</b> <span class="small">${esc(R.rec.why)}</span></div></div></div>`;
+ const O=[["mitigate",L("التخفيف","Mitigate"),ICO("wrench"),"#5b8cff"],["transfer",L("النقل","Transfer"),ICO("swap"),"#a78bfa"],["avoid",L("التجنب","Avoid"),ICO("ban"),"#f05252"],["accept",L("القبول / الاستثناء","Accept / Exception"),ICO("pen"),"#f5a524"]];
+ $("#opts").innerHTML=O.map(([k,n,ic,c])=>`<div class="opt ${R.rec.k===k?"rec":""} ${S.chosen===k?"sel":""}" data-k="${k}">${R.rec.k===k?`<span class="tag g rb">✓ ${L("الموصى به","Recommended")}</span>`:""}<div class="ot"><span class="oi" style="background:${c}22;color:${c}">${ic}</span>${n}</div><p>${esc(tr[k])}</p></div>`).join("")+`<div style="grid-column:1/-1"><div class="verdict g"><div style="color:#86efac">${ICO("spark")}</div><div><b>${L("منطق التوصية:","Recommendation logic:")}</b> <span class="small">${esc(R.rec.why)}</span></div></div></div>`;
  $$("#opts .opt").forEach(el=>el.onclick=()=>{S.chosen=el.dataset.k;if(el.dataset.k==="accept")S.memo="accept";renderT4();save();});
  $$("#memoSeg button").forEach(b=>{b.classList.toggle("on",b.dataset.v===S.memo);b.onclick=()=>{S.memo=b.dataset.v;renderT4();save();};});
  $("#memoTitle").textContent=S.memo==="accept"?L("مذكرة قبول الخطر الرسمي","Formal risk acceptance memo"):L("مذكرة الاستثناء المؤقت","Temporary exception memo");
@@ -1359,13 +1549,14 @@ async function analyze(){
  const txt=(S.scen.text||"").trim();
  if(!txt){location.hash="triage";toast(L("اكتب وصف السيناريو أو اختر سيناريو جاهزاً أولاً","Write a scenario or pick a ready one first"));$("#scText").focus();return;}
  AI=null;document.body.classList.remove("has-ai");setStatus("idle");
- S.scen.type=classify(txt);
+ const pr=PRESETS[S.preset];
+ S.scen.type=(pr&&txt===N(pr,"text").trim())?pr.t:classify(txt);
  applyScenarioDefaults(S.scen.type);
  S.plan=null;S.raci=null;S.planEdited=false;
  bindAll();recompute(true);renderPlan(true);
  toast(L("المحرك المحلي: صُنّف السيناريو «","Local engine: scenario classified as “")+N(SCTYPES[S.scen.type])+L("»","”"));
  if(aiReady())await aiAnalyze();
- if(location.hash!=="#fair")location.hash="fair";
+ S.analyzed=true;save();if(location.hash!=="#overview")location.hash="overview";else renderOverview();
 }
 $("#btnAnalyze").onclick=analyze;$("#btnAnalyze2").onclick=analyze;
 $("#btnRun").onclick=()=>{recompute(true);toast(L("اكتملت محاكاة مونت كارلو","Monte Carlo simulation complete"));};
@@ -1379,25 +1570,352 @@ function setLang(l){
  if(S.preset>=0&&PRESETS[S.preset]){const i=S.preset;const keepNum={...S.asset};loadPreset(i);Object.assign(S.asset,{cls:keepNum.cls,crit:keepNum.crit,records:keepNum.records,recValue:keepNum.recValue,revDay:keepNum.revDay,regulated:keepNum.regulated,internet:keepNum.internet});}
  const ON={ar:"مجموعة النخبة القابضة",en:"Elite Holding Group"};
  if(S.org.name===ON.ar||S.org.name===ON.en)S.org.name=ON[LANG];
- applyStatic();bindAll();setStatus();
+ applyStatic();fillIcons();bindAll();setStatus();
  if(AI&&AI.lang!==LANG)document.body.classList.remove("has-ai");else if(AI)document.body.classList.add("has-ai");
  recompute(false);route();
+ if($("#tourM").classList.contains("on"))renderTour();
  if(AI&&AI.lang!==LANG)toast(L("نصوص الذكاء الاصطناعي بلغة أخرى — اضغط «تحليل» لتوليدها بالعربية","AI texts are in the other language — press “Analyze” to regenerate in English"));
 }
 $$(".langsw button").forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 
+/* ===================== v3: Icons ===================== */
+const ICONS={
+ clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
+ scale:'<path d="M12 3v18M5 7h14M8 21h8"/><path d="M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/>',
+ gear:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3.1V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9h.1a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>',
+ check:'<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
+ sprout:'<path d="M7 20h10M12 20v-8"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6zM12 10c0-3 2.5-5 6-5 0 3.5-2.5 5-6 5z"/>',
+ branch:'<circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="5" r="2.5"/><circle cx="12" cy="19" r="2.5"/><path d="M6 7.5v1.5a3 3 0 0 0 3 3h6a3 3 0 0 0 3-3V7.5M12 12v4.5"/>',
+ target:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+ landmark:'<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l9 5H3z"/>',
+ building:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>',
+ users:'<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
+ msg:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+ trend:'<path d="M22 17l-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/>',
+ bars:'<path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/>',
+ book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>',
+ file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/>',
+ pyramid:'<path d="M12 2L2 21h20z"/><path d="M6.6 13h10.8M9.4 7.5h5.2"/>',
+ funnel:'<path d="M22 3H2l8 9.5V19l4 2v-8.5z"/>',
+ radar:'<path d="M12 2l8.7 5v10L12 22l-8.7-5V7z"/><path d="M12 7l4.3 2.5v5L12 17l-4.3-2.5v-5z"/>',
+ pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+ folder:'<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+ cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01"/>',
+ shield:'<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/>',
+ puzzle:'<path d="M19.4 14.6a2.5 2.5 0 1 1 0-5H21V5a2 2 0 0 0-2-2h-4v1.6a2.5 2.5 0 1 1-5 0V3H5a2 2 0 0 0-2 2v4h1.6a2.5 2.5 0 1 1 0 5H3v5a2 2 0 0 0 2 2h5v-1.6a2.5 2.5 0 1 1 5 0V21h4a2 2 0 0 0 2-2z"/>',
+ compass:'<circle cx="12" cy="12" r="10"/><path d="M16.2 7.8l-2.1 6.3-6.3 2.1 2.1-6.3z"/>',
+ calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M16 14v4M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M8 18h.01M12 18h.01"/>',
+ layers:'<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>',
+ grad:'<path d="M22 10L12 5 2 10l10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>',
+ dash:'<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+ zap:'<path d="M13 2L3 14h9l-1 8 10-12h-9z"/>',
+ download:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
+ upload:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>',
+ printer:'<path d="M6 9V2h12v7"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/>',
+ wrench:'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/>',
+ swap:'<path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/>',
+ ban:'<circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/>',
+ spark:'<path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2zM19 2v4M21 4h-4"/>',
+ help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
+ brief:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+ plus:'<path d="M12 5v14M5 12h14"/>',
+ trash:'<path d="M3 6h18M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+ activity:'<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+ gauge:'<path d="M12 14l4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>',
+ route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+ money:'<path d="M12 1v22M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>',
+ down:'<path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/>',
+ code:'<path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/>',
+ open:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>',
+ flag:'<path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1zM4 22v-7"/>'
+};
+const ICO=(n,cls="ico")=>`<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]||""}</svg>`;
+function fillIcons(){document.querySelectorAll("[data-i]").forEach(el=>{if(!el.firstElementChild)el.innerHTML=ICO(el.dataset.i);});}
+
+/* ===================== v3: Count-up animation ===================== */
+const _last={};
+function countUp(el){
+ const key=el.dataset.key,to=+el.dataset.num,fmt=el.dataset.fmt;
+ const f=v=>fmt==="money"?money(v):fmt==="pct"?pct(v):fmt==="int"?Math.round(v):v.toFixed(1);
+ const from=_last[key]??0;_last[key]=to;
+ if(from===to||matchMedia("(prefers-reduced-motion: reduce)").matches){el.textContent=f(to);return;}
+ const t0=performance.now(),d=750;
+ const step=t=>{const k=Math.min(1,(t-t0)/d),e=1-Math.pow(1-k,3);el.textContent=f(from+(to-from)*e);if(k<1)requestAnimationFrame(step);};
+ requestAnimationFrame(step);
+}
+
+/* ===================== v3: Sensitivity (tornado) ===================== */
+const SENS_LBL={tef:["تردد التهديد TEF","Threat frequency (TEF)"],poa:["احتمالية الفعل","Probability of action"],tcap:["قدرة المهاجم TCap","Threat capability (TCap)"],rs:["قوة المقاومة RS","Resistance strength (RS)"],pl:["الخسارة الأولية","Primary loss"],slef:["احتمال الخسارة الثانوية","Secondary loss probability"],sl:["حجم الخسارة الثانوية","Secondary loss magnitude"]};
+function sensitivity(){
+ const F=S.fair,eff=R.eff,Nn=2000,seed=777;
+ const mul=(a,k)=>a.map(v=>v*k),add=(a,d)=>a.map(v=>clamp(+v+d,0,100));
+ const base=simulate(F,Nn,seed,eff).mean;
+ const defs={tef:[f=>({...f,tef:mul(f.tef,.75)}),f=>({...f,tef:mul(f.tef,1.25)}),"−25%","+25%"],
+  poa:[f=>({...f,poa:add(f.poa,-15)}),f=>({...f,poa:add(f.poa,15)}),"−15","+15"],
+  tcap:[f=>({...f,tcap:add(f.tcap,-10)}),f=>({...f,tcap:add(f.tcap,10)}),"−10","+10"],
+  rs:[f=>({...f,rs:add(f.rs,-10)}),f=>({...f,rs:add(f.rs,10)}),"−10","+10"],
+  pl:[f=>({...f,pl:mul(f.pl,.75)}),f=>({...f,pl:mul(f.pl,1.25)}),"−25%","+25%"],
+  slef:[f=>({...f,slef:clamp(+f.slef-15,0,100)}),f=>({...f,slef:clamp(+f.slef+15,0,100)}),"−15","+15"],
+  sl:[f=>({...f,sl:mul(f.sl,.75)}),f=>({...f,sl:mul(f.sl,1.25)}),"−25%","+25%"]};
+ const items=Object.entries(defs).map(([k,[lo,hi,ll,hl]])=>({k,lo:simulate(lo(F),Nn,seed,eff).mean,hi:simulate(hi(F),Nn,seed,eff).mean,ll,hl}))
+  .sort((a,b)=>Math.abs(b.hi-b.lo)-Math.abs(a.hi-a.lo));
+ return {base,items};
+}
+function renderSens(){
+ if(!R.sens)return;const {base,items}=R.sens;
+ mkChart("cSens",{type:"bar",data:{labels:items.map(i=>P(SENS_LBL[i.k])),datasets:[
+  {label:L("خفض المُدخل","Input decreased"),data:items.map(i=>[base,i.lo]),backgroundColor:"rgba(91,140,255,.85)",borderRadius:5,borderSkipped:false},
+  {label:L("رفع المُدخل","Input increased"),data:items.map(i=>[base,i.hi]),backgroundColor:"rgba(245,165,36,.85)",borderRadius:5,borderSkipped:false}]},
+  options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{reverse:RTL(),ticks:{callback:v=>money(v)},title:{display:true,text:L("متوسط الخسارة السنوية المتبقية","Mean residual annual loss")}},y:{stacked:true,position:RTL()?"right":"left"}},
+   plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>{const v=c.raw[1],d=v-base;return `${c.dataset.label}: ${money(v)} (${d>=0?"+":""}${money(d)})`;}}}}}});
+ const t=items[0],t2=items[1];
+ $("#sensNote").innerHTML=ICO("spark")+" "+L(`أكثر العوامل تأثيراً: <b>${P(SENS_LBL[t.k])}</b> — يتراوح أثره على الخسارة المتوقعة بين ${money(Math.min(t.lo,t.hi))} و${money(Math.max(t.lo,t.hi))} (الأساس ${money(base)}). يليه <b>${P(SENS_LBL[t2.k])}</b>. ركّز جمع البيانات والضوابط على هذين العاملين أولاً.`,
+  `Most influential driver: <b>${P(SENS_LBL[t.k])}</b> — it moves expected loss between ${money(Math.min(t.lo,t.hi))} and ${money(Math.max(t.lo,t.hi))} (base ${money(base)}). Next is <b>${P(SENS_LBL[t2.k])}</b>. Focus data collection and controls on these two first.`);
+}
+
+/* ===================== v3: Executive overview ===================== */
+const REC_STYLE={accept:["#f5a524","pen"],mitigate:["#5b8cff","wrench"],transfer:["#a78bfa","swap"],avoid:["#f05252","ban"]};
+function postureScore(){const r=R.res.p90/Math.max(1,S.org.appetite);return Math.round(100*(0.4*avgMat()/5+0.6*clamp(1-r/2,0,1)));}
+function arcPath(cx,cy,r,v0,v1){const a=v=>Math.PI*(1-v/2);const p=v=>[cx+r*Math.cos(a(v)),cy-r*Math.sin(a(v))];const [x0,y0]=p(v0),[x1,y1]=p(v1);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`;}
+function gaugeSVG(ratio,iratio){
+ const cx=120,cy=112,r=92,v=clamp(ratio,0,2),vi=clamp(iratio,0,2),ang=Math.PI*(1-v/2),ai=Math.PI*(1-vi/2);
+ const nx=cx+(r-24)*Math.cos(ang),ny=cy-(r-24)*Math.sin(ang),ix=cx+(r+12)*Math.cos(ai),iy=cy-(r+12)*Math.sin(ai);
+ const col=ratio<=.7?"#22c55e":ratio<=1?"#f5a524":"#f05252";
+ return `<svg viewBox="0 0 240 168" width="100%" style="max-width:320px" direction="ltr">
+  <path d="${arcPath(cx,cy,r,0,2)}" stroke="#1b2747" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <path d="${arcPath(cx,cy,r,0,.7)}" stroke="#22c55e" stroke-width="18" fill="none" stroke-linecap="round" opacity=".85"/>
+  <path d="${arcPath(cx,cy,r,.7,1)}" stroke="#f5a524" stroke-width="18" fill="none" opacity=".85"/>
+  <path d="${arcPath(cx,cy,r,1,2)}" stroke="#f05252" stroke-width="18" fill="none" stroke-linecap="round" opacity=".85"/>
+  <circle cx="${ix.toFixed(1)}" cy="${iy.toFixed(1)}" r="5" fill="#0a0f1c" stroke="#fca5a5" stroke-width="2"/>
+  <line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="${cx}" cy="${cy}" r="8" fill="${col}" stroke="#fff" stroke-width="2"/>
+  <text x="${cx}" y="${cy+46}" text-anchor="middle" fill="#fff" font-size="24" font-weight="700">${ratio.toFixed(2)}×</text>
+  <text x="${cx-r}" y="${cy+20}" text-anchor="middle" fill="#64718f" font-size="10">0</text><text x="${cx}" y="${cy-r-8}" text-anchor="middle" fill="#64718f" font-size="10">1×</text><text x="${cx+r}" y="${cy+20}" text-anchor="middle" fill="#64718f" font-size="10">2×</text>
+ </svg>`;
+}
+function stepsState(){
+ return [
+  {h:"calibrate",i:"building",n:L("معايرة المؤسسة","Calibrate"),d:L("الحجم والنضج والشهية","Size, maturity, appetite"),ok:!!S.org.name&&S.org.appetite>0},
+  {h:"triage",i:"funnel",n:L("وصف السيناريو","Describe scenario"),d:L("الأصل والفرز السريع","Asset & triage"),ok:!!(S.scen.text||"").trim()},
+  {h:"fair",i:"calc",n:L("القياس الكمي","Quantify"),d:L("FAIR ومونت كارلو","FAIR & Monte Carlo"),ok:!!S.analyzed},
+  {h:"treat",i:"shield",n:L("القرار والضوابط","Decide & control"),d:L("المعالجة و RACI","Treatment & RACI"),ok:!!S.analyzed&&S.ctl.length>0},
+  {h:"plan",i:"cal",n:L("الخطة والتقرير","Plan & report"),d:L("90 يوماً والمجلس","90 days & board"),ok:!!S.analyzed&&!!S.plan}
+ ];
+}
+function renderOverview(){
+ if(!R.inh)return;
+ const o=S.org,inh=R.inh,res=R.res,rec=R.rec,T=SCTYPES[S.scen.type];
+ const ratio=res.p90/Math.max(1,o.appetite),iratio=inh.p90/Math.max(1,o.appetite);
+ const [rc,ri]=REC_STYLE[rec.k],tc={C:"c",H:"r",M:"a",L:"g"};
+ const within=res.p90<=o.appetite;
+ const narr=L(`تُظهر محاكاة ${R.N.toLocaleString("en-US")} سنة افتراضية أن متوسط الخسارة السنوية المتوقعة <b>${money(inh.mean)}</b> قبل الضوابط، وينخفض إلى <b>${money(res.mean)}</b> بعد ${R.eff.n} ضوابط تكلف ${money(R.eff.cost)} سنوياً، أي عائد استثمار أمني <b>${pct(R.rosi)}</b>. ${within?"الخطر المتبقي عند المئين 90 ضمن شهية المخاطر.":"ذيل الخطر المتبقي (P90 "+money(res.p90)+") ما زال فوق شهية المخاطر ("+money(o.appetite)+")."}`,
+  `A simulation of ${R.N.toLocaleString("en-US")} virtual years shows an expected annual loss of <b>${money(inh.mean)}</b> before controls, falling to <b>${money(res.mean)}</b> after ${R.eff.n} controls costing ${money(R.eff.cost)} per year — a security ROI of <b>${pct(R.rosi)}</b>. ${within?"Residual risk at P90 is within appetite.":"The residual tail (P90 "+money(res.p90)+") is still above appetite ("+money(o.appetite)+")."}`);
+ $("#ovHero").innerHTML=`<div class="eyebrow">${L("الملخص التنفيذي","Executive summary")} · ${esc(o.name)}</div>
+  <h2>${esc(S.asset.name||L("أصل غير مسمى","Unnamed asset"))}</h2>
+  <div class="row" style="gap:6px"><span class="tag b">${N(T)}</span><span class="tag ${tc[R.arp.k]}">${L("خطر الأصل","Asset risk")}: ${R.arp.n}</span><span class="tag">${L("نافذة المعالجة","Fix window")}: ${R.win??"—"} ${L("يوم","d")}</span><span class="tag ${tc[R.bra.k]}">BRA: ${R.bra.n}</span></div>
+  <div class="decision" style="--c:${rc}"><div class="di">${ICO(ri)}</div><div style="flex:1"><div class="small muted">${L("القرار الموصى به","Recommended decision")}</div><div class="dv">${P(OPTN[rec.k])}</div><div class="small" style="color:#c9d2e6;margin-top:2px">${esc(rec.why)}</div></div></div>
+  <p class="narr">${narr}</p>
+  <div class="row"><button class="btn pri sm" data-go="analyze">${ICO("zap")}${L("إعادة التحليل","Re-analyze")}</button><button class="btn gold sm" data-go="report">${ICO("printer")}${L("التقرير التنفيذي","Executive report")}</button><button class="btn sm" data-go="treat">${ICO("shield")}${L("تفاصيل المعالجة","Treatment details")}</button></div>`;
+ $("#ovGauge").innerHTML=gaugeSVG(ratio,iratio)+`<div class="gauge-cap">${L("P90 المتبقي ÷ شهية المخاطر","Residual P90 ÷ risk appetite")}<br><span class="tag ${within?"g":"r"}" style="margin-top:6px">${within?L("ضمن الشهية","Within appetite"):L("فوق الشهية","Above appetite")}</span> <span class="tag" style="margin-top:6px"><span style="color:#fca5a5">○</span> ${L("الكامن","Inherent")} ${iratio.toFixed(2)}×</span></div>`;
+ const sc=postureScore(),scC=sc>=70?"#22c55e":sc>=45?"#f5a524":"#f05252",C=2*Math.PI*24;
+ $("#ovKpi").innerHTML=`
+  <div class="card bk reveal"><div class="ring"><svg width="58" height="58"><circle cx="29" cy="29" r="24" stroke="#1b2747" stroke-width="6" fill="none"/><circle cx="29" cy="29" r="24" stroke="${scC}" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="${(C*sc/100).toFixed(1)} ${C.toFixed(1)}"/></svg><b data-num="${sc}" data-fmt="int" data-key="sc">${sc}</b></div><div><div class="l">${L("مؤشر الوضع الأمني","Security posture score")}</div><div class="h">${L("النضج + الخطر المتبقي مقابل الشهية","Maturity + residual vs appetite")}</div></div></div>
+  <div class="card bk reveal" style="--c:#f05252"><div class="bi">${ICO("trend")}</div><div><div class="l">${L("الخسارة الكامنة / سنة","Inherent loss / yr")}</div><div class="v" data-num="${inh.mean}" data-fmt="money" data-key="inh">${money(inh.mean)}</div><div class="h">P90 ${money(inh.p90)}</div></div></div>
+  <div class="card bk reveal" style="--c:#22c55e"><div class="bi">${ICO("down")}</div><div><div class="l">${L("الخسارة المتبقية / سنة","Residual loss / yr")}</div><div class="v" data-num="${res.mean}" data-fmt="money" data-key="res">${money(res.mean)}</div><div class="h">P90 ${money(res.p90)}</div></div></div>
+  <div class="card bk reveal" style="--c:#5b8cff"><div class="bi">${ICO("money")}</div><div><div class="l">${L("عائد الاستثمار الأمني","Security ROI (ROSI)")}</div><div class="v" data-num="${R.eff.cost?R.rosi:0}" data-fmt="pct" data-key="rosi">${R.eff.cost?pct(R.rosi):"—"}</div><div class="h">${L("استثمار","Invest")} ${money(R.eff.cost)} · ${L("وفر","save")} ${money(R.rr)}</div></div></div>`;
+ $$("#ovKpi [data-num]").forEach(countUp);
+ const st=stepsState(),done=st.filter(x=>x.ok).length;
+ $("#ovSteps").innerHTML=st.map(x=>`<a class="step ${x.ok?"done":""}" href="#${x.h}"><div class="bul">${x.ok?ICO("check"):ICO(x.i)}</div><b>${x.n}</b><span>${x.d}</span></a>`).join("");
+ const tg=$("#ovStepTag");tg.className="tag end "+(done===5?"g":"b");tg.textContent=`${done}/5 ${L("مكتمل","complete")}`;
+ renderPortfolio();
+ $("#btnNewT").textContent=_newArm?L("اضغط مرة ثانية للتأكيد","Click again to confirm"):L("مشروع جديد","New project");
+}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;
+ if(g==="analyze")analyze();else if(g==="report")openReport();else location.hash=g;});
+
+/* ===================== v3: Portfolio ===================== */
+function snapshot(){
+ return {id:Date.now(),name:S.asset.name||"—",type:S.scen.type,date:todayStr(),
+  inh:Math.round(R.inh.mean),inh90:Math.round(R.inh.p90),res:Math.round(R.res.mean),res90:Math.round(R.res.p90),cost:Math.round(R.eff.cost),rosi:+R.rosi.toFixed(3),rec:R.rec.k,
+  state:JSON.parse(JSON.stringify({scen:S.scen,asset:S.asset,bra:S.bra,fair:S.fair,ctl:S.ctl}))};
+}
+function renderPortfolio(){
+ const pf=S.portfolio,box=$("#ovPf");
+ if(!pf.length){box.innerHTML=`<div class="pf-empty">${ICO("brief")}<div style="margin-top:6px">${L("المحفظة فارغة. حلّل سيناريو ثم اضغط «حفظ السيناريو الحالي».","The portfolio is empty. Analyze a scenario, then press “Save current scenario”.")}</div></div>`;if(charts.cPf){charts.cPf.destroy();delete charts.cPf;}return;}
+ const tI=pf.reduce((a,x)=>a+x.inh,0),tR=pf.reduce((a,x)=>a+x.res,0),tC=pf.reduce((a,x)=>a+x.cost,0),roi=tC?(tI-tR-tC)/tC:0;
+ box.innerHTML=`<div class="pf-tot"><div><span>${L("إجمالي الخطر الكامن","Total inherent")}</span><b style="color:#fca5a5">${money(tI)}</b></div><div><span>${L("إجمالي المتبقي","Total residual")}</span><b style="color:#86efac">${money(tR)}</b></div><div><span>${L("إجمالي الاستثمار","Total investment")}</span><b style="color:#fcd34d">${money(tC)}</b></div><div><span>ROSI ${L("للمحفظة","portfolio")}</span><b style="color:#a9c1ff">${pct(roi)}</b></div></div>
+  <div class="chartbox sm"><canvas id="cPf"></canvas></div>
+  <div class="tw" style="margin-top:10px"><table><tr><th>${L("السيناريو","Scenario")}</th><th>${L("النوع","Type")}</th><th>${L("كامن","Inherent")}</th><th>${L("متبقٍ","Residual")}</th><th>ROSI</th><th>${L("القرار","Decision")}</th><th></th></tr>
+  ${pf.map((x,i)=>`<tr><td><b>${esc(x.name)}</b><div class="small muted">${x.date}</div></td><td class="small">${N(SCTYPES[x.type]||SCTYPES.general)}</td><td class="num">${money(x.inh)}</td><td class="num">${money(x.res)}</td><td class="num">${x.cost?pct(x.rosi):"—"}</td><td><span class="tag" style="border-color:${REC_STYLE[x.rec][0]};color:${REC_STYLE[x.rec][0]}">${P(OPTN[x.rec])}</span></td><td style="white-space:nowrap"><button class="btn sm icon" data-pfo="${i}" title="${L("فتح","Open")}">${ICO("open")}</button> <button class="btn sm icon" data-pfd="${i}" title="${L("حذف","Delete")}">${ICO("trash")}</button></td></tr>`).join("")}</table></div>`;
+ mkChart("cPf",{type:"bar",data:{labels:pf.map(x=>x.name.length>22?x.name.slice(0,21)+"…":x.name),datasets:[{label:L("كامن","Inherent"),data:pf.map(x=>x.inh),backgroundColor:"rgba(240,82,82,.8)",borderRadius:5},{label:L("متبقٍ","Residual"),data:pf.map(x=>x.res),backgroundColor:"rgba(34,197,94,.85)",borderRadius:5}]},
+  options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{reverse:RTL(),ticks:{callback:v=>money(v)}},y:{position:RTL()?"right":"left"}},plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+money(c.parsed.x)}}}}});
+ $$("[data-pfd]").forEach(b=>b.onclick=()=>{S.portfolio.splice(+b.dataset.pfd,1);save();renderPortfolio();toast(L("حُذف من المحفظة","Removed from portfolio"));});
+ $$("[data-pfo]").forEach(b=>b.onclick=()=>{const x=S.portfolio[+b.dataset.pfo];if(!x||!x.state)return;Object.assign(S,JSON.parse(JSON.stringify(x.state)));S.preset=-1;S.chosen=null;S.plan=null;S.analyzed=true;AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);toast(L("فُتح السيناريو: ","Opened scenario: ")+x.name);});
+}
+$("#btnPfSave").onclick=()=>{
+ const sn=snapshot(),i=S.portfolio.findIndex(x=>x.name===sn.name&&x.type===sn.type);
+ if(i>=0)S.portfolio[i]=sn;else{S.portfolio.push(sn);if(S.portfolio.length>20)S.portfolio.shift();}
+ save();renderPortfolio();toast(i>=0?L("حُدّث السيناريو في المحفظة","Scenario updated in portfolio"):L("أُضيف السيناريو إلى المحفظة","Scenario added to portfolio"));
+};
+
+/* ===================== v3: File helpers, export/import/new ===================== */
+async function saveFile(fn,data,mime){
+ if(DL){try{await DL.save({filename:fn,data});toast(L("تم حفظ الملف","File saved"));return true;}catch(err){if(err&&err.code==="declined"){toast(L("أُلغي الحفظ","Save cancelled"));return false;}}}
+ try{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:mime}));a.download=fn;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},1500);toast(L("تم تنزيل الملف","File downloaded"));return true;}
+ catch(e){toast(L("التنزيل غير متاح في هذا العرض","Download unavailable in this view"));return false;}
+}
+$("#btnExport").onclick=()=>saveFile(`rcde-project-${todayStr()}.json`,JSON.stringify({app:"rcde",version:3,exported:new Date().toISOString(),state:S},null,2),"application/json");
+$("#btnImport").onclick=()=>$("#fileIn").click();
+$("#fileIn").onchange=async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ try{const j=JSON.parse(await f.text());const st=j&&j.app==="rcde"?j.state:null;
+  if(!st||!st.org||!st.fair)throw 0;
+  S=Object.assign(JSON.parse(JSON.stringify(DEF)),st);if(!Array.isArray(S.portfolio))S.portfolio=[];
+  AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="overview";toast(L("تم استيراد المشروع","Project imported"));
+ }catch(err){toast(L("الملف غير صالح — اختر ملف مشروع مُصدَّر من هذا التطبيق","Invalid file — choose a project exported from this app"));}
+};
+let _newArm=false,_newT;
+$("#btnNew").onclick=()=>{
+ if(!_newArm){_newArm=true;renderOverview();clearTimeout(_newT);_newT=setTimeout(()=>{_newArm=false;renderOverview();},3500);return;}
+ _newArm=false;const pf=S.portfolio;S=JSON.parse(JSON.stringify(DEF));S.portfolio=pf;
+ S.org.name=L("مجموعة النخبة القابضة","Elite Holding Group");loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");
+ AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="calibrate";toast(L("بدأ مشروع جديد — المحفظة محفوظة","New project started — portfolio kept"));
+};
+
+/* ===================== v3: Executive report ===================== */
+const RPT_CSS=`.rpt{background:#fff;color:#0f172a;max-width:900px;margin:0 auto;padding:44px 50px;border-radius:8px;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:13px;line-height:1.75;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.rpt *{box-sizing:border-box}.rpt h1{font-size:24px;margin:0;color:#0b1736}.rpt h2{font-size:16px;margin:26px 0 10px;padding-bottom:6px;border-bottom:2px solid #e2e8f0;color:#1e3a8a;display:flex;gap:8px;align-items:center}
+.rpt h2 .no{width:24px;height:24px;border-radius:7px;background:linear-gradient(135deg,#3b6cf6,#7c5cff);color:#fff;display:inline-grid;place-items:center;font-size:12px;flex:none}
+.rpt .cover{border-radius:14px;padding:26px 28px;background:linear-gradient(135deg,#0b1736,#1e2a6b 60%,#0e7490);color:#fff;margin-bottom:10px;position:relative;overflow:hidden}
+.rpt .cover h1{color:#fff}.rpt .cover .sub{opacity:.85;margin-top:4px}.rpt .cover .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px;opacity:.9}
+.rpt .cover .badge{display:inline-block;margin-top:14px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.35);font-weight:700}
+.rpt .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}.rpt .kpis div{border:1px solid #e2e8f0;border-radius:10px;padding:10px 12px;background:#f8fafc}
+.rpt .kpis span{display:block;font-size:11px;color:#64748b}.rpt .kpis b{font-size:18px;direction:ltr;display:block}
+.rpt table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}.rpt th,.rpt td{border:1px solid #e2e8f0;padding:6px 8px;text-align:start;vertical-align:top}.rpt th{background:#f1f5f9;color:#334155}
+.rpt .num{direction:ltr;white-space:nowrap}.rpt .dec{border-radius:12px;padding:14px 16px;border:1px solid;margin:10px 0}.rpt .dec b{font-size:17px}
+.rpt .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.rpt img{width:100%;border:1px solid #e2e8f0;border-radius:10px}
+.rpt .memo{white-space:pre-wrap;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px;font-size:12px}.rpt .memo .warn{display:block;color:#9f1239;background:#fff1f2;border:1px solid #fecdd3;border-radius:8px;padding:8px;margin:6px 0}
+.rpt .brd{display:grid;gap:8px}.rpt .brd div{border-inline-start:4px solid #3b6cf6;background:#f8fafc;padding:8px 12px;border-radius:8px}
+.rpt .foot{margin-top:28px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rpt .credit{font-weight:700;color:#92400e}.rpt .pb{break-before:page;page-break-before:always}
+.rpt .tagx{display:inline-block;padding:2px 8px;border-radius:99px;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:600;margin:2px}
+@media(max-width:700px){.rpt{padding:22px 18px}.rpt .kpis{grid-template-columns:1fr 1fr}.rpt .grid2{grid-template-columns:1fr}}`;
+function lightChart(cfg,w=820,h=330){
+ if(typeof Chart==="undefined")return "";
+ const cv=document.createElement("canvas");cv.width=w;cv.height=h;cv.style.cssText="position:fixed;left:-9999px;top:0;width:"+w+"px;height:"+h+"px";document.body.appendChild(cv);
+ const tc="#334155",gc="#e2e8f0";
+ const sc=cfg.options.scales||{};Object.values(sc).forEach(a=>{a.ticks=Object.assign({color:tc},a.ticks||{});a.grid=Object.assign({color:gc},a.grid||{});if(a.title)a.title.color=tc;});
+ cfg.options=Object.assign({},cfg.options,{responsive:false,animation:false,devicePixelRatio:2});
+ cfg.options.plugins=Object.assign({},cfg.options.plugins||{},{legend:Object.assign({labels:{color:tc}},(cfg.options.plugins||{}).legend||{})});
+ let url="";try{const c=new Chart(cv,cfg);url=c.toBase64Image("image/png",1);c.destroy();}catch(e){}
+ cv.remove();return url;
+}
+function reportCharts(){
+ const i=R.inh,r=R.res,ap=S.org.appetite,mx=Math.max(i.p99,1);
+ const pts=s=>{const Nn=s.sorted.length,xs=[];for(let k=0;k<=40;k++){const x=mx*k/40;let lo=0,hi=Nn;while(lo<hi){const md=(lo+hi)>>1;if(s.sorted[md]<=x)lo=md+1;else hi=md;}xs.push({x,y:(Nn-lo)/Nn*100});}return xs;};
+ const lec=lightChart({type:"line",data:{datasets:[{label:L("الخطر الكامن","Inherent"),data:pts(i),borderColor:"#dc2626",backgroundColor:"rgba(220,38,38,.08)",fill:true,pointRadius:0,tension:.25},{label:L("الخطر المتبقي","Residual"),data:pts(r),borderColor:"#16a34a",backgroundColor:"rgba(22,163,74,.08)",fill:true,pointRadius:0,tension:.25},{label:L("شهية المخاطر","Appetite"),data:[{x:ap,y:0},{x:ap,y:100}],borderColor:"#d97706",borderDash:[6,5],pointRadius:0}]},
+  options:{parsing:false,scales:{x:{type:"linear",ticks:{callback:v=>money(v)},title:{display:true,text:L("الخسارة السنوية","Annual loss")}},y:{min:0,max:100,ticks:{callback:v=>v+"%"},title:{display:true,text:L("احتمال التجاوز","Exceedance probability")}}},plugins:{legend:{position:"bottom"}}}});
+ const ros=lightChart({type:"bar",data:{labels:[L("الكامن","Inherent"),L("المتبقي","Residual"),L("تكلفة الضوابط","Control cost"),L("صافي الفائدة","Net benefit")],datasets:[{data:[i.mean,r.mean,R.eff.cost,R.rr-R.eff.cost],backgroundColor:["#dc2626","#16a34a","#d97706","#3b6cf6"],borderRadius:6}]},options:{scales:{y:{ticks:{callback:v=>money(v)}},x:{}},plugins:{legend:{display:false}}}},400,300);
+ return {lec,ros};
+}
+function buildReport(){
+ const o=S.org,a=S.asset,i=R.inh,r=R.res,e=R.eff,rec=R.rec,T=SCTYPES[S.scen.type],[rc]=REC_STYLE[rec.k];
+ const today=todayStr(),ch=reportCharts();
+ const ctl=CTL.filter(c=>S.ctl.includes(c.id)),m=SIZE[o.size].c,cm=R.compl;
+ const plan=(S.plan||[]).filter(x=>x.in),board=boardCards();
+ const sec=(n,t)=>`<h2><span class="no">${n}</span>${t}</h2>`;
+ return `<div class="rpt" dir="${RTL()?"rtl":"ltr"}" lang="${LANG}">
+ <div class="cover"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">${L("تقرير تنفيذي سري — لمجلس الإدارة والإدارة العليا","CONFIDENTIAL EXECUTIVE REPORT — BOARD & SENIOR LEADERSHIP")}</div>
+  <h1>${L("تقرير قرار الأمن السيبراني","Cybersecurity Decision Report")}</h1><div class="sub">${esc(a.name||"—")} · ${N(T)}</div>
+  <div class="badge">${L("القرار الموصى به","Recommended decision")}: ${P(OPTN[rec.k])}</div>
+  <div class="meta"><span>${L("المؤسسة","Organization")}: <b>${esc(o.name)}</b></span><span>${L("التاريخ","Date")}: <b>${today}</b></span><span>${L("المنهجية","Method")}: <b>Open FAIR · ISO 31000 · NIST CSF</b></span></div></div>
+ ${sec(1,L("الملخص التنفيذي","Executive summary"))}
+ <div class="kpis"><div><span>${L("الخسارة الكامنة/سنة","Inherent loss/yr")}</span><b style="color:#b91c1c">${money(i.mean)}</b></div><div><span>${L("الخسارة المتبقية/سنة","Residual loss/yr")}</span><b style="color:#15803d">${money(r.mean)}</b></div><div><span>${L("تكلفة الضوابط/سنة","Control cost/yr")}</span><b style="color:#b45309">${money(e.cost)}</b></div><div><span>ROSI</span><b style="color:#1d4ed8">${e.cost?pct(R.rosi):"—"}</b></div></div>
+ <div class="dec" style="border-color:${rc};background:${rc}12"><b style="color:${rc}">${P(OPTN[rec.k])}</b> — ${esc(rec.why)}</div>
+ <div class="brd">${board.map((c,k)=>`<div><b>${k+1}. ${c[0]}</b><br>${esc(c[1])}</div>`).join("")}</div>
+ ${sec(2,L("ملف المؤسسة والحوكمة","Organization & governance"))}
+ <table><tr><th>${L("الحجم","Size")}</th><td>${N(SIZE[o.size])}</td><th>${L("القطاع","Sector")}</th><td>${P(SECTOR[o.sector])}</td></tr>
+ <tr><th>${L("النضج (أفراد/عمليات/تقنية)","Maturity (people/process/tech)")}</th><td class="num">${o.mPeople} / ${o.mProcess} / ${o.mTech}</td><th>${L("نموذج الحوكمة","Governance model")}</th><td>${R.gov.n}</td></tr>
+ <tr><th>${L("شهية المخاطر","Risk appetite")}</th><td class="num">${money(o.appetite,true)}</td><th>${L("الامتثال","Compliance")}</th><td>${cm.map(x=>`<span class="tagx">${x}</span>`).join("")||"—"}</td></tr></table>
+ <p style="margin:6px 0 0;color:#475569">${esc(R.gov.note)}</p>
+ ${sec(3,L("السيناريو والفرز","Scenario & triage"))}
+ <p>${esc(S.scen.text)}</p>
+ <table><tr><th>${L("خطر الأصل","Asset risk")}</th><td>${R.arp.n} (${R.arp.score}/9)</td><th>${L("الشدة","Severity")}</th><td>${sev(S.scen.sev)}</td></tr>
+ <tr><th>${L("نافذة المعالجة","Remediation window")}</th><td>${R.win} ${L("يوم","days")}</td><th>${L("تقييم BRA / التوقيع","BRA / sign-off")}</th><td>${R.bra.n} — ${R.bra.sign}</td></tr></table>
+ ${sec(4,L("القياس الكمي (Open FAIR — مونت كارلو)","Quantitative analysis (Open FAIR — Monte Carlo)"))}
+ <table><tr><th></th><th>${L("المتوسط","Mean")}</th><th>P50</th><th>P90</th><th>P95</th><th>LEF</th></tr>
+ <tr><th>${L("كامن","Inherent")}</th><td class="num">${money(i.mean)}</td><td class="num">${money(i.p50)}</td><td class="num">${money(i.p90)}</td><td class="num">${money(i.p95)}</td><td class="num">${i.lef.toFixed(2)}</td></tr>
+ <tr><th>${L("متبقٍ","Residual")}</th><td class="num">${money(r.mean)}</td><td class="num">${money(r.p50)}</td><td class="num">${money(r.p90)}</td><td class="num">${money(r.p95)}</td><td class="num">${r.lef.toFixed(2)}</td></tr></table>
+ <div class="grid2" style="grid-template-columns:1.6fr 1fr;margin-top:10px">${ch.lec?`<img src="${ch.lec}" alt="LEC">`:""}${ch.ros?`<img src="${ch.ros}" alt="ROSI">`:""}</div>
+ ${R.sens?`<p style="color:#475569;margin-top:8px">${L("أكثر العوامل تأثيراً في الخطر المتبقي:","Top drivers of residual risk:")} ${R.sens.items.slice(0,3).map(x=>`<span class="tagx">${P(SENS_LBL[x.k])}</span>`).join("")}</p>`:""}
+ ${sec(5,L("الضوابط المختارة","Selected controls"))}
+ <table><tr><th>CSF</th><th>${L("الضابط","Control")}</th><th>ISO 27001</th><th>NIST 800-53</th><th>${L("التكلفة/سنة","Cost/yr")}</th></tr>
+ ${ctl.map(c=>`<tr><td>${c.f}</td><td>${N(c)}</td><td class="num">${c.iso}</td><td class="num">${c.nist}</td><td class="num">${money(c.cost*m)}</td></tr>`).join("")}</table>
+ ${sec(6,L("مصفوفة RACI","RACI matrix"))}
+ <table style="font-size:10.5px"><tr><th>${L("النشاط","Activity")}</th>${ROLES.map(x=>`<th style="text-align:center">${P(x)}</th>`).join("")}</tr>${ACTS.map(([n],k)=>`<tr><td>${P(n)}</td>${ROLES.map((_,j)=>`<td style="text-align:center;font-weight:700;color:${{R:"#1d4ed8",A:"#be123c",C:"#b45309",I:"#475569"}[S.raci?.[k]?.[j]]||"#94a3b8"}">${S.raci?.[k]?.[j]||""}</td>`).join("")}</tr>`).join("")}</table>
+ ${sec(7,L("خطة النجاح — 90 يوماً","Success plan — 90 days"))}
+ <table><tr><th>${L("الأولوية","Priority")}</th><th>${L("الحالي→المستهدف","Current→Target")}</th><th>${L("الأهداف","Goals")}</th><th>${L("المقاييس","Metrics")}</th><th>${L("المالك","Owner")}</th></tr>
+ ${plan.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td class="num">${x.cur} → ${x.tgt}</td><td>${esc(x.goals)}</td><td>${esc(x.metric)}</td><td>${esc(x.owner)}</td></tr>`).join("")}</table>
+ <div class="pb"></div>
+ ${sec(8,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
+ <div class="memo">${memoText()}</div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v3.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v3.0 — probabilistic estimates for decision support")}</span></div>
+ </div>`;
+}
+let _rptHTML="";
+function openReport(){
+ if(!R.inh)return;
+ _rptHTML=buildReport();$("#rpBody").innerHTML=`<style>${RPT_CSS}</style>`+_rptHTML;
+ $("#rpPrint").style.display=IN_CLAUDE?"none":"";
+ $("#reportView").classList.add("on");$("#reportView").scrollTop=0;
+}
+$("#btnReport").onclick=openReport;$("#btnReport2").onclick=openReport;
+$("#lnkReport").onclick=e=>{e.preventDefault();openReport();};
+$("#rpClose").onclick=()=>$("#reportView").classList.remove("on");
+$("#rpPrint").onclick=()=>{try{window.print();}catch(e){toast(L("الطباعة غير متاحة هنا — نزّل ملف HTML","Printing unavailable here — download the HTML"));}};
+$("#rpDl").onclick=()=>{
+ const doc=`<!DOCTYPE html><html lang="${LANG}" dir="${RTL()?"rtl":"ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${L("تقرير قرار الأمن السيبراني","Cybersecurity Decision Report")} — ${esc(S.asset.name||"")}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#e2e8f0;padding:24px 10px}${RPT_CSS}@media print{body{background:#fff;padding:0}.rpt{box-shadow:none;max-width:none;padding:0}@page{size:A4;margin:12mm}}</style></head><body>${_rptHTML}</body></html>`;
+ saveFile(L("تقرير-تنفيذي","executive-report")+"-"+todayStr()+".html",doc,"text/html");
+};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#reportView").classList.remove("on");$("#tourM").classList.remove("on");$("#setM").classList.remove("on");}});
+
+/* ===================== v3: Welcome tour ===================== */
+let _tour=0;
+function tourSlides(){return [
+ ["shield",L("أهلاً بك في محرك القرارات","Welcome to the Decision Engine"),L("حوّل أي مشكلة أمنية إلى أرقام مالية وقرار واضح وخطة عمل — بأسلوب هادئ قائم على الأرقام، مستند إلى منهجية Rational Cybersecurity for Business.","Turn any security issue into financial numbers, a clear decision and an action plan — calm and numbers-based, built on the Rational Cybersecurity for Business method.")],
+ ["building",L("١. عرّف مؤسستك","1. Calibrate your organization"),L("في تبويب «معايرة المؤسسة» حدّد الحجم والقطاع والنضج وشهية المخاطر. يستنتج النظام القوانين ونموذج الحوكمة والأولويات.","In “Calibration” set size, sector, maturity and risk appetite. The engine infers regulations, the governance model and priorities.")],
+ ["funnel",L("٢. صف المشكلة واضغط «تحليل»","2. Describe the issue, press “Analyze”"),L("اكتب السيناريو أو اختر واحداً جاهزاً، وعبّئ معلومات الأصل، ثم اضغط زر التحليل في الأعلى.","Write a scenario or pick a ready one, fill in the asset details, then press the Analyze button at the top.")],
+ ["calc",L("٣. اقرأ الأرقام وقرّر","3. Read the numbers & decide"),L("لوحة القيادة تعرض القرار الموصى به ومؤشر الخطر مقابل الشهية. عدّل الضوابط في تبويب المعالجة وراقب تغيّر الخسارة والعائد فوراً.","The dashboard shows the recommended decision and risk vs appetite. Adjust controls in Treatment and watch loss and ROI update instantly.")],
+ ["printer",L("٤. اطبع التقرير وشارك الخطة","4. Print the report, share the plan"),L("أنشئ تقريراً تنفيذياً جاهزاً لمجلس الإدارة بضغطة واحدة، واحفظ السيناريوهات في المحفظة لمقارنتها.<br><br><b style='color:#f5c66b'>تم إعداده بواسطة الطالب أثير بلال محمد</b>","Generate a board-ready executive report in one click, and save scenarios to the portfolio to compare them.<br><br><b style='color:#f5c66b'>Prepared by student Ather Bilal Mohammed</b>")]
+];}
+function renderTour(){
+ const sl=tourSlides(),[ic,t,d]=sl[_tour];
+ $("#tourBody").innerHTML=`<div class="slide-ic">${ICO(ic)}</div><h3>${t}</h3><p>${d}</p>`;
+ $("#tourDots").innerHTML=sl.map((_,k)=>`<i class="${k===_tour?"on":""}"></i>`).join("");
+ $("#tourSkip").textContent=L("تخطي","Skip");$("#tourPrev").textContent=L("السابق","Back");$("#tourPrev").style.visibility=_tour?"visible":"hidden";
+ $("#tourNext").textContent=_tour===sl.length-1?L("ابدأ الآن","Get started"):L("التالي","Next");
+}
+function openTour(){_tour=0;renderTour();$("#tourM").classList.add("on");}
+function closeTour(){$("#tourM").classList.remove("on");try{localStorage.setItem("rcde_tour","1");}catch(e){}}
+$("#tourNext").onclick=()=>{if(_tour<tourSlides().length-1){_tour++;renderTour();}else{closeTour();location.hash="overview";}};
+$("#tourPrev").onclick=()=>{if(_tour>0){_tour--;renderTour();}};
+$("#tourSkip").onclick=closeTour;
+$("#tourM").addEventListener("click",e=>{if(e.target.id==="tourM")closeTour();});
+$("#btnHelp").onclick=openTour;$("#btnTour").onclick=openTour;$("#lnkTour").onclick=e=>{e.preventDefault();openTour();};
+
 /* ===================== Tabs routing ===================== */
-const TABS=["calibrate","triage","fair","treat","plan"];
-function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"calibrate";
+const TABS=["overview","calibrate","triage","fair","treat","plan"];
+function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"overview";
  $$("nav.tabs a").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
  Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});}
 window.addEventListener("hashchange",route);
 
 /* ===================== Init ===================== */
-applyStatic();
+fillIcons();applyStatic();fillIcons();
 if(!S.scen.text){loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");}
 bindAll();route();recompute(true);
 loadKey();setStatus("idle");
+setTimeout(()=>{$("#splash").classList.add("off");try{if(!localStorage.getItem("rcde_tour"))openTour();}catch(e){}},650);
 (async()=>{
  let w=null;for(let k=0;k<20&&!(w=window.claude);k++)await new Promise(r=>setTimeout(r,250));
  try{if(w&&typeof w.use==="function"){
