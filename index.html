@@ -572,6 +572,34 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
 .tk-badge{background:linear-gradient(135deg,#f05252,#e11d48)!important;border-color:transparent!important;color:#fff!important;box-shadow:0 0 10px rgba(240,82,82,.55)}
 .tk-badge[hidden]{display:none}
 
+/* v4.5: workspaces, setup, notifications */
+.ws-btn{display:flex;align-items:center;gap:10px;width:100%;padding:9px 11px;border-radius:13px;border:1px solid rgba(245,198,107,.3);background:linear-gradient(135deg,rgba(245,198,107,.1),rgba(124,92,255,.07));color:var(--tx);font:inherit;cursor:pointer;text-align:start;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 2px 0 rgba(0,0,0,.3)}
+.ws-btn:hover{border-color:rgba(245,198,107,.6)}.ws-btn>.ico,.ws-btn>span:first-child .ico{width:18px;height:18px;color:var(--gold)}
+.ws-btn .lb{flex:1;min-width:0}.ws-btn small{display:block;font-size:10.5px;color:var(--mu)}.ws-btn b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-btn>i{font-style:normal;font-size:11px;font-weight:700;color:#1a1204;background:var(--gold);border-radius:99px;padding:0 6px}.ws-btn>i:empty{display:none}
+.ws-btn span.lb:last-child{flex:none;color:var(--mu)}
+body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .ws-btn>i{display:none}
+.ws-list{display:grid;gap:8px;max-height:50vh;overflow:auto}
+.ws-row{display:flex;align-items:center;gap:10px;padding:10px;border-radius:12px;background:var(--bg2);border:1px solid var(--line)}
+.ws-row.on{border-color:rgba(245,198,107,.55);box-shadow:inset 0 0 0 1px rgba(245,198,107,.25)}
+.ws-av{width:38px;height:38px;border-radius:11px;flex:none;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;background:var(--grad);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #27359b}
+.ws-m{flex:1;min-width:0;cursor:pointer}.ws-m b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ws-m small{color:var(--mu);font-size:11.5px}
+.ws-row:not(.on) .ws-m:hover b{color:var(--ac2)}
+.su-steps{display:flex;gap:6px;justify-content:center;margin-bottom:6px}.su-steps i{width:34px;height:5px;border-radius:9px;background:var(--line2)}.su-steps i.on{background:var(--grad)}
+#setupM .bx{text-align:start}#setupM h3{text-align:center}#setupM .slide-ic{margin-top:10px}
+.bellw{position:relative}
+#btnBell{position:relative}#bellN{position:absolute;top:-5px;inset-inline-end:-5px;min-width:18px;height:18px;border-radius:99px;background:linear-gradient(135deg,#f05252,#e11d48);color:#fff;font:700 10.5px/18px system-ui;font-style:normal;text-align:center;padding:0 4px;box-shadow:0 0 10px rgba(240,82,82,.6)}
+#bellN[hidden]{display:none}
+.notes{position:absolute;top:calc(100% + 10px);inset-inline-end:-60px;width:360px;max-width:calc(100vw - 24px);background:var(--panel);border:1px solid var(--line2);border-radius:16px;box-shadow:var(--depth-hi);z-index:60;display:none;overflow:hidden}
+.notes.on{display:block;animation:pop3d .2s cubic-bezier(.2,.8,.2,1)}
+.notes-h{display:flex;align-items:center;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line)}.notes-h .btn{box-shadow:none;padding:4px 8px;font-size:11.5px}
+.notes-l{max-height:55vh;overflow:auto;padding:6px}
+.nt{display:flex;gap:10px;padding:9px;border-radius:11px;cursor:pointer;align-items:flex-start}.nt:hover{background:rgba(124,140,255,.07)}
+.nt.un{background:rgba(91,140,255,.08)}.nt.un b::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac);margin-inline-end:6px;vertical-align:middle}
+.nt-i{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,var(--c),color-mix(in srgb,var(--c) 50%,#000))}.nt-i .ico{width:15px;height:15px}
+.nt b{display:block;font-size:13px}.nt small{display:block;color:var(--mu);font-size:12px}.nt em{display:block;font-style:normal;color:var(--mu2);font-size:11px;margin-top:2px}
+@media(max-width:720px){.notes{position:fixed;top:70px;inset-inline:12px;width:auto}#btnBell{padding:8px 9px}}
+
 /* ================= v4 phone: app layout ================= */
 @media(max-width:720px){
  .app{display:block}
@@ -615,8 +643,9 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v4.4</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v4.5</span></span></div>
   </div>
+  <button class="ws-btn" id="btnWs" type="button" title="Organizations"><span data-i="building"></span><span class="lb"><small data-en="Organization">المؤسسة</small><b id="wsName"></b></span><i id="wsCount"></i><span class="lb" data-i="swapv"></span></button>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
   <nav class="tabs snav" id="tabs">
     <div class="sg" data-en="Home">الرئيسية</div>
@@ -646,6 +675,8 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
   <div class="logo mlogo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
   <div class="ptitle"><div class="crumb" id="pgCrumb"></div><h1 id="pgTitle" data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</h1></div>
   <div class="sp"></div>
+  <div class="bellw"><button class="btn icon" id="btnBell" aria-label="Notifications"><span data-i="bell"></span><i id="bellN" hidden></i></button>
+    <div class="notes" id="notesP"><div class="notes-h"><b data-en="Notifications">الإشعارات</b><span class="sp" style="flex:1"></span><button class="btn sm ghost" id="notesAll" data-en="Mark all read">تحديد الكل كمقروء</button><button class="btn sm ghost" id="notesClr" data-en="Clear">مسح</button></div><div class="notes-l" id="notesL"></div></div></div>
   <span class="tag a offline" id="offTag" hidden><span data-i="wifioff"></span><span data-en="Offline — local engine">غير متصل — المحرك المحلي</span></span>
   <div class="status"><span class="dot" id="aiDot"></span><span id="aiStat"></span></div>
   <button class="btn icon msearch" id="btnPalette2" type="button" aria-label="Search"><span data-i="search"></span></button>
@@ -965,7 +996,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.4">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.4</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.5">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.5</div>
 </footer>
 </div>
 </div>
@@ -998,6 +1029,7 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
 <div id="reportView">
   <div class="rpt-bar">
     <button class="btn pri sm" id="rpPrint"><span data-i="printer"></span><span data-en="Print / Save as PDF">طباعة / حفظ PDF</span></button>
+    <button class="btn gold sm" id="rpPdf" hidden><span data-i="pdf"></span><span data-en="Save PDF">حفظ PDF</span></button>
     <button class="btn sm" id="rpDl"><span data-i="download"></span><span data-en="Download HTML">تنزيل HTML</span></button>
     <button class="btn sm" id="rpClose"><span data-en="Close">إغلاق</span></button>
   </div>
@@ -1012,6 +1044,15 @@ input[type=date]::-webkit-calendar-picker-indicator{filter:invert(.8);cursor:poi
  <div class="cmd-hint"><span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="navigate">تنقّل</span></span><span><kbd>Enter</kbd> <span data-en="run">تنفيذ</span></span><span><kbd>Ctrl K</kbd> <span data-en="open / close">فتح / إغلاق</span></span></div>
 </div></div>
 <div class="dropzone" id="dropZ"><div><span data-i="upload"></span><b data-en="Drop a project or scan report">أفلت ملف المشروع أو تقرير الفحص</b><small>.json · .nessus · .xml · .csv</small></div></div>
+<div class="modal" id="wsM"><div class="bx" style="max-width:560px">
+ <h3><span data-i="building"></span> <span data-en="Organizations">المؤسسات</span></h3>
+ <div class="small muted" style="margin-bottom:12px" data-en="Keep a separate workspace for every company you assess — each has its own scenario, portfolio, scans, vulnerabilities and action plan.">مساحة عمل مستقلة لكل شركة تقيّمها — لكل منها سيناريو ومحفظة وفحص مواقع وثغرات وخطة عمل خاصة بها.</div>
+ <div id="wsList" class="ws-list"></div>
+ <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn pri sm" id="wsNew"><span data-i="plus"></span><span data-en="New organization">مؤسسة جديدة</span></button><button class="btn sm" id="wsClose" data-en="Close">إغلاق</button></div>
+</div></div>
+<div class="modal tour" id="setupM"><div class="bx"><div id="suBody"></div>
+ <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn sm ghost" id="suSkip"></button><div class="row"><button class="btn sm" id="suPrev"></button><button class="btn pri sm" id="suNext"></button></div></div>
+</div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1208,7 +1249,7 @@ let R={};
 try{const sv=JSON.parse(localStorage.getItem("rcde_v2")||"null");if(sv&&sv.org)S=Object.assign(S,sv);}catch(e){}
 if(!Array.isArray(S.portfolio))S.portfolio=[];
 if(!Array.isArray(S.history))S.history=[];
-function save(){try{localStorage.setItem("rcde_v2",JSON.stringify(S));}catch(e){}}
+function save(){try{localStorage.setItem("rcde_v2",JSON.stringify(S));}catch(e){}if(typeof wsTouch==="function"&&typeof WS!=="undefined")wsTouch();}
 const AIx=()=>AI&&AI.lang===LANG?AI:null; // AI text only shown in its language
 
 /* ===================== Binding ===================== */
@@ -2254,7 +2295,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.4 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.4 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.5 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.5 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
@@ -2272,6 +2313,7 @@ function openReport(){
  if(!R.inh)return;
  _rptHTML=buildReport();$("#rpBody").innerHTML=`<style>${RPT_CSS}</style>`+_rptHTML;
  $("#rpPrint").style.display=IN_CLAUDE?"none":"";
+ $("#rpPdf").hidden=!(window.desktop&&window.desktop.pdf);$("#rpPdf").onclick=reportPDF;
  $("#reportView").classList.add("on");$("#reportView").scrollTop=0;
 }
 $("#btnReport").onclick=openReport;$("#btnReport2").onclick=openReport;
@@ -2279,10 +2321,10 @@ $("#lnkReport").onclick=e=>{e.preventDefault();openReport();};
 $("#rpClose").onclick=()=>$("#reportView").classList.remove("on");
 $("#rpPrint").onclick=()=>{try{window.print();}catch(e){toast(L("الطباعة غير متاحة هنا — نزّل ملف HTML","Printing unavailable here — download the HTML"));}};
 $("#rpDl").onclick=()=>{
- const doc=`<!DOCTYPE html><html lang="${LANG}" dir="${RTL()?"rtl":"ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${L("تقرير قرار الأمن السيبراني","Cybersecurity Decision Report")} — ${esc(S.asset.name||"")}</title><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet"><style>body{margin:0;background:#e2e8f0;padding:24px 10px}${RPT_CSS}@media print{body{background:#fff;padding:0}.rpt{box-shadow:none;max-width:none;padding:0}@page{size:A4;margin:12mm}}</style></head><body>${_rptHTML}</body></html>`;
+ const doc=reportDoc("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap");
  saveFile(L("تقرير-تنفيذي","executive-report")+"-"+todayStr()+".html",doc,"text/html");
 };
-document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePalette();$("#reportView").classList.remove("on");$("#tourM").classList.remove("on");$("#setM").classList.remove("on");}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closePalette();closeWs();closeSetup();$("#notesP").classList.remove("on");$("#reportView").classList.remove("on");$("#tourM").classList.remove("on");$("#setM").classList.remove("on");}});
 
 /* ===================== v3: Welcome tour ===================== */
 let _tour=0;
@@ -2303,7 +2345,7 @@ function renderTour(){
 }
 function openTour(){_tour=0;renderTour();$("#tourM").classList.add("on");}
 function closeTour(){$("#tourM").classList.remove("on");try{localStorage.setItem("rcde_tour","1");}catch(e){}}
-$("#tourNext").onclick=()=>{if(_tour<tourSlides().length-1){_tour++;renderTour();}else{closeTour();location.hash="overview";}};
+$("#tourNext").onclick=()=>{if(_tour<tourSlides().length-1){_tour++;renderTour();}else{closeTour();location.hash="overview";if(!S.analyzed)openSetup();}};
 $("#tourPrev").onclick=()=>{if(_tour>0){_tour--;renderTour();}};
 $("#tourSkip").onclick=closeTour;
 $("#tourM").addEventListener("click",e=>{if(e.target.id==="tourM")closeTour();});
@@ -2532,6 +2574,9 @@ function commands(){
  if(DESK)C.push({g:G.act,i:"radar",n:L("افحص كل المواقع المراقبة الآن","Scan all monitored sites now"),kw:"scan فحص موقع domain",run:async()=>{location.hash="scan";for(const t of S.scan.targets)await runScan(t,false);}});
  C.push({g:G.act,i:"upload",n:L("استيراد تقرير فحص ثغرات (Nessus / OpenVAS / Defender)","Import a vulnerability report (Nessus / OpenVAS / Defender)"),kw:"nessus openvas defender report vulnerability ثغرات تقرير",run:()=>{location.hash="vulns";setTimeout(()=>$("#vFile")?.click(),200);}});
  C.push({g:G.act,i:"kanban",n:L("أضف الثغرات وفحص المواقع إلى خطة العمل","Add vulnerabilities & site findings to the action plan"),kw:"tasks مهام خطة plan",run:()=>{tasksFromVulns();tasksFromScans();location.hash="tasks";}});
+ C.push({g:G.act,i:"wand",n:L("الإعداد السريع للمؤسسة","Quick organization setup"),kw:"setup wizard اعداد مؤسسة",run:openSetup});
+ C.push({g:G.act,i:"building",n:L("المؤسسات — تبديل أو إضافة","Organizations — switch or add"),kw:"workspace organization company مؤسسة شركة",run:openWs});
+ WS.list.filter(w=>w.id!==WS.cur).forEach(w=>C.push({g:L("المؤسسات","Organizations"),i:"swapv",n:L("انتقل إلى: ","Switch to: ")+w.name,kw:w.name,run:()=>wsSwitch(w.id)}));
  C.push({g:G.act,i:"help",n:L("الجولة التعريفية","Welcome tour"),kw:"tour help guide دليل جوله",run:openTour});
  PRESETS.forEach((p,i)=>C.push({g:G.pre,i:"file",n:N(p),k:N(SCTYPES[p.t]),kw:p.n+" "+p.nE+" "+SCTYPES[p.t].n+" "+SCTYPES[p.t].nE,run:()=>{loadPreset(i);bindAll();save();location.hash="triage";toast(L("حُمّل السيناريو — اضغط «تحليل»","Scenario loaded — press “Analyze”"));}}));
  return C;
@@ -2674,8 +2719,9 @@ async function runScan(t,auto){
   if(prev&&ev.score<=prev.score-5)msgs.push(L(`انخفض التقييم من ${prev.score} إلى ${ev.score}`,`Score dropped from ${prev.score} to ${ev.score}`));
   if(prev&&(ev.counts.C+ev.counts.H)>((prev.c||{}).C||0)+((prev.c||{}).H||0))msgs.push(L("ظهرت مشكلات حرجة/عالية جديدة","New critical/high issues"));
   if(days!=null&&days<14)msgs.push(L(`شهادة TLS تنتهي خلال ${days} يوم`,`TLS certificate expires in ${days} days`));
-  if(msgs.length)DESK.notify(L("تنبيه أمني: ","Security alert: ")+r.domain,msgs.join(" · "));
+  if(msgs.length){DESK.notify(L("تنبيه أمني: ","Security alert: ")+r.domain,msgs.join(" · "));pushNote("scan",L("تنبيه أمني: ","Security alert: ")+r.domain,msgs.join(" · "),"scan");}
  }
+ if(!auto&&(ev.counts.C+ev.counts.H))pushNote("scan",L(`فحص ${r.domain}: التقييم ${ev.grade}`,`Scan of ${r.domain}: grade ${ev.grade}`),L(`${ev.counts.C} حرجة و${ev.counts.H} عالية`,`${ev.counts.C} critical, ${ev.counts.H} high`),"scan");
  if(!auto)toast(L(`اكتمل فحص ${r.domain}: التقييم ${ev.grade} (${ev.score}/100)`,`Scan of ${r.domain} done: grade ${ev.grade} (${ev.score}/100)`));
 }
 function dueTargets(){const now=Date.now();return S.scan.targets.filter(t=>FREQ[t.freq]&&FREQ[t.freq][2]&&(!t.last||now-t.last>=FREQ[t.freq][2]));}
@@ -2865,7 +2911,7 @@ async function importReports(files){
  }
  if(S.vuln.items.length>8000){S.vuln.items.splice(0,S.vuln.items.length-8000);toast(L("احتُفظ بآخر 8000 نتيجة فقط","Kept only the latest 8,000 findings"));}
  S.vuln.ai=null;save();location.hash="vulns";renderVulns();
- if(added)toast(L(`استُوردت ${added} ثغرة`,`Imported ${added} findings`));
+ if(added){toast(L(`استُوردت ${added} ثغرة`,`Imported ${added} findings`));const A=vulnAgg();if(A.cnt.C||A.expl)pushNote("vuln",L("تقرير ثغرات جديد","New vulnerability report"),L(`${A.cnt.C} حرجة · ${A.expl} لها استغلال علني`,`${A.cnt.C} critical · ${A.expl} publicly exploitable`),"vulns");}
 }
 function loadDemoReport(){
  ensureVuln();const id=Date.now();
@@ -3086,7 +3132,7 @@ async function autoBackup(force){
 function overdueReminder(){
  if(!DESK)return;ensureTasks();const n=S.tasks.filter(isLate).length,day=todayStr();
  let last="";try{last=localStorage.getItem("rcde_od")||"";}catch(e){}
- if(n&&last!==day){DESK.notify(L("مهام متأخرة","Overdue tasks"),L(`لديك ${n} مهمة متأخرة في خطة العمل`,`You have ${n} overdue tasks in the action plan`));try{localStorage.setItem("rcde_od",day);}catch(e){}}
+ if(n&&last!==day){pushNote("task",L("مهام متأخرة","Overdue tasks"),L(`${n} مهمة متأخرة في خطة العمل`,`${n} overdue tasks in the action plan`),"tasks");DESK.notify(L("مهام متأخرة","Overdue tasks"),L(`لديك ${n} مهمة متأخرة في خطة العمل`,`You have ${n} overdue tasks in the action plan`));try{localStorage.setItem("rcde_od",day);}catch(e){}}
 }
 if(DESK){setTimeout(()=>{autoBackup(false);overdueReminder();},20000);setInterval(()=>{autoBackup(false);overdueReminder();},60*60*1000);}
 
@@ -3095,8 +3141,138 @@ function renderDeskTools(){const b=$("#deskTools");if(!b)return;if(!DESK||!DESK.
  b.innerHTML=`<button class="btn" id="btnBk">${ICO("save")}${L("نسخة احتياطية الآن","Back up now")}</button><button class="btn" id="btnBkDir">${ICO("folder")}${L("مجلد النسخ الاحتياطية","Backups folder")}</button>`;
  $("#btnBk").onclick=()=>autoBackup(true);$("#btnBkDir").onclick=()=>DESK.openBackups();}
 
+/* ===================== v4.5: Workspaces (several organizations) ===================== */
+// The active organization lives in localStorage "rcde_v2" (as before); the others in "rcde_ws_<id>".
+Object.assign(ICONS,{
+ swapv:'<path d="M7 4v16M3 8l4-4 4 4M17 20V4M21 16l-4 4-4-4"/>',
+ copy:'<rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/>',
+ check2:'<path d="M20 6L9 17l-5-5"/>',
+ wand:'<path d="M15 4V2M15 16v-2M8 9h2M20 9h2M17.8 11.8L19 13M17.8 6.2L19 5M3 21l9-9M12.2 6.2L11 5"/>',
+ pdf:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h1.5a1.5 1.5 0 0 0 0-3H9v6M15 12v6"/>'
+});
+const WSK="rcde_wsl";
+function wsLoad(){let w=null;try{w=JSON.parse(localStorage.getItem(WSK)||"null");}catch(e){}
+ if(!w||!Array.isArray(w.list)||!w.list.length){w={list:[{id:"w"+Date.now(),name:S.org.name,updated:todayStr()}],cur:null};w.cur=w.list[0].id;}
+ if(!w.list.some(x=>x.id===w.cur))w.cur=w.list[0].id;return w;}
+var WS=wsLoad();
+function wsSave(){try{localStorage.setItem(WSK,JSON.stringify(WS));}catch(e){}}
+function wsTouch(){const c=WS.list.find(x=>x.id===WS.cur);if(c){c.name=S.org.name||c.name;c.updated=todayStr();}wsSave();renderWsBtn();}
+wsSave();
+function wsGet(id){if(id===WS.cur)return JSON.parse(JSON.stringify(S));try{return JSON.parse(localStorage.getItem("rcde_ws_"+id)||"null");}catch(e){return null;}}
+function wsPut(id,st){try{localStorage.setItem("rcde_ws_"+id,JSON.stringify(st));}catch(e){toast(L("المساحة ممتلئة — احذف مؤسسات قديمة أو صدّرها","Storage full — remove or export old organizations"));}}
+function wsActivate(st){
+ S=Object.assign(JSON.parse(JSON.stringify(DEF)),st||{});
+ ["portfolio","history","tasks"].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[];});ensureScan();ensureVuln();
+ AI=null;document.body.classList.remove("has-ai");setStatus("idle");_last.inh=_last.res=_last.rosi=_last.sc=undefined;
+ bindAll();recompute(true);save();const h=location.hash.slice(1);route();if(h==="scan")renderScan();if(h==="vulns")renderVulns();if(h==="tasks")renderTasks();
+}
+function wsSwitch(id){
+ if(id===WS.cur)return;const st=wsGet(id);if(!st){toast(L("تعذّر فتح المؤسسة","Could not open organization"));return;}
+ wsPut(WS.cur,S);WS.cur=id;try{localStorage.removeItem("rcde_ws_"+id);}catch(e){}wsSave();
+ wsActivate(st);closeWs();toast(L("انتقلت إلى: ","Switched to: ")+S.org.name);
+}
+function wsNew(){
+ wsPut(WS.cur,S);const id="w"+Date.now(),n=WS.list.length+1;
+ WS.list.push({id,name:L(`مؤسسة جديدة ${n}`,`New organization ${n}`),updated:todayStr()});WS.cur=id;wsSave();
+ const st=JSON.parse(JSON.stringify(DEF));st.org.name=L(`مؤسسة جديدة ${n}`,`New organization ${n}`);
+ wsActivate(st);loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");bindAll();recompute(true);wsTouch();closeWs();openSetup();
+}
+function wsDup(id){
+ const st=wsGet(id);if(!st)return;if(id===WS.cur)wsPut(WS.cur,S);
+ const nid="w"+Date.now();st.org.name=(st.org.name||"")+L(" (نسخة)"," (copy)");
+ WS.list.push({id:nid,name:st.org.name,updated:todayStr()});wsPut(nid,st);wsSave();renderWs();toast(L("نُسخت المؤسسة","Organization duplicated"));
+}
+let _wsDel=null,_wsDelT;
+function wsDelete(id){
+ if(WS.list.length<2){toast(L("لا يمكن حذف المؤسسة الوحيدة","You can't delete the only organization"));return;}
+ if(_wsDel!==id){_wsDel=id;renderWs();clearTimeout(_wsDelT);_wsDelT=setTimeout(()=>{_wsDel=null;renderWs();},3500);return;}
+ _wsDel=null;const nm=(WS.list.find(x=>x.id===id)||{}).name;
+ if(id===WS.cur){const other=WS.list.find(x=>x.id!==id);const st=wsGet(other.id);WS.cur=other.id;try{localStorage.removeItem("rcde_ws_"+other.id);}catch(e){}WS.list=WS.list.filter(x=>x.id!==id);wsSave();wsActivate(st);}
+ else{try{localStorage.removeItem("rcde_ws_"+id);}catch(e){}WS.list=WS.list.filter(x=>x.id!==id);wsSave();}
+ renderWs();toast(L("حُذفت: ","Deleted: ")+nm);
+}
+function renderWsBtn(){const b=$("#wsName");if(b)b.textContent=S.org.name||"—";const c=$("#wsCount");if(c)c.textContent=WS.list.length>1?WS.list.length:"";}
+function renderWs(){
+ const box=$("#wsList");if(!box)return;
+ box.innerHTML=WS.list.map(w=>{const cur=w.id===WS.cur,st=cur?S:wsGet(w.id)||{},pf=(st.portfolio||[]).length,tk=(st.tasks||[]).filter(t=>t.status!=="done").length;
+  return `<div class="ws-row ${cur?"on":""}"><div class="ws-av">${esc((w.name||"?").trim().charAt(0)||"?")}</div><div class="ws-m" data-wsgo="${w.id}"><b>${esc(cur?S.org.name:w.name)}</b><small>${cur?L("المؤسسة الحالية","Current organization")+" · ":""}${L("محفظة","portfolio")} ${pf} · ${L("مهام مفتوحة","open tasks")} ${tk} · ${w.updated||""}</small></div>
+   <button class="btn sm icon" data-wsdup="${w.id}" title="${L("نسخ","Duplicate")}">${ICO("copy")}</button><button class="btn sm icon ${_wsDel===w.id?"danger":""}" data-wsdel="${w.id}" title="${_wsDel===w.id?L("اضغط مرة ثانية للتأكيد","Click again to confirm"):L("حذف","Delete")}">${ICO("trash")}</button></div>`;}).join("");
+ $$("[data-wsgo]").forEach(e=>e.onclick=()=>wsSwitch(e.dataset.wsgo));
+ $$("[data-wsdup]").forEach(b=>b.onclick=()=>wsDup(b.dataset.wsdup));
+ $$("[data-wsdel]").forEach(b=>b.onclick=()=>wsDelete(b.dataset.wsdel));
+}
+function openWs(){renderWs();$("#wsM").classList.add("on");}
+function closeWs(){$("#wsM").classList.remove("on");}
+$("#btnWs").onclick=openWs;$("#wsClose").onclick=closeWs;$("#wsNew").onclick=wsNew;
+$("#wsM").addEventListener("click",e=>{if(e.target.id==="wsM")closeWs();});
+
+/* ===================== v4.5: Quick setup wizard ===================== */
+let _su=0,SU=null;
+function openSetup(){
+ const o=S.org;SU={name:o.name,sector:o.sector,region:o.region,size:o.size,public:o.public,critical:o.critical,structure:o.structure,mat:avgMat()>=3.5?"high":avgMat()>=2.25?"medium":"low",pressure:o.pressure};
+ _su=0;renderSetup();$("#setupM").classList.add("on");
+}
+function closeSetup(){$("#setupM").classList.remove("on");}
+function renderSetup(){
+ const opt=(sel,list)=>list.map(([v,a,e])=>`<option value="${v}" ${sel===v?"selected":""}>${L(a,e)}</option>`).join("");
+ const segs=(k,list)=>`<div class="seg" data-su="${k}">${list.map(([v,a,e])=>`<button type="button" data-v="${v}" class="${SU[k]===v?"on":""}">${L(a,e)}</button>`).join("")}</div>`;
+ const steps=[
+  [L("من هي المؤسسة؟","Who is the organization?"),`<label class="f"><span>${L("اسم المؤسسة","Organization name")}</span><input type="text" id="suName" value="${esc(SU.name)}"></label>
+   <label class="f"><span>${L("القطاع","Sector")}</span><select id="suSector">${opt(SU.sector,[["finance","الخدمات المالية والمصرفية","Financial services"],["health","الرعاية الصحية","Healthcare"],["energy","الطاقة والمرافق","Energy & utilities"],["retail","التجزئة والتجارة الإلكترونية","Retail & e-commerce"],["tech","التقنية والبرمجيات","Technology & SaaS"],["manufacturing","التصنيع","Manufacturing"],["gov","الحكومة والقطاع العام","Government"],["education","التعليم","Education"]])}</select></label>
+   <label class="f"><span>${L("البلد / النطاق","Country / scope")}</span><select id="suRegion">${opt(SU.region,[["iq","العراق","Iraq"],["sa","السعودية","Saudi Arabia"],["ae","الإمارات","UAE"],["mena","الشرق الأوسط وشمال أفريقيا","MENA"],["eu","الاتحاد الأوروبي","European Union"],["us","الولايات المتحدة","United States"],["global","عالمي","Global"]])}</select></label>`],
+  [L("الحجم والطبيعة","Size & nature"),`<label class="f"><span>${L("الحجم (الإيرادات السنوية)","Size (annual revenue)")}</span>${segs("size",[["small","صغيرة","Small"],["medium","متوسطة","Medium"],["large","كبيرة","Large"]])}</label>
+   <label class="f"><span>${L("البنية","Structure")}</span>${segs("structure",[["single","كيان واحد","Single entity"],["multi","وحدات متعددة","Multiple units"],["conglo","مجموعة","Group"]])}</label>
+   <label class="chk"><input type="checkbox" id="suPub" ${SU.public?"checked":""}><span>${L("شركة مدرجة في البورصة","Publicly listed")}</span></label>
+   <label class="chk"><input type="checkbox" id="suCrit" ${SU.critical?"checked":""}><span>${L("تملك بنية تحتية حرجة (OT/ICS)","Operates critical infrastructure (OT/ICS)")}</span></label>`],
+  [L("النضج والضغط الأمني","Maturity & pressure"),`<label class="f"><span>${L("نضج الأمن الحالي (تقديري)","Current security maturity (rough)")}</span>${segs("mat",[["low","مبتدئ","Early"],["medium","متوسط","Developing"],["high","متقدم","Advanced"]])}</label>
+   <label class="f"><span>${L("الضغط الأمني (تهديدات وجهات رقابية)","Security pressure (threats & regulators)")}</span>${segs("pressure",[["low","منخفض","Low"],["medium","متوسط","Medium"],["high","عالٍ","High"]])}</label>
+   <div class="note i">${L("ستُحسب شهية المخاطر تلقائياً من الحجم، وتستطيع تعديل كل شيء لاحقاً من «المعايرة والحوكمة».","Risk appetite is set from size; you can fine-tune everything later in “Calibration”.")}</div>`]];
+ const [t,body]=steps[_su];
+ $("#suBody").innerHTML=`<div class="su-steps">${steps.map((s,i)=>`<i class="${i<=_su?"on":""}"></i>`).join("")}</div><div class="slide-ic">${ICO(["building","layers","gauge"][_su])}</div><h3>${t}</h3>${body}`;
+ $("#suPrev").style.visibility=_su?"visible":"hidden";$("#suPrev").textContent=L("السابق","Back");$("#suNext").textContent=_su===2?L("ابدأ التحليل","Start analysis"):L("التالي","Next");$("#suSkip").textContent=L("لاحقاً","Later");
+ $$("#suBody [data-su] button").forEach(b=>b.onclick=()=>{SU[b.parentElement.dataset.su]=b.dataset.v;renderSetup();});
+ const keep=()=>{const n=$("#suName");if(n)SU.name=n.value.trim()||SU.name;const s=$("#suSector");if(s)SU.sector=s.value;const r=$("#suRegion");if(r)SU.region=r.value;const p=$("#suPub");if(p)SU.public=p.checked;const c=$("#suCrit");if(c)SU.critical=c.checked;};
+ $("#suNext").onclick=()=>{keep();if(_su<2){_su++;renderSetup();return;}
+  const m={low:1.5,medium:2.5,high:3.5}[SU.mat];
+  Object.assign(S.org,{name:SU.name,sector:SU.sector,region:SU.region,size:SU.size,public:SU.public,critical:SU.critical,structure:SU.structure,pressure:SU.pressure,complexity:SU.structure==="single"?"low":SU.structure==="multi"?"medium":"high",mPeople:m,mProcess:m,mTech:Math.min(5,m+.5),appetite:SIZE[SU.size].app});
+  closeSetup();bindAll();wsTouch();analyze();};
+ $("#suPrev").onclick=()=>{keep();if(_su>0){_su--;renderSetup();}};
+}
+$("#suSkip").onclick=closeSetup;
+
+/* ===================== v4.5: Notification center ===================== */
+const NK="rcde_notes";
+function notesGet(){try{const n=JSON.parse(localStorage.getItem(NK)||"[]");return Array.isArray(n)?n:[];}catch(e){return [];}}
+function notesSet(n){try{localStorage.setItem(NK,JSON.stringify(n.slice(0,60)));}catch(e){}renderBell();}
+function pushNote(kind,title,body,go){const n=notesGet();n.unshift({id:Date.now()+Math.random(),t:Date.now(),kind,title,body,go,ws:S.org.name,read:false});notesSet(n);}
+const NOTE_IC={scan:["radar","#22d3ee"],vuln:["bars","#f05252"],task:["alert","#f5a524"],info:["bell","#5b8cff"]};
+function renderBell(){
+ const n=notesGet(),u=n.filter(x=>!x.read).length,b=$("#bellN");if(b){b.textContent=u>9?"9+":u;b.hidden=!u;}
+ const box=$("#notesL");if(!box)return;
+ box.innerHTML=n.length?n.map(x=>{const [ic,c]=NOTE_IC[x.kind]||NOTE_IC.info;return `<div class="nt ${x.read?"":"un"}" data-ntgo="${esc(x.go||"")}" data-ntid="${x.id}"><span class="nt-i" style="--c:${c}">${ICO(ic)}</span><div><b>${esc(x.title)}</b><small>${esc(x.body)}</small><em>${esc(x.ws||"")} · ${fmtAgo(x.t)}</em></div></div>`;}).join(""):`<div class="cmd-empty">${L("لا توجد إشعارات","No notifications")}</div>`;
+ $$("[data-ntid]").forEach(e=>e.onclick=()=>{const all=notesGet();const it=all.find(x=>String(x.id)===e.dataset.ntid);if(it)it.read=true;notesSet(all);if(e.dataset.ntgo){location.hash=e.dataset.ntgo;}toggleBell(false);});
+}
+function toggleBell(on){const p=$("#notesP");const v=on??!p.classList.contains("on");p.classList.toggle("on",v);if(v)renderBell();}
+$("#btnBell").onclick=e=>{e.stopPropagation();toggleBell();};
+$("#notesAll").onclick=()=>{notesSet(notesGet().map(x=>({...x,read:true})));};
+$("#notesClr").onclick=()=>{notesSet([]);};
+document.addEventListener("click",e=>{if(!e.target.closest("#notesP")&&!e.target.closest("#btnBell"))$("#notesP")?.classList.remove("on");});
+
+/* ===================== v4.5: Report → PDF (desktop) ===================== */
+function reportDoc(fontsHref){
+ return `<!DOCTYPE html><html lang="${LANG}" dir="${RTL()?"rtl":"ltr"}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${L("تقرير قرار الأمن السيبراني","Cybersecurity Decision Report")} — ${esc(S.asset.name||"")}</title><link href="${fontsHref}" rel="stylesheet"><style>body{margin:0;background:#e2e8f0;padding:24px 10px}${RPT_CSS}@media print{body{background:#fff;padding:0}.rpt{box-shadow:none;max-width:none;padding:0}@page{size:A4;margin:12mm}}</style></head><body>${_rptHTML}</body></html>`;
+}
+async function reportPDF(){
+ if(!DESK||!DESK.pdf||!_rptHTML)return;
+ const b=$("#rpPdf");b.disabled=true;
+ const r=await DESK.pdf(reportDoc("%%FONTS%%"),L("تقرير-تنفيذي","executive-report")+"-"+todayStr()+".pdf");
+ b.disabled=false;
+ if(r&&r.ok){toast(L("حُفظ التقرير PDF","Report saved as PDF"));pushNote("info",L("حُفظ التقرير التنفيذي PDF","Executive report saved as PDF"),r.file||"","");}
+ else if(r&&r.error!=="cancelled")toast(L("تعذّر إنشاء PDF","Could not create the PDF"));
+}
+
 /* ===================== Init ===================== */
-fillIcons();applyStatic();fillIcons();applyRail();updInstall();updNet();renderDeskTools();
+fillIcons();applyStatic();fillIcons();applyRail();updInstall();updNet();renderDeskTools();renderWsBtn();renderBell();
 if(!S.scen.text){loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");}
 bindAll();route();recompute(true);
 loadKey();setStatus("idle");registerSW();if(MAP.spin)MAP.spin();

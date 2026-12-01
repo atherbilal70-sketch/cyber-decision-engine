@@ -10,5 +10,6 @@ contextBridge.exposeInMainWorld("desktop", {
   getBackground: () => ipcRenderer.invoke("app:background:get"),
   backup: (json) => ipcRenderer.invoke("backup:save", json),
   openBackups: () => ipcRenderer.invoke("backup:open"),
+  pdf: (html, name) => ipcRenderer.invoke("report:pdf", { html, name }),
   onScanNow: (cb) => ipcRenderer.on("scan:now", () => cb())
 });

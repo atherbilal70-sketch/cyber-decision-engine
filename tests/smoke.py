@@ -131,6 +131,31 @@ async def run(browser, w, h, tag, errors):
     await pg.click("#rpClose")
     eng = await pg.evaluate("({hash:location.hash,type:S.scen.type,sev:S.scen.sev})")
     assert eng["hash"] == "#overview" and eng["type"] in ("ransomware", "vuln") and eng["sev"] == "C", eng
+    # v4.5: workspaces — create a second organization, switch back, data stays separate
+    first_name = await pg.evaluate("S.org.name")
+    first_pf = await pg.evaluate("S.portfolio.length")
+    await pg.evaluate("wsNew()")
+    await pg.wait_for_timeout(1500)
+    assert await pg.is_visible("#setupM .bx"), "setup wizard should open for a new organization"
+    await pg.fill("#suName", "Test Org")
+    for _ in range(3):
+        await pg.click("#suNext")
+        await pg.wait_for_timeout(300)
+    await pg.wait_for_timeout(1200)
+    assert await pg.evaluate("S.org.name") == "Test Org" and await pg.evaluate("S.portfolio.length") == 0
+    assert await pg.evaluate("WS.list.length") == 2
+    first_id = await pg.evaluate("WS.list[0].id")
+    await pg.evaluate(f"wsSwitch('{first_id}')")
+    await pg.wait_for_timeout(1500)
+    assert await pg.evaluate("S.org.name") == first_name and await pg.evaluate("S.portfolio.length") == first_pf, "switch back should restore the first organization"
+    # v4.5: notification center
+    await pg.evaluate("pushNote('info','Test note','body','tasks')")
+    assert await pg.evaluate("!document.getElementById('bellN').hidden")
+    await pg.click("#btnBell")
+    await pg.wait_for_timeout(200)
+    await pg.click("#notesL .nt")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("location.hash") == "#tasks"
     await pg.evaluate("location.hash='overview'")
     await pg.wait_for_timeout(500)
     await pg.screenshot(path=str(OUT / f"{tag}-viewport-overview.png"))

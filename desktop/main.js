@@ -2,7 +2,8 @@
 // The whole app is app/index.html; this file opens it in a native window and adds what a web page
 // cannot do: passive domain scans (scanner.js), system notifications, a tray icon so scheduled
 // scans keep running in the background, and an optional "start with Windows" setting.
-const { app, BrowserWindow, Menu, Tray, Notification, ipcMain, shell, nativeTheme, nativeImage } = require("electron");
+const { app, BrowserWindow, Menu, Tray, Notification, ipcMain, shell, nativeTheme, nativeImage, dialog } = require("electron");
+const { pathToFileURL } = require("url");
 const path = require("path");
 const fs = require("fs");
 const { scan } = require("./scanner");
@@ -86,6 +87,29 @@ ipcMain.handle("backup:save", (_e, json) => {
     old.forEach((n) => fs.unlinkSync(path.join(BK(), n)));
     return { ok: true, file: f };
   } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+});
+// Executive report → PDF (rendered offline with the bundled Arabic font)
+ipcMain.handle("report:pdf", async (_e, { html, name }) => {
+  if (typeof html !== "string" || !html.startsWith("<!DOCTYPE html>") || html.length > 30e6) return { ok: false, error: "invalid" };
+  const fonts = pathToFileURL(path.join(__dirname, "app", "vendor", "fonts.css")).href;
+  const tmp = path.join(app.getPath("temp"), `rcde-report-${Date.now()}.html`);
+  let pw;
+  try {
+    fs.writeFileSync(tmp, html.replace("%%FONTS%%", fonts));
+    pw = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, javascript: true } });
+    pw.webContents.setWindowOpenHandler(() => ({ action: "deny" }));
+    pw.webContents.on("will-navigate", (e) => e.preventDefault());
+    await pw.loadFile(tmp);
+    await pw.webContents.executeJavaScript("document.fonts.ready.then(()=>true)");
+    const pdf = await pw.webContents.printToPDF({ pageSize: "A4", printBackground: true, margins: { marginType: "default" } });
+    if (process.env.RCDE_PDF_OUT) { fs.writeFileSync(process.env.RCDE_PDF_OUT, pdf); return { ok: true, file: process.env.RCDE_PDF_OUT }; } // automated tests only
+    const r = await dialog.showSaveDialog(win, { defaultPath: path.join(app.getPath("documents"), String(name || "report.pdf").replace(/[\\/:*?"<>|]/g, "-")), filters: [{ name: "PDF", extensions: ["pdf"] }] });
+    if (r.canceled || !r.filePath) return { ok: false, error: "cancelled" };
+    fs.writeFileSync(r.filePath, pdf);
+    shell.openPath(r.filePath);
+    return { ok: true, file: r.filePath };
+  } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+  finally { if (pw) pw.destroy(); try { fs.unlinkSync(tmp); } catch {} }
 });
 ipcMain.handle("backup:open", () => { fs.mkdirSync(BK(), { recursive: true }); return shell.openPath(BK()); });
 ipcMain.handle("scan:domain", (_e, domain) => scan(domain).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
