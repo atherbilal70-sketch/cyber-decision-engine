@@ -485,6 +485,18 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
 .cmd-hint{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;padding:9px;border-top:1px solid var(--line);font-size:11.5px;color:var(--mu)}
 .cmd-hint kbd{margin-inline-end:2px}
 
+/* v4.1: history, drop zone */
+.hist-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
+@media(max-width:640px){.hist-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.hist-k div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.hist-k span{font-size:11px;color:var(--mu)}.hist-k b{display:block;font-size:16px;direction:ltr}
+[dir=rtl] .hist-k b{text-align:right}
+.dropzone{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(5,8,16,.78);backdrop-filter:blur(6px);pointer-events:none}
+.dropzone.on{display:grid}
+.dropzone>div{display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px 56px;border:2px dashed rgba(124,140,255,.7);border-radius:24px;background:rgba(18,26,47,.85);box-shadow:var(--depth-hi);font-size:16px}
+.dropzone .ico{width:40px;height:40px;color:var(--ac2)}
+.dropzone small{color:var(--mu)}
+
 /* ================= v4 phone: app layout ================= */
 @media(max-width:720px){
  .app{display:block}
@@ -528,7 +540,7 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v4.0</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v4.1</span></span></div>
   </div>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
   <nav class="tabs snav" id="tabs">
@@ -604,9 +616,15 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
     </div>
   </div>
   <div class="card reveal" style="margin-top:14px">
-    <h3><span class="ic" data-i="brief"></span><span data-en="Risk portfolio">محفظة المخاطر</span><button class="btn sm end" id="btnPfSave"><span data-i="plus"></span><span data-en="Save current scenario">حفظ السيناريو الحالي</span></button></h3>
+    <h3><span class="ic" data-i="brief"></span><span data-en="Risk portfolio">محفظة المخاطر</span><span class="row end" style="gap:6px"><button class="btn sm" id="btnPfCsv"><span data-i="download"></span><span data-en="Excel (CSV)">Excel (CSV)</span></button><button class="btn sm" id="btnPfSave"><span data-i="plus"></span><span data-en="Save current scenario">حفظ السيناريو الحالي</span></button></span></h3>
     <div class="sub" data-en="Save each analyzed scenario to compare them and see the organization's total risk picture.">احفظ كل سيناريو تحلله لتقارن بينها وترى الصورة الكلية لمخاطر المؤسسة.</div>
     <div id="ovPf"></div>
+  </div>
+  <div class="card reveal" style="margin-top:14px">
+    <h3><span class="ic" data-i="trend"></span><span data-en="Security posture over time">تطور الوضع الأمني عبر الزمن</span>
+      <span class="row end" style="gap:6px"><button class="btn sm" id="btnHistAdd"><span data-i="plus"></span><span data-en="Record snapshot">تسجيل لقطة الآن</span></button><button class="btn sm ghost" id="btnHistClr"><span data-i="trash"></span><span id="btnHistClrT"></span></button></span></h3>
+    <div class="sub" data-en="A snapshot is recorded each time you analyze (one per scenario per day). Use it to show the board whether posture is improving quarter by quarter.">تُسجَّل لقطة تلقائياً عند كل تحليل (واحدة لكل سيناريو في اليوم). استخدمها لتُري مجلس الإدارة هل يتحسن الوضع ربعاً بعد ربع.</div>
+    <div id="ovHist"></div>
   </div>
 </section>
 
@@ -852,7 +870,7 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.0</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.1</div>
 </footer>
 </div>
 </div>
@@ -898,6 +916,7 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
  <div class="cmd-list" id="cmdList" role="listbox"></div>
  <div class="cmd-hint"><span><kbd>↑</kbd><kbd>↓</kbd> <span data-en="navigate">تنقّل</span></span><span><kbd>Enter</kbd> <span data-en="run">تنفيذ</span></span><span><kbd>Ctrl K</kbd> <span data-en="open / close">فتح / إغلاق</span></span></div>
 </div></div>
+<div class="dropzone" id="dropZ"><div><span data-i="upload"></span><b data-en="Drop the project file to open it">أفلت ملف المشروع لفتحه</b><small>.json</small></div></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1001,7 +1020,15 @@ const PRESETS=[
  {t:"privacy",n:"جمع بيانات عملاء زائدة في تطبيق جديد",nE:"Excessive customer data in a new app",
   text:"يجمع تطبيق الولاء الجديد الموقع الجغرافي الدقيق وتاريخ الميلاد وصور الهوية لكل عميل، رغم أن الغرض التسويقي لا يتطلب ذلك، ولا توجد سياسة احتفاظ أو حذف.",
   textE:"The new loyalty app collects precise location, date of birth and ID photos for every customer although the marketing purpose does not require it, and there is no retention or deletion policy.",
-  a:{name:"تطبيق برنامج الولاء",nameE:"Loyalty program app",cls:"3",crit:"2",records:1500000,recValue:40,revDay:120000,regulated:true,internet:true}}
+  a:{name:"تطبيق برنامج الولاء",nameE:"Loyalty program app",cls:"3",crit:"2",records:1500000,recValue:40,revDay:120000,regulated:true,internet:true}},
+ {t:"phishing",n:"احتيال على عملاء الدفع الإلكتروني عبر رسائل SMS مزيفة",nE:"SMS phishing against e-payment customers",
+  text:"يتلقى عملاء محفظة الدفع الإلكتروني التابعة للمصرف رسائل SMS تنتحل صفة المصرف وتطلب «تحديث البيانات» عبر رابط مزيف يسرق رمز التحقق (OTP). لا يوجد تحقق إضافي عند إضافة جهاز جديد للحساب، وتصل شكاوى سحب أرصدة يومياً، والبنك المركزي يطالب بالإبلاغ عن حوادث الاحتيال.",
+  textE:"Customers of the bank's e-payment wallet receive SMS messages impersonating the bank asking them to “update their details” through a fake link that steals the one-time code (OTP). There is no extra verification when a new device is added to an account, balance-theft complaints arrive daily, and the central bank requires fraud incidents to be reported.",
+  a:{name:"محفظة الدفع الإلكتروني للمصرف",nameE:"Bank e-payment wallet",cls:"3",crit:"3",records:600000,recValue:35,revDay:150000,regulated:true,internet:true}},
+ {t:"ransomware",n:"هجوم فدية على نظام الرواتب في مؤسسة حكومية",nE:"Ransomware on a government payroll system",
+  text:"تعرضت حواسيب قسم الحسابات في مؤسسة حكومية لبرمجية فدية دخلت عبر مرفق بريد إلكتروني، وبدأت بتشفير خادم نظام الرواتب قبل موعد صرف رواتب الموظفين بثلاثة أيام. الخوادم تعمل بنظام تشغيل قديم غير مدعوم، والنسخ الاحتياطية على قرص متصل بالشبكة نفسها.",
+  textE:"Accounting PCs at a government institution were hit by ransomware that arrived through an email attachment and began encrypting the payroll server three days before staff salaries are due. The servers run an unsupported legacy operating system and backups sit on a disk attached to the same network.",
+  a:{name:"نظام رواتب الموظفين الحكومي",nameE:"Government staff payroll system",cls:"3",crit:"4",records:40000,recValue:60,revDay:0,regulated:true,internet:false},sop:3}
 ];
 const CTL=[
  {id:"inv",f:"ID",n:"جرد الأصول وملفات مخاطر الأصول (CMDB/ARM)",nE:"Asset inventory & asset risk profiles (CMDB/ARM)",iso:"A.5.9",nist:"CM-8",cobit:"BAI09",ccm:"DCS-06",cost:60e3,tef:0,rs:4,lm:.05,sl:0,t:["vuln","cloud","general","ransomware"]},
@@ -1078,13 +1105,14 @@ const DEF={
  asset:{name:"",cls:"2",crit:"3",records:100000,recValue:100,revDay:200000,regulated:true,internet:true},
  bra:[1,1,0,1,1,0,0,1,0,0],
  fair:{tef:[1,3,8],poa:[50,70,90],tcap:[25,50,80],rs:[35,50,62],pl:[80e3,350e3,2e6],slef:40,sl:[100e3,500e3,2.5e6]},
- ctl:[],raci:null,plan:null,planLang:null,planEdited:false,stake:null,stakeLang:null,stakeEdited:false,memo:"accept",chosen:null,preset:-1,portfolio:[]
+ ctl:[],raci:null,plan:null,planLang:null,planEdited:false,stake:null,stakeLang:null,stakeEdited:false,memo:"accept",chosen:null,preset:-1,portfolio:[],history:[]
 };
 let S=JSON.parse(JSON.stringify(DEF));
 let AI=null; // {lang, ...}
 let R={};
 try{const sv=JSON.parse(localStorage.getItem("rcde_v2")||"null");if(sv&&sv.org)S=Object.assign(S,sv);}catch(e){}
 if(!Array.isArray(S.portfolio))S.portfolio=[];
+if(!Array.isArray(S.history))S.history=[];
 function save(){try{localStorage.setItem("rcde_v2",JSON.stringify(S));}catch(e){}}
 const AIx=()=>AI&&AI.lang===LANG?AI:null; // AI text only shown in its language
 
@@ -1780,7 +1808,7 @@ async function analyze(){
  bindAll();recompute(true);renderPlan(true);
  toast(L("المحرك المحلي: صُنّف السيناريو «","Local engine: scenario classified as “")+N(SCTYPES[S.scen.type])+L("»","”"));
  if(aiReady())await aiAnalyze();
- S.analyzed=true;save();if(location.hash!=="#overview")location.hash="overview";else renderOverview();
+ S.analyzed=true;recordHistory(false);save();if(location.hash!=="#overview")location.hash="overview";else renderOverview();
 }
 $("#btnAnalyze").onclick=analyze;$("#btnAnalyze2").onclick=analyze;
 $("#btnRun").onclick=()=>{recompute(true);toast(L("اكتملت محاكاة مونت كارلو","Monte Carlo simulation complete"));};
@@ -1953,7 +1981,7 @@ function renderOverview(){
  const tg=$("#ovStepTag");tg.className="tag end "+(done===5?"g":"b");tg.textContent=`${done}/5 ${L("مكتمل","complete")}`;
  st.forEach(x=>{const b=document.querySelector(`.snav .st[data-st="${x.h}"]`);if(b){b.classList.toggle("ok",x.ok);b.innerHTML=x.ok?ICO("check"):String(st.indexOf(x)+1);}});
  GLOBE.risk=ratio;
- renderPortfolio();renderMap3d();
+ renderPortfolio();renderMap3d();renderHistory();
  $("#btnNewT").textContent=_newArm?L("اضغط مرة ثانية للتأكيد","Click again to confirm"):L("مشروع جديد","New project");
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const g=b.dataset.go;if(b.tagName==="A")e.preventDefault();
@@ -1984,6 +2012,44 @@ $("#btnPfSave").onclick=()=>{
  save();renderPortfolio();toast(i>=0?L("حُدّث السيناريو في المحفظة","Scenario updated in portfolio"):L("أُضيف السيناريو إلى المحفظة","Scenario added to portfolio"));
 };
 
+/* ===================== v4.1: Posture history ===================== */
+function recordHistory(manual){
+ if(!R.inh)return;
+ const e={d:todayStr(),t:Date.now(),name:S.asset.name||"—",type:S.scen.type,score:postureScore(),inh:Math.round(R.inh.mean),res:Math.round(R.res.mean),res90:Math.round(R.res.p90),app:S.org.appetite,mat:+avgMat().toFixed(2)};
+ const h=S.history,last=h[h.length-1];
+ if(!manual&&last&&last.d===e.d&&last.name===e.name&&last.type===e.type)h[h.length-1]=e;else h.push(e);
+ if(h.length>80)h.splice(0,h.length-80);
+}
+let _histArm=false,_histT;
+function renderHistory(){
+ const h=S.history,box=$("#ovHist");if(!box)return;
+ $("#btnHistClrT").textContent=_histArm?L("اضغط مرة ثانية للتأكيد","Click again to confirm"):L("مسح السجل","Clear history");
+ if(h.length<2){box.innerHTML=`<div class="pf-empty">${ICO("trend")}<div style="margin-top:6px">${h.length?L("سُجّلت لقطة واحدة. حلّل مرة أخرى لاحقاً (أو اضغط «تسجيل لقطة الآن») لترى الاتجاه.","One snapshot recorded. Analyze again later (or press “Record snapshot”) to see the trend."):L("لا توجد لقطات بعد. حلّل سيناريو لتبدأ السجل.","No snapshots yet. Analyze a scenario to start the history.")}</div></div>`;if(charts.cHist2){charts.cHist2.destroy();delete charts.cHist2;}return;}
+ const a=h[0],z=h[h.length-1],ds=z.score-a.score,dr=z.res-a.res;
+ const arrow=(v,good)=>`<span style="color:${v===0?"var(--mu)":good?"#86efac":"#fca5a5"}">${v>0?"▲":v<0?"▼":"■"}</span>`;
+ box.innerHTML=`<div class="hist-k"><div><span>${L("عدد اللقطات","Snapshots")}</span><b>${h.length}</b></div><div><span>${L("من","From")} → ${L("إلى","to")}</span><b style="font-size:13px">${a.d} → ${z.d}</b></div>
+  <div><span>${L("تغيّر مؤشر الوضع","Posture score change")}</span><b>${arrow(ds,ds>0)} ${ds>0?"+":""}${ds}</b></div><div><span>${L("تغيّر الخسارة المتبقية","Residual loss change")}</span><b>${arrow(dr,dr<0)} ${dr>0?"+":""}${money(dr)}</b></div></div>
+  <div class="chartbox sm"><canvas id="cHist2"></canvas></div>`;
+ mkChart("cHist2",{data:{labels:h.map(x=>x.d.slice(5)),datasets:[
+  {type:"line",label:L("مؤشر الوضع الأمني","Posture score"),data:h.map(x=>x.score),borderColor:"#22d3ee",backgroundColor:"rgba(34,211,238,.15)",fill:true,tension:.3,yAxisID:"y",pointRadius:3},
+  {type:"bar",label:L("الخسارة المتبقية / سنة","Residual loss / yr"),data:h.map(x=>x.res),backgroundColor:"rgba(124,92,255,.45)",borderRadius:5,yAxisID:"y2"}]},
+  options:{maintainAspectRatio:false,scales:{x:{reverse:RTL()},y:{position:RTL()?"right":"left",min:0,max:100,title:{display:true,text:L("المؤشر","Score")}},y2:{position:RTL()?"left":"right",grid:{display:false},ticks:{callback:v=>money(v)}}},
+   plugins:{legend:{position:"bottom"},tooltip:{callbacks:{title:it=>{const x=h[it[0].dataIndex];return x.d+" · "+x.name;},label:c=>c.dataset.yAxisID==="y2"?c.dataset.label+": "+money(c.raw):c.dataset.label+": "+c.raw}}}}});
+}
+$("#btnHistAdd").onclick=()=>{recordHistory(true);save();renderHistory();toast(L("سُجّلت لقطة للوضع الأمني","Posture snapshot recorded"));};
+$("#btnHistClr").onclick=()=>{
+ if(!_histArm){_histArm=true;renderHistory();clearTimeout(_histT);_histT=setTimeout(()=>{_histArm=false;renderHistory();},3500);return;}
+ _histArm=false;S.history=[];save();renderHistory();toast(L("مُسح سجل الوضع الأمني","Posture history cleared"));};
+
+/* ===================== v4.1: Portfolio CSV (opens in Excel) ===================== */
+$("#btnPfCsv").onclick=()=>{
+ if(!S.portfolio.length){toast(L("المحفظة فارغة — احفظ سيناريو أولاً","The portfolio is empty — save a scenario first"));return;}
+ const q=v=>{const t=String(v??"");return /[",\n;]/.test(t)?'"'+t.replace(/"/g,'""')+'"':t;};
+ const head=[L("السيناريو","Scenario"),L("النوع","Type"),L("التاريخ","Date"),L("الخسارة الكامنة/سنة","Inherent loss/yr"),"P90 "+L("كامن","inherent"),L("الخسارة المتبقية/سنة","Residual loss/yr"),"P90 "+L("متبقٍ","residual"),L("تكلفة الضوابط/سنة","Control cost/yr"),"ROSI %",L("القرار","Decision")];
+ const rows=S.portfolio.map(x=>[x.name,N(SCTYPES[x.type]||SCTYPES.general),x.date,x.inh,x.inh90,x.res,x.res90,x.cost,x.cost?Math.round(x.rosi*100):"",P(OPTN[x.rec])]);
+ saveFile(L("محفظة-المخاطر","risk-portfolio")+"-"+todayStr()+".csv","﻿"+[head,...rows].map(r=>r.map(q).join(",")).join("\r\n"),"text/csv;charset=utf-8");
+};
+
 /* ===================== v3: File helpers, export/import/new ===================== */
 async function saveFile(fn,data,mime){
  if(DL){try{await DL.save({filename:fn,data});toast(L("تم حفظ الملف","File saved"));return true;}catch(err){if(err&&err.code==="declined"){toast(L("أُلغي الحفظ","Save cancelled"));return false;}}}
@@ -1992,18 +2058,24 @@ async function saveFile(fn,data,mime){
 }
 $("#btnExport").onclick=()=>saveFile(`rcde-project-${todayStr()}.json`,JSON.stringify({app:"rcde",version:4,exported:new Date().toISOString(),state:S},null,2),"application/json");
 $("#btnImport").onclick=()=>$("#fileIn").click();
-$("#fileIn").onchange=async e=>{
- const f=e.target.files[0];e.target.value="";if(!f)return;
+async function importFile(f){
  try{const j=JSON.parse(await f.text());const st=j&&j.app==="rcde"?j.state:null;
   if(!st||!st.org||!st.fair)throw 0;
-  S=Object.assign(JSON.parse(JSON.stringify(DEF)),st);if(!Array.isArray(S.portfolio))S.portfolio=[];
+  S=Object.assign(JSON.parse(JSON.stringify(DEF)),st);if(!Array.isArray(S.portfolio))S.portfolio=[];if(!Array.isArray(S.history))S.history=[];
   AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="overview";toast(L("تم استيراد المشروع","Project imported"));
  }catch(err){toast(L("الملف غير صالح — اختر ملف مشروع مُصدَّر من هذا التطبيق","Invalid file — choose a project exported from this app"));}
-};
+}
+$("#fileIn").onchange=e=>{const f=e.target.files[0];e.target.value="";if(f)importFile(f);};
+let _dragN=0;const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes("Files");
+document.addEventListener("dragenter",e=>{if(!hasFiles(e))return;e.preventDefault();_dragN++;$("#dropZ").classList.add("on");});
+document.addEventListener("dragover",e=>{if(hasFiles(e))e.preventDefault();});
+document.addEventListener("dragleave",e=>{if(!hasFiles(e))return;if(--_dragN<=0){_dragN=0;$("#dropZ").classList.remove("on");}});
+document.addEventListener("drop",e=>{if(!hasFiles(e))return;e.preventDefault();_dragN=0;$("#dropZ").classList.remove("on");const f=e.dataTransfer.files[0];
+ if(f&&/\.json$/i.test(f.name))importFile(f);else toast(L("أفلت ملف مشروع بصيغة .json","Drop a .json project file"));});
 let _newArm=false,_newT;
 $("#btnNew").onclick=()=>{
  if(!_newArm){_newArm=true;renderOverview();clearTimeout(_newT);_newT=setTimeout(()=>{_newArm=false;renderOverview();},3500);return;}
- _newArm=false;const pf=S.portfolio;S=JSON.parse(JSON.stringify(DEF));S.portfolio=pf;
+ _newArm=false;const pf=S.portfolio,hs=S.history;S=JSON.parse(JSON.stringify(DEF));S.portfolio=pf;S.history=hs;
  S.org.name=L("مجموعة النخبة القابضة","Elite Holding Group");loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");
  AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="calibrate";toast(L("بدأ مشروع جديد — المحفظة محفوظة","New project started — portfolio kept"));
 };
@@ -2085,7 +2157,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(8,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.0 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.1 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptHTML="";

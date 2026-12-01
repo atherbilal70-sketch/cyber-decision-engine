@@ -3,7 +3,8 @@
 Loads index.html in Chromium (desktop + mobile), skips the welcome tour, analyzes three
 preset scenarios, saves them to the portfolio, switches AR/EN, opens the executive report and
 exports the project. v4: also checks the sidebar / bottom navigation, the command palette, the
-3D risk map, the hero globe and the regional (Iraq / Saudi / UAE) compliance rules. Fails (exit 1) on any page error. Screenshots go to tests/out/.
+3D risk map, the hero globe and the regional (Iraq / Saudi / UAE) compliance rules.
+v4.1: posture history, portfolio CSV export, project import and the Iraq-focused presets. Fails (exit 1) on any page error. Screenshots go to tests/out/.
 
 Usage:  python tests/smoke.py
 """
@@ -73,6 +74,16 @@ async def run(browser, w, h, tag, errors):
     laws = await pg.evaluate("(()=>{const o={...S.org};S.org.region='sa';S.org.sector='finance';S.org.critical=true;const a=compliance();S.org.region='iq';const b=compliance();Object.assign(S.org,o);return [a,b];})()")
     assert "SAMA CSF" in laws[0] and "NCA ECC" in laws[0] and "KSA PDPL" in laws[0], laws[0]
     assert "CBI" in laws[1] and "GLBA" not in laws[1], laws[1]
+    # v4.1: posture history, portfolio CSV, drag-and-drop import, Iraq presets
+    assert await pg.evaluate("S.history.length") >= 3, "each analysis should record a posture snapshot"
+    assert await pg.evaluate("!!charts.cHist2"), "posture trend chart missing"
+    async with pg.expect_download() as dl_csv:
+        await pg.click("#btnPfCsv")
+    assert (await dl_csv.value).suggested_filename.endswith(".csv")
+    assert await pg.evaluate("PRESETS.length") == 10
+    ok = await pg.evaluate("""(async()=>{const j=JSON.stringify({app:'rcde',version:4,state:S});const n=S.portfolio.length;
+      await importFile(new File([j],'p.json',{type:'application/json'}));return S.portfolio.length===n&&Array.isArray(S.history);})()""")
+    assert ok, "importFile round-trip failed"
     await pg.screenshot(path=str(OUT / f"{tag}-viewport-overview.png"))
     async with pg.expect_download() as dl:
         await pg.click("#btnExport")

@@ -54,7 +54,7 @@ After visual changes, look at the screenshots the test writes to `tests/out/` (d
 ## Git & release
 - Work on a branch and open a PR unless the owner asks to push to `main`; pushing to `main` redeploys the live site.
 - Commit messages in Arabic, short summary line + bullet list.
-- Bump the version badge (`<span class="ver">v4.0</span>`), footer version text and README when shipping a release.
+- Bump the version badge (`<span class="ver">v4.1</span>`), footer version text and README when shipping a release.
 - Refresh `docs/*.png` screenshots when the UI changes noticeably (README and the OG preview use them).
 
 ## Ideas backlog (from the owner's roadmap)
