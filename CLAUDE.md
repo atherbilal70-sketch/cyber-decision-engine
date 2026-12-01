@@ -13,6 +13,7 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 - **Everything lives in `index.html`** (HTML + CSS + JS). No build step, no framework, no server. Keep it that way unless the owner asks.
   The only extra files are the PWA shell: `manifest.webmanifest`, `sw.js` (bump `VERSION` when shipping) and `icons/`.
   The service worker is registered only on https/localhost and never inside claude.ai.
+- `desktop/` is the Windows app (Electron 33). `prepare.js` copies `../index.html` into `desktop/app/` and swaps the cdnjs Chart.js + Google Fonts tags for bundled copies — if those tags change, update `prepare.js`. Build: `cd desktop && npm install && npm run dist` → `desktop/dist/*.exe` (unsigned).
 - Only external loads: Chart.js 4.4.1 from cdnjs, IBM Plex Sans Arabic from Google Fonts, and `fetch` to `https://api.anthropic.com/v1/messages` (bring-your-own-key AI).
 - The page must also work as a claude.ai artifact: there `window.claude.use("sample")` (AI) and `use("downloads")` exist, `window.print()`/`alert()`/`confirm()` do not work, and fetch to other hosts is blocked. Always keep the fallbacks (`SAMPLE` → `API_KEY` → local engine; `DL` → Blob download → clipboard).
 - **Never remove the footer credit** "تم إعداده بواسطة الطالب أثير بلال محمد / Prepared by student Ather Bilal Mohammed" (footer, tour last slide, executive report).
