@@ -164,6 +164,16 @@ async def run(browser, w, h, tag, errors):
     await pg.wait_for_timeout(300)
     top = await pg.evaluate("(()=>{const a=vulnAgg();return {kev:a.kev,first:a.list[0].name,epss:a.list[0].epss}})()")
     assert top["kev"] == 1 and "EternalBlue" in top["first"] and top["epss"] == 0.97, top
+    # v6.0: deep findings — vulnerable JS libs, mixed content, CORS, DNSSEC/DKIM, OWASP, grade breakdown
+    deep = await pg.evaluate("""(()=>{const r={domain:'x.test',https:{ok:true,headers:{'access-control-allow-origin':'https://evil.com','access-control-allow-credentials':'true'},cookies:[]},http:{ok:true,redirectsToHttps:true},tls:{ok:true,authorized:true,protocol:'TLSv1.3',validTo:new Date(Date.now()+90*864e5).toUTCString()},
+      dns:{mailDomain:'x.test',spf:['v=spf1 -all'],dmarc:['v=DMARC1; p=reject'],mx:['mx'],caa:['x']},securityTxt:{contact:true},
+      libs:[{lib:'jquery',version:'1.8.2',vulns:[{severity:'medium',summary:'XSS',cve:['CVE-2020-11022']}]}],deep:{mixedContent:true,corsReflect:true,corsWildcard:false},mail:{mail:'x.test',dnssec:false,spf:'v=spf1 -all',spfLookups:2,dkim:null,mx:true}};
+      const e=evalScan(r),bd=gradeBreakdown(e.F,e.P),ow=owaspSummary(e.F);
+      return {keys:e.F.map(f=>f.k),grade:e.grade,catVuln:bd.vuln.score<100,owasp:ow.map(o=>o.k)};})()""")
+    for k in ["lib-jquery", "mixed", "cors", "dnssec"]:
+        assert k in deep["keys"], (k, deep)
+    assert "A06" in deep["owasp"] and "A05" in deep["owasp"], deep
+    assert await pg.evaluate("!!(kbFor('lib-jquery') && kbFor('takeover') && kbFor('dnssec'))"), "deep KB entries"
     # v5.2: sector templates, before/after report, billing & subscriptions
     assert await pg.evaluate("TEMPLATES.length") >= 8
     await pg.evaluate("openSetup()")

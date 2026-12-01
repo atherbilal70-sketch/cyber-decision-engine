@@ -8,6 +8,7 @@ const path = require("path");
 const fs = require("fs");
 const { scan } = require("./scanner");
 const intel = require("./intel");
+const websec = require("./websec");
 
 const APP_ID = "io.github.atherbilal70.cyberdecisionengine";
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -116,6 +117,7 @@ ipcMain.handle("backup:open", () => { fs.mkdirSync(BK(), { recursive: true }); r
 ipcMain.handle("scan:domain", (_e, domain, opts) => scan(domain, { active: !!(opts && opts.active) }).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("intel:enrich", (_e, cves) => intel.enrich(Array.isArray(cves) ? cves.map(String) : []).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("asm:subdomains", (_e, d) => intel.subdomains(String(d || "")).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
+ipcMain.handle("asm:takeover", async (_e, names) => { const list = (Array.isArray(names) ? names : []).slice(0, 150); const out = []; for (const n of list) { try { const r = await websec.takeover(String(n)); if (r) out.push(r); } catch {} } return { ok: true, vulnerable: out }; });
 ipcMain.handle("app:notify", (_e, { title, body }) => notify(String(title).slice(0, 120), String(body).slice(0, 300)));
 ipcMain.handle("app:background:get", () => ({ keepInTray: !!bg.keepInTray, startWithWindows: !!bg.startWithWindows, packaged: app.isPackaged }));
 ipcMain.handle("app:background", (_e, o) => {
@@ -143,5 +145,5 @@ Menu.setApplicationMenu(Menu.buildFromTemplate([
 
 app.on("second-instance", showWin);
 app.on("before-quit", () => { quitting = true; });
-app.whenReady().then(() => { intel.setDir(path.join(app.getPath("userData"), "intel-cache")); createWindow(); updateTray(); applyLogin(); if (startHidden && !bg.keepInTray) win.show(); });
+app.whenReady().then(() => { intel.setDir(path.join(app.getPath("userData"), "intel-cache"));websec.setDir(path.join(app.getPath("userData"), "intel-cache")); createWindow(); updateTray(); applyLogin(); if (startHidden && !bg.keepInTray) win.show(); });
 app.on("window-all-closed", () => { if (!bg.keepInTray) app.quit(); });

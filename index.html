@@ -654,6 +654,13 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 .tpl-i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#3b6cf6,#7c5cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #27359b}.tpl-i .ico{width:17px;height:17px}
 .tpl b{font-size:13px}.tpl small{font-size:11px;color:var(--mu);line-height:1.4}
 
+/* v6.0: grade breakdown */
+.gb{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.gb-c{display:flex;align-items:center;gap:8px;font-size:11.5px;background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:7px 10px}
+.gb-c>span{flex:1;min-width:0;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gb-c b{font-size:13px;width:26px;text-align:end}
+.gb-bar{width:46px;height:6px;border-radius:9px;background:var(--panel2);overflow:hidden;flex:none}.gb-bar i{display:block;height:100%;border-radius:9px}
+
 /* ================= v4 phone: app layout ================= */
 @media(max-width:720px){
  .app{display:block}
@@ -697,7 +704,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v5.2</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v6.0</span></span></div>
   </div>
   <button class="ws-btn" id="btnWs" type="button" title="Organizations"><span data-i="building"></span><span class="lb"><small data-en="Organization">المؤسسة</small><b id="wsName"></b></span><i id="wsCount"></i><span class="lb" data-i="swapv"></span></button>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
@@ -1063,7 +1070,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v5.2">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 5.2</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.0</div>
 </footer>
 </div>
 </div>
@@ -2366,7 +2373,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v5.2 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v5.2 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v6.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.0 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
@@ -2774,6 +2781,7 @@ function evalScan(r){
  if(!(dn.caa||[]).length)add("caa","L","tls",["لا يوجد سجل CAA","No CAA record"],["أي جهة إصدار يمكنها إصدار شهادة لنطاقك.","Any CA may issue certificates for your domain."],["أضف سجل CAA يحدد جهة إصدار شهاداتك.","Add a CAA record naming your certificate authority."],["cspm"]);
  if(r.securityTxt&&!r.securityTxt.contact)add("sectxt","L","web",["لا يوجد security.txt","No security.txt"],["لا توجد طريقة معلنة للإبلاغ عن الثغرات.","No published way to report vulnerabilities."],["أضف /.well-known/security.txt فيه Contact وبريد للإبلاغ.","Add /.well-known/security.txt with a Contact line."],["ir"]);
  evalActive(r,add,pass);
+ evalDeep(r,add,pass);
  if(r.https&&r.https.dirListing)add("dirlist","M","web",["عرض محتويات المجلد مفعّل","Directory listing enabled"],["الصفحة الرئيسية تعرض قائمة ملفات الخادم.","The home page lists server files."],["عطّل Directory Listing (Options -Indexes في Apache أو autoindex off في nginx).","Disable directory listing (Apache Options -Indexes / nginx autoindex off)."],["cspm"]);
  if(hasMx&&!dn.mtaSts)add("mtasts","L","mail",["لا يوجد MTA-STS","No MTA-STS policy"],["يمكن خفض تشفير البريد الوارد بين الخوادم.","Inbound mail encryption between servers can be downgraded."],["انشر سياسة MTA-STS وسجل TLS-RPT للتقارير.","Publish an MTA-STS policy and a TLS-RPT record."],["enc"]);
  F.sort((a,b)=>SEVW[b.sev]-SEVW[a.sev]);
@@ -2873,12 +2881,14 @@ function renderScan(){
   detail=`<div class="sc-head"><div class="sc-big" style="--g:${GRADEC[ev.grade]}"><b>${ev.grade}</b><span>${ev.score}/100</span></div>
    <div style="flex:1;min-width:0"><div class="eyebrow">${L("نتيجة آخر فحص","Latest scan result")} · ${new Date(r.finished).toLocaleString(LANG==="en"?"en-GB":"ar-IQ")}</div><h2 style="margin:4px 0 8px;font-size:20px;overflow-wrap:anywhere">${esc(r.domain)}${r.path&&r.path!=="/"?`<small class="muted">${esc(r.path)}</small>`:""}</h2>
    <div class="row" style="gap:6px"><span class="tag c">${L("حرجة","Critical")} ${ev.counts.C}</span><span class="tag r">${L("عالية","High")} ${ev.counts.H}</span><span class="tag a">${L("متوسطة","Medium")} ${ev.counts.M}</span><span class="tag b">${L("منخفضة","Low")} ${ev.counts.L}</span><span class="tag g">✓ ${L("ناجحة","Passed")} ${ev.P.length}</span></div></div></div>
+   ${(()=>{const bd=gradeBreakdown(ev.F,ev.P),ow=owaspSummary(ev.F);return `<div class="gb">${Object.entries(bd).filter(([k,v])=>v.issues>0||v.score<100).map(([k,v])=>`<div class="gb-c" title="${v.issues} ${L("مشكلة","issues")}"><span>${P(FCAT[k])}</span><div class="gb-bar"><i style="width:${v.score}%;background:${v.score>=80?"#22c55e":v.score>=50?"#f5a524":"#f05252"}"></i></div><b>${v.score}</b></div>`).join("")}</div>${ow.length?`<div class="small muted" style="margin-top:8px">${L("تصنيف OWASP Top 10:","OWASP Top 10 categories:")} ${ow.map(o=>`<span class="tagx2" title="${P(o.name)}">${o.k} · ${o.n}</span>`).join(" ")}</div>`:""}`;})()}
    ${(()=>{const d=scanDiff(sel);return d?`<div class="note ${d.added.length?"w":"i"}" style="margin:12px 0 0">${ICO("activity")} ${L("التغيّر منذ الفحص السابق:","Change since the previous scan:")} ${d.fixed.length?`<span style="color:#86efac">▼ ${d.fixed.length} ${L("مشكلة أُغلقت","fixed")}</span>`:""} ${d.added.length?`<span style="color:#fca5a5">▲ ${d.added.length} ${L("مشكلة جديدة","new")}</span>`:""}</div>`:"";})()}
-   <div class="row" style="margin:12px 0"><button class="btn pri sm" id="scToEng">${ICO("zap")}${L("حوّل النتائج إلى سيناريو وحلّل","Turn into a scenario & analyze")}</button><button class="btn sm" id="scAI" ${_scanAI?"disabled":""}>${_scanAI?'<span class="spin sm"></span>':ICO("spark")}${L("اشرح بالذكاء الاصطناعي","Explain with AI")}</button><button class="btn sm gold" id="scTasks">${ICO("kanban")}${L("أضف إلى خطة العمل","Add to action plan")}</button><button class="btn sm" id="scRe">${ICO("refresh")}${L("أعد الفحص","Re-scan")}</button><button class="btn sm" id="scSubs" ${_asmBusy?"disabled":""}>${_asmBusy?'<span class="spin sm"></span>':ICO("globe")}${L("اكتشف النطاقات الفرعية","Discover subdomains")}</button></div>
+   <div class="row" style="margin:12px 0"><button class="btn pri sm" id="scToEng">${ICO("zap")}${L("حوّل النتائج إلى سيناريو وحلّل","Turn into a scenario & analyze")}</button><button class="btn sm" id="scAI" ${_scanAI?"disabled":""}>${_scanAI?'<span class="spin sm"></span>':ICO("spark")}${L("اشرح بالذكاء الاصطناعي","Explain with AI")}</button><button class="btn sm gold" id="scTasks">${ICO("kanban")}${L("أضف إلى خطة العمل","Add to action plan")}</button><button class="btn sm" id="scRe">${ICO("refresh")}${L("أعد الفحص","Re-scan")}</button><button class="btn sm" id="scTake" ${_toBusy?"disabled":""} ${sel.subs?"":"style=display:none"}>${_toBusy?'<span class="spin sm"></span>':ICO("alert")}${L("فحص الاستيلاء على النطاقات الفرعية","Check subdomain takeover")}</button><button class="btn sm" id="scSubs" ${_asmBusy?"disabled":""}>${_asmBusy?'<span class="spin sm"></span>':ICO("globe")}${L("اكتشف النطاقات الفرعية","Discover subdomains")}</button></div>
    <label class="chk sc-act" style="margin-bottom:10px"><input type="checkbox" id="scActT" ${sel.active?"checked":""}><span>${L("الفحص النشط لهذا الموقع (المنافذ والنسخ والثغرات والملفات المكشوفة) — يتطلب تفويضاً مكتوباً يشمله","Active scan for this site (ports, versions, CVEs, exposed files) — requires written authorization that covers it")}</span></label>
    ${r.active&&!r.active.error&&(r.active.ports||[]).length?`<div class="small muted" style="margin:0 0 6px">${ICO("radar")} ${L("الخدمات المكتشفة","Discovered services")}</div><div class="tw" style="margin-bottom:12px"><table><tr><th>${L("المنفذ","Port")}</th><th>${L("الخدمة","Service")}</th><th>${L("الإعلان / النسخة","Banner / version")}</th></tr>${r.active.ports.map(p=>`<tr><td class="num">${p.port}</td><td>${esc(p.name)} ${RISKY_PORTS[p.port]?`<span class="tag ${SEVC[RISKY_PORTS[p.port][0]]}">${sev(RISKY_PORTS[p.port][0])}</span>`:""}</td><td class="num" style="white-space:normal">${esc(p.banner)||"—"}</td></tr>`).join("")}</table></div>`:""}
    ${A?`<div class="sc-ai"><b>${ICO("spark")} ${L("قراءة الذكاء الاصطناعي","AI reading")}</b><p>${esc(A.summary)}</p>${(A.priorities||[]).length?`<ol>${A.priorities.map(p=>`<li><b>${esc(p.title)}</b> <span class="tag">${esc(p.effort||"")}</span><div class="small muted">${esc(p.why)}</div><div class="small">${esc(p.fix)}</div></li>`).join("")}</ol>`:""}${(A.quickWins||[]).length?`<div class="small"><b>${L("مكاسب سريعة:","Quick wins:")}</b> ${A.quickWins.map(esc).join(" · ")}</div>`:""}${A.limits?`<div class="small muted" style="margin-top:6px">${esc(A.limits)}</div>`:""}</div>`:""}
    <div class="sc-list">${ev.F.map(f=>{const kb=kbFor(f.k);return `<div class="sc-f" data-kb="${f.k}"><span class="tag ${SEVC[f.sev]}">${sev(f.sev)}</span><div style="flex:1"><b>${P(f.t)}</b>${kb?`<span class="kb-x">${ICO("down")}</span>`:""}<div class="small muted">${P(f.d)}</div><div class="small sc-fix">${ICO("wrench")} ${esc(P(f.fix))}</div>${f.ctl.length?`<div class="small muted">${L("الضوابط المرتبطة: ","Related controls: ")}${f.ctl.map(id=>{const c=CTL.find(x=>x.id===id);return c?esc(N(c)):""}).filter(Boolean).join(" · ")}</div>`:""}</div></div>${kb?`<div class="kb-wrap">${kbDrawerHTML(kb)}</div>`:""}`;}).join("")||`<div class="pf-empty">${L("لا توجد مشكلات — ممتاز!","No issues found — excellent!")}</div>`}</div>
+   ${takeoverHTML(sel)}
    ${subsHTML(sel)}
    <details class="sc-pass"><summary>${L("الفحوصات الناجحة","Passed checks")} (${ev.P.length})</summary>${ev.P.map(p=>`<span class="tag g">✓ ${P(p)}</span>`).join(" ")}</details>
    ${sel.hist.length>1?`<div class="small muted" style="margin:12px 0 6px">${L("تطور تقييم الموقع","Site score over time")}</div><div class="chartbox sm"><canvas id="cScanH"></canvas></div>`:""}`;
@@ -2908,7 +2918,7 @@ function renderScan(){
  $$("[data-sct]").forEach(el=>el.onclick=e=>{if(e.target.closest("button"))return;S.scan.sel=+el.dataset.sct;save();renderScan();});
  $$("[data-scn]").forEach(b=>b.onclick=()=>{const t=T.find(x=>x.id===+b.dataset.scn);if(t){S.scan.sel=t.id;runScan(t,false);}});
  $$("[data-scd]").forEach(b=>b.onclick=()=>{const i=T.findIndex(x=>x.id===+b.dataset.scd);if(i<0)return;const nm=T[i].domain;T.splice(i,1);save();renderScan();toast(L("أُزيل: ","Removed: ")+nm);});
- if(sel&&sel.raw){$("#scToEng").onclick=()=>scanToScenario(sel);$("#scAI").onclick=()=>aiScan(sel);$("#scRe").onclick=()=>runScan(sel,false);$("#scSubs").onclick=()=>discoverSubs(sel);
+ if(sel&&sel.raw){$("#scToEng").onclick=()=>scanToScenario(sel);$("#scAI").onclick=()=>aiScan(sel);$("#scRe").onclick=()=>runScan(sel,false);$("#scSubs").onclick=()=>discoverSubs(sel);if($("#scTake"))$("#scTake").onclick=()=>checkTakeover(sel);
   $("#scActT").onchange=e=>{sel.active=e.target.checked;save();renderScan();toast(sel.active?L("فُعّل الفحص النشط — سيُطبق في الفحص التالي","Active scan on — applies from the next scan"):L("أُوقف الفحص النشط","Active scan off"));};
   $$("[data-addsub]").forEach(b=>b.onclick=()=>{$("#scDom").value=b.dataset.addsub;$("#scAuth").checked=false;window.scrollTo({top:0,behavior:"smooth"});$("#scDom").focus();toast(L("تأكد أن النطاق الفرعي ضمن التفويض ثم أكّد وأضِف","Make sure the subdomain is within the authorization, then confirm and add"));});$("#scTasks").onclick=()=>{tasksFromScans();location.hash="tasks";};
   if(sel.hist.length>1)mkChart("cScanH",{type:"line",data:{labels:sel.hist.map(h=>new Date(h.t).toISOString().slice(5,10)),datasets:[{label:L("التقييم","Score"),data:sel.hist.map(h=>h.score),borderColor:"#22d3ee",backgroundColor:"rgba(34,211,238,.15)",fill:true,tension:.3}]},
@@ -3583,7 +3593,7 @@ const KB={
   verify:["curl -sI http://example.com | grep -i location","curl -sI http://example.com | grep -i location"],effort:"low",ref:"OWASP ASVS 9.1"}
 };
 // prefix match: port3389 → port, ver-openssh → ver, exp-git → exp-git (exact) else exp
-function kbFor(k){if(KB[k])return KB[k];const m=String(k).match(/^(port|ver|exp|hsts|csp|frame|legacy|cert|spf|dmarc|redir)/);return m?KB[m[1]]:null;}
+function kbFor(k){if(KB[k])return KB[k];const m=String(k).match(/^(port|ver|exp|hsts|csp|frame|legacy|cert|spf|dmarc|redir|lib|mixed|cors|dnssec|dkim|takeover)/);return m?KB[m[1]]:null;}
 // For imported CVEs — generic guidance by keyword in the vulnerability name
 const KBV=[
  [/ransom|eternal|smb.*remote|ms17-010/i,{attack:["ثغرة تسمح بتنفيذ شيفرة عن بُعد دون مصادقة، وهي الآلية التي تنتشر بها الفدية أفقياً بين الأجهزة في دقائق.","Remote code execution without authentication — the exact mechanism ransomware uses to spread laterally across machines in minutes."],fix:["رقّع فوراً (أولوية قصوى)، وأغلق SMBv1، وقسّم الشبكة لمنع الانتشار الأفقي.","Patch immediately (top priority), disable SMBv1, and segment the network to stop lateral spread."]}],
@@ -3777,6 +3787,94 @@ function renderBilling(){
 
 (function(){const h=document.querySelector("#btnHistCmp");})();
 function wireHistCmp(){const b=$("#btnHistCmp");if(b)b.onclick=openCompare;}
+/* ===================== v6.0: Deep security findings ===================== */
+Object.assign(ICONS,{bug:'<path d="M8 2l1.5 1.5M16 2l-1.5 1.5"/><path d="M12 20v-9M4.5 10H3m18 0h-1.5M5 15H3m18 0h-2M12 7a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0v-4a4 4 0 0 0-4-4z"/><path d="M5 7l2 1M19 7l-2 1M4 20l2.5-2M20 20l-2.5-2"/>',
+ js:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 9v5a2 2 0 0 1-3 1.5M14 9v6M14 12h3M17 9v6"/>',layers2:'<path d="M12 2L2 7l10 5 10-5z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/>'});
+// OWASP Top 10 2021 mapping by finding key prefix
+const OWASP={https:"A02",cert:"A02",exp:"A02",hsts:"A05",csp:"A03",frame:"A05",ver:"A06",gen:"A06",legacy:"A02",redir:"A05",nosniff:"A05",ref:"A01",
+ port:"A05","exp-git":"A05","exp-env":"A02",spf:"A07",dmarc:"A07",ck:"A05",caa:"A05",sectxt:"A05",dirlist:"A05",mtasts:"A02",
+ lib:"A06",mixed:"A02",cors:"A05",dnssec:"A08",dkim:"A07",spflookup:"A05",coop:"A05",cache:"A04",takeover:"A05"};
+const OWASP_N={A01:["فشل التحكم بالوصول","Broken Access Control"],A02:["فشل التشفير","Cryptographic Failures"],A03:["الحقن","Injection"],A04:["تصميم غير آمن","Insecure Design"],
+ A05:["سوء تهيئة أمنية","Security Misconfiguration"],A06:["مكوّنات قديمة وثغرات معروفة","Vulnerable & Outdated Components"],A07:["فشل المصادقة والهوية","Identification & Auth Failures"],
+ A08:["فشل سلامة البيانات والبرمجيات","Software & Data Integrity Failures"],A09:["فشل التسجيل والمراقبة","Logging & Monitoring Failures"],A10:["تزوير طلب جهة الخادم","SSRF"]};
+// finding category for the grade breakdown
+const FCAT={tls:["التشفير والشهادات","Encryption & TLS","lock"],web:["رؤوس وإعدادات الويب","Web headers & config","code"],mail:["أمن البريد والنطاق","Email & domain","mail"],net:["الشبكة والمنافذ","Network & ports","radar"],vuln:["البرمجيات والثغرات","Software & CVEs","bug"]};
+
+function evalDeep(r,add,pass){
+ const h=(r.https&&r.https.headers)||{},dp=r.deep||{},m=r.mail||{};
+ // vulnerable JS libraries
+ (r.libs||[]).forEach(l=>{if(!l.vulns||!l.vulns.length){if(l.lib)pass([`${l.lib} ${l.version} — بلا ثغرات معروفة`,`${l.lib} ${l.version} — no known CVEs`]);return;}
+  const worst=l.vulns.reduce((a,v)=>Math.max(a,{critical:4,high:3,medium:2,low:1}[v.severity]||2),0),sv=["","L","M","H","C"][worst];
+  const cves=[...new Set(l.vulns.flatMap(v=>v.cve))].slice(0,5),sums=[...new Set(l.vulns.map(v=>v.summary).filter(Boolean))].slice(0,2);
+  add("lib-"+l.lib,sv,"vuln",[`مكتبة ${l.lib} ${l.version} قديمة وبها ثغرات`,`Outdated ${l.lib} ${l.version} with known vulnerabilities`],
+   [`${l.vulns.length} ثغرة معروفة في هذه النسخة${cves.length?" ("+cves.join("، ")+")":""}. ${sums.join("؛ ")}`,`${l.vulns.length} known vulnerabilities in this version${cves.length?" ("+cves.join(", ")+")":""}. ${sums.join("; ")}`],
+   [`حدّث ${l.lib} إلى أحدث نسخة. راجع نتائج فحص retire.js لتفاصيل كل ثغرة.`,`Update ${l.lib} to the latest version. See retire.js for per-CVE details.`],["devsec","patch"]);});
+ // mixed content
+ if(dp.mixedContent)add("mixed","M","tls",["محتوى مختلط (موارد عبر HTTP داخل صفحة HTTPS)","Mixed content (HTTP resources on an HTTPS page)"],["يمكن اعتراض أو حقن الموارد المحمّلة عبر HTTP، ويكسر قفل الأمان.","HTTP-loaded resources can be intercepted or injected, breaking the security padlock."],["حمّل كل الموارد عبر HTTPS، وأضف ترويسة upgrade-insecure-requests.","Load all resources over HTTPS and add the upgrade-insecure-requests directive."],["devsec"]);
+ // CORS
+ if(dp.corsReflect)add("cors","H","web",["إعداد CORS خطير (يعكس الأصل مع بيانات الاعتماد)","Dangerous CORS (reflects origin with credentials)"],["يسمح لأي موقع بقراءة بيانات المستخدم المسجّل من واجهة الـ API.","Lets any website read the logged-in user's data from the API."],["لا تعكس الأصل مع Access-Control-Allow-Credentials: true؛ استخدم قائمة أصول مسموحة محددة.","Never reflect the origin with Allow-Credentials: true; use a fixed allow-list of origins."],["devsec"]);
+ else if(dp.corsWildcard)add("cors","L","web",["CORS مفتوح للجميع (*)","CORS open to all (*)"],["أي موقع يستطيع قراءة استجابات هذا الموقع (منخفض ما لم تكن هناك بيانات حساسة).","Any site can read this site's responses (low unless sensitive data is served)."],["قيّد Access-Control-Allow-Origin بالأصول المطلوبة فقط.","Restrict Access-Control-Allow-Origin to the origins you need."],["devsec"]);
+ // COOP/COEP
+ if(r.https&&r.https.ok&&!h["cross-origin-opener-policy"])add("coop","L","web",["لا توجد Cross-Origin-Opener-Policy","No Cross-Origin-Opener-Policy"],["يزيد تعرّض الصفحة لهجمات النوافذ المتقاطعة (مثل XS-Leaks).","Increases exposure to cross-window attacks (e.g. XS-Leaks)."],["أضف Cross-Origin-Opener-Policy: same-origin","Add Cross-Origin-Opener-Policy: same-origin"],["devsec"]);
+ // cache-control on sensitive-looking
+ // DNS/email deep
+ if(m.mail){
+  if(!m.dnssec)add("dnssec","L","mail",["DNSSEC غير مفعّل","DNSSEC not enabled"],["يمكن تزوير ردود DNS لتحويل الزوار إلى خادم خبيث.","DNS answers can be forged to redirect visitors to a malicious server."],["فعّل DNSSEC عند مزوّد النطاق/DNS.","Enable DNSSEC at your domain/DNS provider."],["cspm"]);
+  else pass(["DNSSEC مفعّل","DNSSEC enabled"]);
+  if(m.spf&&m.spfLookups>10)add("spflookup","M","mail",["سجل SPF يتجاوز 10 عمليات بحث DNS","SPF exceeds 10 DNS lookups"],[`عدد عمليات البحث ${m.spfLookups} — يسبب فشل SPF (permerror) فيتوقف عن الحماية.`,`${m.spfLookups} lookups — causes SPF permerror, so it stops protecting you.`],["قلّل سجلات include، أو استخدم تسطيح SPF (flattening).","Reduce include records or use SPF flattening."],["aware"]);
+  if(m.mx&&!m.dkim&&(r.dns&&r.dns.mx||[]).length)add("dkim","M","mail",["لا يوجد توقيع DKIM (لم يُعثر على محدّد شائع)","No DKIM signing found (no common selector)"],["بدون DKIM لا يمكن للمستقبِل التحقق من أن الرسالة لم تُعدَّل وأنها من نطاقك فعلاً.","Without DKIM, recipients can't verify the message is unmodified and really from your domain."],["فعّل توقيع DKIM في مزوّد البريد وانشر مفتاحه العام في DNS.","Enable DKIM signing at your mail provider and publish its public key in DNS."],["aware"]);
+  else if(m.dkim)pass([`توقيع DKIM موجود (${m.dkim})`,`DKIM signing present (${m.dkim})`]);
+ }
+}
+
+/* ===================== v6.0: Security grade breakdown + OWASP ===================== */
+function gradeBreakdown(F,P){
+ const cats={tls:{p:0,f:0},web:{p:0,f:0},mail:{p:0,f:0},net:{p:0,f:0},vuln:{p:0,f:0}};
+ F.forEach(f=>{const c=cats[f.cat]||cats.web;c.f+=SEVW[f.sev];});
+ P.forEach(()=>{});
+ // score each category 0-100
+ const out={};for(const k in cats){const pen=cats[k].f;out[k]={score:Math.max(0,100-pen),issues:F.filter(f=>f.cat===k).length};}
+ return out;
+}
+function owaspSummary(F){
+ const m={};F.forEach(f=>{const cat=OWASP[f.k]||OWASP[String(f.k).replace(/[0-9].*$/,"").replace(/-.*$/,"")]||OWASP[String(f.k).match(/^[a-z]+/)[0]];if(cat){m[cat]=(m[cat]||0)+1;}});
+ return Object.entries(m).sort((a,b)=>b[1]-a[1]).map(([k,n])=>({k,n,name:OWASP_N[k]}));
+}
+
+/* ===================== v6.0: Subdomain takeover ===================== */
+let _toBusy=null;
+async function checkTakeover(t){
+ if(!DESK||!DESK.takeover||!t.subs)return;_toBusy=t.id;renderScan();
+ const names=t.subs.list.filter(x=>x.live).map(x=>x.name).slice(0,150);
+ const r=await DESK.takeover(names);_toBusy=null;
+ if(!r||!r.ok){toast(L("تعذّر فحص الاستيلاء","Takeover check failed"));renderScan();return;}
+ t.takeover={at:Date.now(),vuln:r.vulnerable};save();renderScan();
+ if(r.vulnerable.length){pushNote("vuln",L("خطر الاستيلاء على نطاق فرعي!","Subdomain takeover risk!"),L(`${r.vulnerable.length} نطاق فرعي قابل للاستيلاء`,`${r.vulnerable.length} subdomain(s) can be taken over`),"scan");toast(L(`⚠ ${r.vulnerable.length} نطاق فرعي قابل للاستيلاء!`,`⚠ ${r.vulnerable.length} subdomain(s) vulnerable to takeover!`));}
+ else toast(L("لا توجد نطاقات فرعية قابلة للاستيلاء","No takeover-vulnerable subdomains"));
+}
+function takeoverHTML(t){
+ if(!t.takeover)return "";const v=t.takeover.vuln;
+ if(!v.length)return `<div class="note i" style="margin-top:10px">${ICO("check2")} ${L("فحص الاستيلاء: لا توجد نطاقات فرعية معرّضة.","Takeover check: no exposed subdomains.")}</div>`;
+ return `<div class="note w" style="margin-top:10px"><b>${ICO("alert")} ${L("خطر الاستيلاء على نطاقات فرعية","Subdomain takeover risk")}</b><div style="margin-top:6px">${v.map(x=>`<div class="num" style="direction:ltr;text-align:start">• <b>${esc(x.name)}</b> → ${esc(x.cname)} <span class="tag c">${esc(x.service)}</span></div>`).join("")}</div><div class="small" style="margin-top:6px">${L("هذه النطاقات تشير إلى خدمة غير مُطالَب بها — يمكن لمهاجم تسجيلها ونشر محتوى باسم نطاقك. احذف سجل DNS أو استعِد الخدمة فوراً.","These point to an unclaimed service — an attacker can register it and serve content on your domain. Remove the DNS record or reclaim the service immediately.")}</div></div>`;
+}
+
+/* ===================== v6.0: KB for deep findings ===================== */
+Object.assign(KB,{
+ lib:{attack:["المكتبات القديمة (مثل jQuery أو Bootstrap) بها ثغرات علنية معروفة؛ يبحث المهاجم عن نسختك الظاهرة في الصفحة ويطلق استغلالاً جاهزاً (غالباً XSS أو تلويث prototype).","Old libraries (jQuery, Bootstrap…) carry public CVEs; the attacker reads your version from the page and fires a ready exploit — usually XSS or prototype pollution."],
+  fix:["حدّث كل مكتبة إلى آخر نسخة، واستخدم أداة فحص اعتماديات (npm audit / retire.js) ضمن خط التطوير.","Update every library to the latest version and run a dependency scanner (npm audit / retire.js) in your pipeline."],
+  verify:["أعد الفحص وتأكد من اختفاء الثغرات، أو شغّل: npx retire --path .","Re-scan and confirm the CVEs are gone, or run: npx retire --path ."],effort:"medium",ref:"OWASP A06:2021"},
+ mixed:{attack:["المورد المحمّل عبر HTTP داخل صفحة آمنة يمكن لمهاجم وسيط اعتراضه واستبداله بشيفرة خبيثة تُنفّذ في سياق موقعك.","An HTTP resource on a secure page can be intercepted by a MITM and replaced with malicious code running in your site's context."],
+  fix:["حوّل كل الروابط إلى https://، وأضف ترويسة Content-Security-Policy: upgrade-insecure-requests.","Switch all URLs to https:// and add Content-Security-Policy: upgrade-insecure-requests."],cmd:"Content-Security-Policy: upgrade-insecure-requests",verify:["افتح أدوات المطور > Console وابحث عن تحذيرات mixed content.","Open DevTools > Console and look for mixed-content warnings."],effort:"low",ref:"OWASP A02:2021"},
+ cors:{attack:["إعداد CORS الذي يعكس أي أصل مع بيانات الاعتماد يسمح لموقع المهاجم بإرسال طلبات باسم المستخدم المسجّل وقراءة الرد — سرقة بيانات كاملة من الـ API.","A CORS config that reflects any origin with credentials lets the attacker's site make requests as the logged-in user and read the response — full API data theft."],
+  fix:["استخدم قائمة أصول ثابتة ومحددة، ولا تجمع أبداً بين عكس الأصل و Allow-Credentials: true.","Use a fixed allow-list of origins; never combine origin reflection with Allow-Credentials: true."],verify:["اختبر بترويسة Origin مزيفة: curl -H 'Origin: https://evil.com' -I https://example.com/api","Test with a fake Origin header: curl -H 'Origin: https://evil.com' -I https://example.com/api"],effort:"medium",ref:"OWASP A05:2021"},
+ dnssec:{attack:["بدون DNSSEC يستطيع مهاجم في موقع شبكي مناسب تزوير ردود DNS وتحويل زوّارك وبريدك إلى خوادمه.","Without DNSSEC an attacker in the right network position can forge DNS answers and redirect your visitors and email to their servers."],
+  fix:["فعّل DNSSEC من لوحة مزوّد النطاق، وتأكد من نشر سجلات DS عند المُسجِّل.","Enable DNSSEC in your domain provider's panel and ensure DS records are published at the registrar."],verify:["dig +dnssec example.com   أو dnsviz.net","dig +dnssec example.com  or dnsviz.net"],effort:"medium",ref:"NIST SP 800-81"},
+ dkim:{attack:["بدون DKIM لا يستطيع خادم المستقبِل التأكد أن الرسالة فعلاً من نطاقك ولم تُعدَّل، فيسهل انتحال بريدك في حملات التصيد.","Without DKIM, the receiving server can't confirm the message is really from your domain and unmodified, making it easy to spoof you in phishing."],
+  fix:["فعّل توقيع DKIM في مزوّد البريد وانشر المفتاح العام في DNS، ثم أدرجه في سياسة DMARC.","Enable DKIM signing at your mail provider, publish the public key in DNS, and align it in your DMARC policy."],verify:["أرسل بريداً إلى حساب Gmail وافحص Show original > DKIM: PASS","Send mail to a Gmail account and check Show original > DKIM: PASS"],effort:"medium",ref:"RFC 6376"},
+ takeover:{attack:["النطاق الفرعي يشير إلى خدمة استضافة لم تعد مُطالَباً بها (GitHub Pages، S3…). يسجّل المهاجم تلك الخدمة باسمك وينشر محتوى (تصيّد، سرقة جلسات) على نطاقك الموثوق.","The subdomain points to a hosting service you no longer claim (GitHub Pages, S3…). The attacker registers that service under your name and serves content (phishing, session theft) on your trusted domain."],
+  fix:["احذف سجل DNS المعلّق فوراً، أو أعد المطالبة بالخدمة. راجع كل سجلات CNAME بانتظام.","Remove the dangling DNS record immediately, or reclaim the service. Audit all CNAME records regularly."],verify:["تأكد أن النطاق الفرعي لم يعد يُحَل، أو يعرض محتواك المقصود.","Confirm the subdomain no longer resolves, or serves your intended content."],effort:"low",ref:"OWASP A05:2021"}
+});
+
 /* ===================== Init ===================== */
 fillIcons();applyStatic();fillIcons();applyRail();updInstall();updNet();renderDeskTools();renderWsBtn();renderBell();
 if(!S.scen.text){loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");}

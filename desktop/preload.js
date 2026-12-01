@@ -7,6 +7,7 @@ contextBridge.exposeInMainWorld("desktop", {
   scan: (domain, opts) => ipcRenderer.invoke("scan:domain", domain, opts || {}),
   enrich: (cves) => ipcRenderer.invoke("intel:enrich", cves),
   subdomains: (domain) => ipcRenderer.invoke("asm:subdomains", domain),
+  takeover: (names) => ipcRenderer.invoke("asm:takeover", names),
   notify: (title, body) => ipcRenderer.invoke("app:notify", { title, body }),
   setBackground: (opts) => ipcRenderer.invoke("app:background", opts),
   getBackground: () => ipcRenderer.invoke("app:background:get"),

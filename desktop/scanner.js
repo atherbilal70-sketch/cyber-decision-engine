@@ -9,6 +9,7 @@ const dns = require("dns").promises;
 const net = require("net");
 const { activeScan } = require("./active");
 const intel = require("./intel");
+const websec = require("./websec");
 
 const UA = "CyberDecisionEngine/4.2 (passive security check; +https://github.com/atherbilal70-sketch/cyber-decision-engine)";
 const TIMEOUT = 10000;
@@ -123,8 +124,20 @@ async function scan(input, opts = {}) {
       }
     } catch (e) { active = { error: String(e && e.message || e), ports: [], exposures: [], software: [], vulns: [] }; }
   }
+  // Deep passive checks
+  let libs = [], mail = null, mixedContent = false, corsWildcard = false, corsReflect = false, scriptSrcs = [];
+  if (f.ok) {
+    try { scriptSrcs = [...f.body.matchAll(/<script[^>]+src=["']([^"']+)["']/ig)].map((m) => m[1]).slice(0, 60); } catch {}
+    try { libs = await websec.vulnLibs(f.body, scriptSrcs); } catch {}
+    mixedContent = /["'(]http:\/\/[^"')\s]+\.(?:js|css|png|jpg|gif|svg|woff2?)/i.test(f.body);
+    const aco = String(f.headers["access-control-allow-origin"] || "");
+    corsWildcard = aco === "*";
+    corsReflect = aco !== "" && aco !== "*" && String(f.headers["access-control-allow-credentials"] || "").toLowerCase() === "true";
+  }
+  try { mail = await websec.dnsEmailDeep(domain); } catch {}
   return {
     active,
+    libs, mail, deep: { mixedContent, corsWildcard, corsReflect },
     ok: true, domain, path: pth, started, finished: new Date().toISOString(),
     dns: dnsR, tls: tlsR,
     http: { ok: httpR.ok, status: httpR.status || null, error: httpR.error || null, redirectsToHttps: /^https:/i.test(httpLoc), location: httpLoc },
@@ -141,7 +154,8 @@ async function scan(input, opts = {}) {
 
 function pick(h) {
   const keys = ["strict-transport-security", "content-security-policy", "x-frame-options", "x-content-type-options", "referrer-policy",
-    "permissions-policy", "server", "x-powered-by", "x-aspnet-version", "cross-origin-opener-policy"];
+    "permissions-policy", "server", "x-powered-by", "x-aspnet-version", "cross-origin-opener-policy", "cross-origin-embedder-policy",
+    "access-control-allow-origin", "access-control-allow-credentials", "x-xss-protection", "cache-control"];
   const o = {};
   for (const k of keys) if (h[k] != null) o[k] = String(h[k]).slice(0, 600);
   return o;
