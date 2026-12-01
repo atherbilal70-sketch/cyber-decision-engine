@@ -109,8 +109,26 @@ async def run(browser, w, h, tag, errors):
     agg = await pg.evaluate("(()=>{const a=vulnAgg();return {n:a.list.length,top:a.list[0].name,hosts:a.hosts.size}})()")
     assert agg["n"] == 10 and agg["hosts"] > 5, agg
     await pg.screenshot(path=str(OUT / f"{tag}-vulns.png"))
+    # v4.4: send vulnerabilities to the action plan, move a task, check the board
+    await pg.click("#vTasks")
+    await pg.wait_for_timeout(600)
+    assert await pg.evaluate("location.hash") == "#tasks"
+    n_tasks = await pg.evaluate("S.tasks.length")
+    assert n_tasks >= 9, n_tasks
+    await pg.click(".kb-col[data-col=todo] [data-tkm]")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("S.tasks.filter(t=>t.status==='doing').length") == 1
+    await pg.evaluate("S.tasks[1].due='2020-01-01';save()")
+    await pg.screenshot(path=str(OUT / f"{tag}-tasks.png"))
+    await pg.evaluate("location.hash='vulns'")
+    await pg.wait_for_timeout(300)
     await pg.click("#vToEng")
     await pg.wait_for_timeout(1500)
+    assert await pg.evaluate("document.querySelectorAll('#ovCC .cc').length") == 4, "command center tiles"
+    await pg.click("#btnReport")
+    await pg.wait_for_timeout(700)
+    assert await pg.evaluate("document.querySelectorAll('#rpBody .rpt h2').length") >= 10, "report should include vulns + action plan sections"
+    await pg.click("#rpClose")
     eng = await pg.evaluate("({hash:location.hash,type:S.scen.type,sev:S.scen.sev})")
     assert eng["hash"] == "#overview" and eng["type"] in ("ransomware", "vuln") and eng["sev"] == "C", eng
     await pg.evaluate("location.hash='overview'")

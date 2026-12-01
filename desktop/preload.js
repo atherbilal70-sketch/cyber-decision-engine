@@ -8,5 +8,7 @@ contextBridge.exposeInMainWorld("desktop", {
   notify: (title, body) => ipcRenderer.invoke("app:notify", { title, body }),
   setBackground: (opts) => ipcRenderer.invoke("app:background", opts),
   getBackground: () => ipcRenderer.invoke("app:background:get"),
+  backup: (json) => ipcRenderer.invoke("backup:save", json),
+  openBackups: () => ipcRenderer.invoke("backup:open"),
   onScanNow: (cb) => ipcRenderer.on("scan:now", () => cb())
 });

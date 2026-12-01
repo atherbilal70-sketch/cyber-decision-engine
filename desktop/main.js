@@ -74,6 +74,20 @@ function applyLogin() {
 }
 
 ipcMain.handle("app:version", () => app.getVersion());
+// Daily project backups in Documents\Cyber Decision Engine Backups (keeps the latest 14)
+const BK = () => path.join(app.getPath("documents"), "Cyber Decision Engine Backups");
+ipcMain.handle("backup:save", (_e, json) => {
+  try {
+    if (typeof json !== "string" || json.length > 50e6 || !json.startsWith('{"app":"rcde"')) return { ok: false, error: "invalid" };
+    fs.mkdirSync(BK(), { recursive: true });
+    const f = path.join(BK(), `rcde-backup-${new Date().toISOString().slice(0, 10)}.json`);
+    fs.writeFileSync(f, json);
+    const old = fs.readdirSync(BK()).filter((n) => /^rcde-backup-\d{4}-\d{2}-\d{2}\.json$/.test(n)).sort().reverse().slice(14);
+    old.forEach((n) => fs.unlinkSync(path.join(BK(), n)));
+    return { ok: true, file: f };
+  } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+});
+ipcMain.handle("backup:open", () => { fs.mkdirSync(BK(), { recursive: true }); return shell.openPath(BK()); });
 ipcMain.handle("scan:domain", (_e, domain) => scan(domain).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("app:notify", (_e, { title, body }) => notify(String(title).slice(0, 120), String(body).slice(0, 300)));
 ipcMain.handle("app:background:get", () => ({ keepInTray: !!bg.keepInTray, startWithWindows: !!bg.startWithWindows, packaged: app.isPackaged }));
