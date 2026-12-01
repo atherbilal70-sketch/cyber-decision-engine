@@ -84,6 +84,18 @@ async def run(browser, w, h, tag, errors):
     ok = await pg.evaluate("""(async()=>{const j=JSON.stringify({app:'rcde',version:4,state:S});const n=S.portfolio.length;
       await importFile(new File([j],'p.json',{type:'application/json'}));return S.portfolio.length===n&&Array.isArray(S.history);})()""")
     assert ok, "importFile round-trip failed"
+    # v4.2: scan tab (web build shows the "Windows app only" card)
+    await pg.evaluate("location.hash='scan'")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("!!document.querySelector('#scanApp .card')"), "scan tab should render"
+    findings = await pg.evaluate("""(()=>{const r={domain:'x.test',https:{ok:true,headers:{server:'Apache/2.4.1'},cookies:[{name:'sid',secure:false,httpOnly:false}],generator:'WordPress 5.8'},
+      http:{ok:true,redirectsToHttps:false},tls:{ok:true,authorized:true,protocol:'TLSv1.3',validTo:new Date(Date.now()+5*864e5).toUTCString()},dns:{mailDomain:'x.test',spf:[],dmarc:[],mx:['mx.x.test'],caa:[]},securityTxt:{contact:false}};
+      const e=evalScan(r);return {grade:e.grade,keys:e.F.map(f=>f.k)};})()""")
+    for k in ["exp", "hsts", "csp", "ver", "gen", "ck-s", "spf", "dmarc", "redir"]:
+        assert k in findings["keys"], (k, findings)
+    assert findings["grade"] == "F", findings
+    await pg.evaluate("location.hash='overview'")
+    await pg.wait_for_timeout(500)
     await pg.screenshot(path=str(OUT / f"{tag}-viewport-overview.png"))
     async with pg.expect_download() as dl:
         await pg.click("#btnExport")

@@ -1,0 +1,12 @@
+// Bridge between the page and the desktop app. The page sees only these functions.
+const { contextBridge, ipcRenderer } = require("electron");
+
+contextBridge.exposeInMainWorld("desktop", {
+  isDesktop: true,
+  version: () => ipcRenderer.invoke("app:version"),
+  scan: (domain) => ipcRenderer.invoke("scan:domain", domain),
+  notify: (title, body) => ipcRenderer.invoke("app:notify", { title, body }),
+  setBackground: (opts) => ipcRenderer.invoke("app:background", opts),
+  getBackground: () => ipcRenderer.invoke("app:background:get"),
+  onScanNow: (cb) => ipcRenderer.on("scan:now", () => cb())
+});

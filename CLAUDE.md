@@ -14,6 +14,7 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
   The only extra files are the PWA shell: `manifest.webmanifest`, `sw.js` (bump `VERSION` when shipping) and `icons/`.
   The service worker is registered only on https/localhost and never inside claude.ai.
 - `desktop/` is the Windows app (Electron 33). `prepare.js` copies `../index.html` into `desktop/app/` and swaps the cdnjs Chart.js + Google Fonts tags for bundled copies — if those tags change, update `prepare.js`. Build: `cd desktop && npm install && npm run dist` → `desktop/dist/*.exe` (unsigned).
+- Automated scan (v4.2): `desktop/scanner.js` does a PASSIVE check only (HTTPS, TLS cert, headers, cookies, public DNS SPF/DMARC/CAA, security.txt) — never add port scans, fuzzing or exploit checks. `preload.js` exposes `window.desktop` (scan, notify, background/tray). In the page, `DESK` is null on the web, so the `#scan` tab shows a download card there; `evalScan(raw)` turns raw facts into bilingual findings at render time, and every remote string must go through `esc()`. Targets live in `S.scan` and need the ownership confirmation.
 - Only external loads: Chart.js 4.4.1 from cdnjs, IBM Plex Sans Arabic from Google Fonts, and `fetch` to `https://api.anthropic.com/v1/messages` (bring-your-own-key AI).
 - The page must also work as a claude.ai artifact: there `window.claude.use("sample")` (AI) and `use("downloads")` exist, `window.print()`/`alert()`/`confirm()` do not work, and fetch to other hosts is blocked. Always keep the fallbacks (`SAMPLE` → `API_KEY` → local engine; `DL` → Blob download → clipboard).
 - **Never remove the footer credit** "تم إعداده بواسطة الطالب أثير بلال محمد / Prepared by student Ather Bilal Mohammed" (footer, tour last slide, executive report).
@@ -54,7 +55,7 @@ After visual changes, look at the screenshots the test writes to `tests/out/` (d
 ## Git & release
 - Work on a branch and open a PR unless the owner asks to push to `main`; pushing to `main` redeploys the live site.
 - Commit messages in Arabic, short summary line + bullet list.
-- Bump the version badge (`<span class="ver">v4.1</span>`), footer version text and README when shipping a release.
+- Bump the version badge (`<span class="ver">v4.2</span>`), footer version text and README when shipping a release.
 - Refresh `docs/*.png` screenshots when the UI changes noticeably (README and the OG preview use them).
 
 ## Ideas backlog (from the owner's roadmap)
