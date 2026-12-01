@@ -2,7 +2,8 @@
 
 Loads index.html in Chromium (desktop + mobile), skips the welcome tour, analyzes three
 preset scenarios, saves them to the portfolio, switches AR/EN, opens the executive report and
-exports the project. Fails (exit 1) on any page error. Screenshots go to tests/out/.
+exports the project. v4: also checks the sidebar / bottom navigation, the command palette, the
+3D risk map, the hero globe and the regional (Iraq / Saudi / UAE) compliance rules. Fails (exit 1) on any page error. Screenshots go to tests/out/.
 
 Usage:  python tests/smoke.py
 """
@@ -47,8 +48,32 @@ async def run(browser, w, h, tag, errors):
         await pg.wait_for_timeout(700)
         assert await pg.evaluate("document.querySelectorAll('#rpBody .rpt h2').length") >= 8, "report sections missing"
         await pg.click("#rpClose")
-    await pg.evaluate("location.hash='overview'")
+    # v4: navigation through the visible nav (sidebar on desktop, bottom bar on phones)
+    nav = ".bnav" if w <= 720 else ".snav"
+    await pg.click(f'{nav} a[data-t="fair"]')
     await pg.wait_for_timeout(300)
+    assert await pg.evaluate("location.hash") == "#fair", "nav link should route to #fair"
+    assert await pg.is_visible("#pager a.nx"), "pager should offer the next step"
+    # v4: command palette opens with Ctrl+K and runs the selected command
+    await pg.keyboard.press("Control+k")
+    await pg.wait_for_timeout(200)
+    assert await pg.is_visible("#cmdIn"), "command palette should open"
+    await pg.keyboard.type("RACI")
+    await pg.keyboard.press("Enter")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("location.hash") == "#treat", "palette should route to #treat"
+    # v4: 3D map and globe draw on the dashboard
+    await pg.evaluate("location.hash='overview'")
+    await pg.wait_for_timeout(700)
+    assert await pg.evaluate("MAP.items.length") >= 3, "3D map should show the saved scenarios"
+    painted = await pg.evaluate("""(()=>{const c=document.getElementById('heat3d'),d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i])n++;return n;})()""")
+    assert painted > 1000, "3D map canvas is empty"
+    assert await pg.evaluate("document.getElementById('globe').width") > 0, "globe canvas not drawn"
+    # v4: regional compliance
+    laws = await pg.evaluate("(()=>{const o={...S.org};S.org.region='sa';S.org.sector='finance';S.org.critical=true;const a=compliance();S.org.region='iq';const b=compliance();Object.assign(S.org,o);return [a,b];})()")
+    assert "SAMA CSF" in laws[0] and "NCA ECC" in laws[0] and "KSA PDPL" in laws[0], laws[0]
+    assert "CBI" in laws[1] and "GLBA" not in laws[1], laws[1]
+    await pg.screenshot(path=str(OUT / f"{tag}-viewport-overview.png"))
     async with pg.expect_download() as dl:
         await pg.click("#btnExport")
     assert (await dl.value).suggested_filename.endswith(".json")

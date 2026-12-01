@@ -11,6 +11,8 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 
 ## Hard constraints
 - **Everything lives in `index.html`** (HTML + CSS + JS). No build step, no framework, no server. Keep it that way unless the owner asks.
+  The only extra files are the PWA shell: `manifest.webmanifest`, `sw.js` (bump `VERSION` when shipping) and `icons/`.
+  The service worker is registered only on https/localhost and never inside claude.ai.
 - Only external loads: Chart.js 4.4.1 from cdnjs, IBM Plex Sans Arabic from Google Fonts, and `fetch` to `https://api.anthropic.com/v1/messages` (bring-your-own-key AI).
 - The page must also work as a claude.ai artifact: there `window.claude.use("sample")` (AI) and `use("downloads")` exist, `window.print()`/`alert()`/`confirm()` do not work, and fetch to other hosts is blocked. Always keep the fallbacks (`SAMPLE` → `API_KEY` → local engine; `DL` → Blob download → clipboard).
 - **Never remove the footer credit** "تم إعداده بواسطة الطالب أثير بلال محمد / Prepared by student Ather Bilal Mohammed" (footer, tour last slide, executive report).
@@ -35,7 +37,8 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 | `Recompute & render` | `recompute()` → `renderAll()` → `renderT1..T5`, `renderSens`, `renderOverview` |
 | `AI` | BYOK settings modal, `callClaudeAPI`, `aiPrompt`, `aiAnalyze` |
 | `v3: …` | icons, count-up, sensitivity tornado, executive overview + gauge, portfolio, export/import/new, executive report (`buildReport`, `RPT_CSS`), welcome tour |
-| `Tabs routing` / `Init` | `TABS` (hash routes: overview, calibrate, triage, fair, treat, plan), splash, tour on first visit |
+| `v4: …` | extra icons, `TABMETA` + `renderChrome` (page title, pager), sidebar rail, 3D tilt, hero globe (`GLOBE`, `drawGlobe`), 3D risk map (`MAP`, `renderMap3d`, `drawMap3d`), command palette (`commands`, Ctrl K), PWA install / offline / `registerSW` |
+| `Tabs routing` / `Init` | `TABS` (hash routes: overview, calibrate, triage, fair, treat, plan), `route()` toggles every `a[data-t]` (sidebar `.snav` + phone `.bnav`), splash, tour on first visit |
 
 Data flow: inputs bind via `data-k="path.in.S"` → `onChange` → `recompute(runSim)` → all tabs re-render. `analyze()` classifies the scenario, applies defaults, recomputes, then calls the AI if available, and routes to `#overview`.
 
@@ -50,12 +53,10 @@ After visual changes, look at the screenshots the test writes to `tests/out/` (d
 ## Git & release
 - Work on a branch and open a PR unless the owner asks to push to `main`; pushing to `main` redeploys the live site.
 - Commit messages in Arabic, short summary line + bullet list.
-- Bump the version badge (`<span class="ver">v3.0</span>`), footer version text and README when shipping a release.
+- Bump the version badge (`<span class="ver">v4.0</span>`), footer version text and README when shipping a release.
 - Refresh `docs/*.png` screenshots when the UI changes noticeably (README and the OG preview use them).
 
 ## Ideas backlog (from the owner's roadmap)
 - Real case study with published breach figures to validate the model
-- PWA / offline install (manifest + service worker; skip SW inside claude.ai)
-- Regional compliance frameworks (e.g. Saudi NCA ECC, Central Bank of Iraq guidance)
 - Shared multi-user portfolio (needs a backend or artifact database)
 - Quarterly snapshots to track posture over time
