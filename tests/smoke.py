@@ -162,6 +162,18 @@ async def run(browser, w, h, tag, errors):
     await pg.wait_for_timeout(300)
     top = await pg.evaluate("(()=>{const a=vulnAgg();return {kev:a.kev,first:a.list[0].name,epss:a.list[0].epss}})()")
     assert top["kev"] == 1 and "EternalBlue" in top["first"] and top["epss"] == 0.97, top
+    # v5.1: remediation knowledge base, benchmark, compliance coverage
+    kb = await pg.evaluate("""(()=>{const a=kbFor('port3389'),b=kbFor('ver-openssh'),c=kbFor('exp-git'),v=kbForVuln('Apache Log4j Remote Code Execution (Log4Shell)');
+      return {port:!!(a&&a.attack&&a.fix),ver:!!b,git:!!(c&&c.cmd),log4j:!!(v&&v.attack)}})()""")
+    assert all(kb.values()), kb
+    await pg.evaluate("ensureScan();S.scan.targets.push({id:1,domain:'x.test',hist:[{score:80,grade:'B'}]});save()")
+    bench = await pg.evaluate("(()=>{const b=benchmark();return b?{my:b.my,peer:b.peer}:null})()")
+    assert bench and bench["peer"] > 0, bench
+    cov = await pg.evaluate("complianceCoverage().map(c=>c.fw)")
+    assert "ISO" in cov and "NIST" in cov, cov
+    await pg.evaluate("location.hash='overview'")
+    await pg.wait_for_timeout(500)
+    assert await pg.evaluate("document.querySelectorAll('#ovBench .card').length") == 2, "benchmark + coverage cards"
     await pg.evaluate("location.hash='services'")
     await pg.wait_for_timeout(400)
     await pg.screenshot(path=str(OUT / f"{tag}-services.png"))
