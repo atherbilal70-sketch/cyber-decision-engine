@@ -7,6 +7,8 @@ const http = require("http");
 const tls = require("tls");
 const dns = require("dns").promises;
 const net = require("net");
+const { activeScan } = require("./active");
+const intel = require("./intel");
 
 const UA = "CyberDecisionEngine/4.2 (passive security check; +https://github.com/atherbilal70-sketch/cyber-decision-engine)";
 const TIMEOUT = 10000;
@@ -74,9 +76,9 @@ const safe = (p) => p.then((v) => ({ ok: true, v }), (e) => ({ ok: false, error:
 
 async function dnsInfo(domain) {
   const mailDomain = domain.replace(/^www\./, "");
-  const [a, txt, dmarc, mx, caa] = await Promise.all([
+  const [a, txt, dmarc, mx, caa, sts, rpt] = await Promise.all([
     safe(dns.resolve4(domain)), safe(dns.resolveTxt(mailDomain)), safe(dns.resolveTxt("_dmarc." + mailDomain)),
-    safe(dns.resolveMx(mailDomain)), safe(dns.resolveCaa(mailDomain))
+    safe(dns.resolveMx(mailDomain)), safe(dns.resolveCaa(mailDomain)), safe(dns.resolveTxt("_mta-sts." + mailDomain)), safe(dns.resolveTxt("_smtp._tls." + mailDomain))
   ]);
   const join = (r) => (r.ok ? r.v.map((x) => x.join("")) : []);
   return {
@@ -85,6 +87,7 @@ async function dnsInfo(domain) {
     spf: join(txt).filter((t) => /^v=spf1/i.test(t)),
     dmarc: join(dmarc).filter((t) => /^v=DMARC1/i.test(t)),
     mx: mx.ok ? mx.v.map((m) => m.exchange) : [],
+    mtaSts: join(sts).some((t) => /^v=STSv1/i.test(t)), tlsRpt: join(rpt).some((t) => /^v=TLSRPTv1/i.test(t)),
     caa: caa.ok ? [...new Set(caa.v.map((c) => c.issue || c.issuewild || "").filter(Boolean))] : []
   };
 }
@@ -95,7 +98,7 @@ function pathOf(input) {
   return /^\/[\w\-./~%]*$/.test(p) ? p : "/";
 }
 
-async function scan(input) {
+async function scan(input, opts = {}) {
   const domain = normalizeDomain(input);
   if (!domain) return { ok: false, error: "invalid_domain" };
   const pth = pathOf(input);
@@ -110,7 +113,18 @@ async function scan(input) {
     secTxt = { status: s.status || null, contact: s.ok && s.status === 200 && /^\s*contact:/im.test(s.body || "") };
   }
   const httpLoc = httpR.ok ? (httpR.headers.location || "") : "";
+  let active = null;
+  if (opts.active) {
+    try {
+      active = await activeScan(domain, f.ok ? f.headers : {}, f.ok ? new URL("/", f.url).toString() : `https://${domain}/`, httpR.ok ? httpR.headers : {});
+      active.vulns = [];
+      for (const sw of active.software.slice(0, 4)) {
+        try { const r = await intel.nvd(sw.product, sw.version, null); /* NVD range matches carry no "p1"-style update */ if (r.ok) active.vulns.push({ ...sw, ...r }); } catch (e) { active.vulns.push({ ...sw, ok: false, error: String(e.message || e) }); }
+      }
+    } catch (e) { active = { error: String(e && e.message || e), ports: [], exposures: [], software: [], vulns: [] }; }
+  }
   return {
+    active,
     ok: true, domain, path: pth, started, finished: new Date().toISOString(),
     dns: dnsR, tls: tlsR,
     http: { ok: httpR.ok, status: httpR.status || null, error: httpR.error || null, redirectsToHttps: /^https:/i.test(httpLoc), location: httpLoc },
@@ -118,6 +132,7 @@ async function scan(input) {
       ok: f.ok, error: f.error || null, status: f.status || null, finalUrl: f.url || null, ms: f.ms || null,
       authorized: f.authorized, authError: f.authError, chain: httpsR.chain,
       headers: f.ok ? pick(f.headers) : {}, cookies: f.ok ? [].concat(f.headers["set-cookie"] || []).map(cookieFlags) : [],
+      dirListing: f.ok ? /<title>\s*Index of \//i.test(f.body) : false,
       generator: f.ok ? ((f.body.match(/<meta[^>]+name=["']generator["'][^>]+content=["']([^"']+)/i) || [])[1] || null) : null
     },
     securityTxt: secTxt

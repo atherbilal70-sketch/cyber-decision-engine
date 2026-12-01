@@ -7,6 +7,7 @@ const { pathToFileURL } = require("url");
 const path = require("path");
 const fs = require("fs");
 const { scan } = require("./scanner");
+const intel = require("./intel");
 
 const APP_ID = "io.github.atherbilal70.cyberdecisionengine";
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -112,7 +113,9 @@ ipcMain.handle("report:pdf", async (_e, { html, name }) => {
   finally { if (pw) pw.destroy(); try { fs.unlinkSync(tmp); } catch {} }
 });
 ipcMain.handle("backup:open", () => { fs.mkdirSync(BK(), { recursive: true }); return shell.openPath(BK()); });
-ipcMain.handle("scan:domain", (_e, domain) => scan(domain).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
+ipcMain.handle("scan:domain", (_e, domain, opts) => scan(domain, { active: !!(opts && opts.active) }).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
+ipcMain.handle("intel:enrich", (_e, cves) => intel.enrich(Array.isArray(cves) ? cves.map(String) : []).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
+ipcMain.handle("asm:subdomains", (_e, d) => intel.subdomains(String(d || "")).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("app:notify", (_e, { title, body }) => notify(String(title).slice(0, 120), String(body).slice(0, 300)));
 ipcMain.handle("app:background:get", () => ({ keepInTray: !!bg.keepInTray, startWithWindows: !!bg.startWithWindows, packaged: app.isPackaged }));
 ipcMain.handle("app:background", (_e, o) => {
@@ -140,5 +143,5 @@ Menu.setApplicationMenu(Menu.buildFromTemplate([
 
 app.on("second-instance", showWin);
 app.on("before-quit", () => { quitting = true; });
-app.whenReady().then(() => { createWindow(); updateTray(); applyLogin(); if (startHidden && !bg.keepInTray) win.show(); });
+app.whenReady().then(() => { intel.setDir(path.join(app.getPath("userData"), "intel-cache")); createWindow(); updateTray(); applyLogin(); if (startHidden && !bg.keepInTray) win.show(); });
 app.on("window-all-closed", () => { if (!bg.keepInTray) app.quit(); });

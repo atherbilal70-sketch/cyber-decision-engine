@@ -1,7 +1,7 @@
 {
   "name": "cyber-decision-engine",
   "productName": "Cyber Decision Engine",
-  "version": "4.5.0",
+  "version": "5.0.0",
   "description": "محرك القرارات للأمن السيبراني — Cybersecurity Decision Engine (desktop app)",
   "author": "Ather Bilal Mohammed",
   "license": "CC-BY-4.0",
@@ -17,13 +17,15 @@
     "productName": "Cyber Decision Engine",
     "copyright": "Prepared by student Ather Bilal Mohammed · تم إعداده بواسطة الطالب أثير بلال محمد",
     "directories": {
-      "output": "dist",
+      "output": "release/${version}",
       "buildResources": "build"
     },
     "files": [
       "main.js",
       "preload.js",
       "scanner.js",
+      "active.js",
+      "intel.js",
       "app/**/*",
       "package.json"
     ],

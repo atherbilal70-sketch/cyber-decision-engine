@@ -4,7 +4,9 @@ const { contextBridge, ipcRenderer } = require("electron");
 contextBridge.exposeInMainWorld("desktop", {
   isDesktop: true,
   version: () => ipcRenderer.invoke("app:version"),
-  scan: (domain) => ipcRenderer.invoke("scan:domain", domain),
+  scan: (domain, opts) => ipcRenderer.invoke("scan:domain", domain, opts || {}),
+  enrich: (cves) => ipcRenderer.invoke("intel:enrich", cves),
+  subdomains: (domain) => ipcRenderer.invoke("asm:subdomains", domain),
   notify: (title, body) => ipcRenderer.invoke("app:notify", { title, body }),
   setBackground: (opts) => ipcRenderer.invoke("app:background", opts),
   getBackground: () => ipcRenderer.invoke("app:background:get"),

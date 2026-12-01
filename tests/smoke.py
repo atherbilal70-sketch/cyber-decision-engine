@@ -148,6 +148,32 @@ async def run(browser, w, h, tag, errors):
     await pg.evaluate(f"wsSwitch('{first_id}')")
     await pg.wait_for_timeout(1500)
     assert await pg.evaluate("S.org.name") == first_name and await pg.evaluate("S.portfolio.length") == first_pf, "switch back should restore the first organization"
+    # v5.0: active-scan findings, threat intel badges, services documents
+    act = await pg.evaluate("""(()=>{const r={domain:'x.test',https:{ok:true,headers:{},cookies:[]},http:{ok:false},tls:{ok:true,authorized:true,protocol:'TLSv1.3',validTo:new Date(Date.now()+90*864e5).toUTCString()},
+      dns:{mailDomain:'x.test',spf:['v=spf1 -all'],dmarc:['v=DMARC1; p=reject'],mx:[],caa:['letsencrypt.org']},securityTxt:{contact:true},
+      active:{ports:[{port:22,name:'SSH',banner:'SSH-2.0-OpenSSH_7.4'},{port:3389,name:'RDP',banner:''},{port:6379,name:'Redis',banner:''}],legacy:{tls10:true,tls11:false},exposures:['git','env'],
+      vulns:[{ok:true,product:'openssh',version:'7.4',total:40,kevCount:1,maxCvss:9.8,top:[{id:'CVE-2023-38408',cvss:9.8,kev:true}]}]}};
+      const e=evalScan(r);return {keys:e.F.map(f=>f.k),grade:e.grade};})()""")
+    for k in ["port3389", "port6379", "legacy", "exp-git", "exp-env", "ver-openssh"]:
+        assert k in act["keys"], (k, act)
+    await pg.evaluate("location.hash='vulns'")
+    await pg.wait_for_timeout(300)
+    await pg.evaluate("S.vuln.intel={kev:{'CVE-2017-0144':{name:'SMBv1',ransom:true,due:'2022-01-01',added:'2021-11-03'}},epss:{'CVE-2017-0144':0.97},at:new Date().toISOString(),kevCount:1810};renderVulns()")
+    await pg.wait_for_timeout(300)
+    top = await pg.evaluate("(()=>{const a=vulnAgg();return {kev:a.kev,first:a.list[0].name,epss:a.list[0].epss}})()")
+    assert top["kev"] == 1 and "EternalBlue" in top["first"] and top["epss"] == 0.97, top
+    await pg.evaluate("location.hash='services'")
+    await pg.wait_for_timeout(400)
+    await pg.screenshot(path=str(OUT / f"{tag}-services.png"))
+    await pg.click("#svcProp")
+    await pg.wait_for_timeout(500)
+    assert await pg.evaluate("document.querySelectorAll('#rpBody .rpt h2').length") >= 8, "proposal sections"
+    await pg.click("#rpClose")
+    await pg.fill("[data-sa=scope]", "example.com")
+    await pg.click("#svcAuth")
+    await pg.wait_for_timeout(500)
+    assert await pg.evaluate("document.querySelector('#rpBody .rpt').textContent.includes('example.com')"), "authorization letter scope"
+    await pg.click("#rpClose")
     # v4.5: notification center
     await pg.evaluate("pushNote('info','Test note','body','tasks')")
     assert await pg.evaluate("!document.getElementById('bellN').hidden")
