@@ -1,0 +1,5 @@
+Device Name,CVE ID,Severity,CVSS,Exploit available,Software name,Recommended Security Update
+LAPTOP-HR-01,CVE-2023-23397,Critical,9.8,Yes,outlook,"Install the March 2023 Outlook security update"
+LAPTOP-HR-02,CVE-2023-23397,Critical,9.8,Yes,outlook,"Install the March 2023 Outlook security update"
+SRV-FILE-01,CVE-2022-26925,High,8.1,No,windows_server,"Install May 2022 cumulative update"
+SRV-FILE-01,CVE-2020-0000,Low,2.1,No,example,"Informational, test row"

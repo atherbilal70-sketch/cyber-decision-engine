@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fictional sample for tests: structure of an OpenVAS / Greenbone XML report -->
+<report id="r1"><report id="r1"><results>
+<result id="a1"><name>Apache Log4j Remote Code Execution Vulnerability</name><host>10.0.0.21<hostname>app01</hostname></host><port>8080/tcp</port>
+<nvt oid="1.3.6.1.4.1.25623.1.0.117843"><type>nvt</type><name>Apache Log4j Remote Code Execution Vulnerability</name><family>Web application abuses</family><cvss_base>10.0</cvss_base>
+<tags>summary=Log4Shell|solution_type=VendorFix</tags><solution type="VendorFix">Update to version 2.17.1 or later.</solution>
+<refs><ref type="cve" id="CVE-2021-44228"/></refs></nvt><threat>High</threat><severity>10.0</severity></result>
+<result id="a2"><name>OS Detection Consolidation</name><host>10.0.0.21</host><port>general/tcp</port><nvt oid="x"><name>OS Detection Consolidation</name><cvss_base>0.0</cvss_base></nvt><threat>Log</threat><severity>0.0</severity></result>
+<result id="a3"><name>SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection</name><host>10.0.0.22</host><port>443/tcp</port>
+<nvt oid="y"><name>SSL/TLS: Deprecated TLSv1.0 and TLSv1.1 Protocol Detection</name><cvss_base>4.3</cvss_base><tags>solution_type=Mitigation</tags></nvt><threat>Medium</threat><severity>4.3</severity></result>
+</results></report></report>

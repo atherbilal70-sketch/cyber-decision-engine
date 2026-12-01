@@ -94,6 +94,25 @@ async def run(browser, w, h, tag, errors):
     for k in ["exp", "hsts", "csp", "ver", "gen", "ck-s", "spf", "dmarc", "redir"]:
         assert k in findings["keys"], (k, findings)
     assert findings["grade"] == "F", findings
+    # v4.3: company vulnerability reports — parse each fixture format, then demo + scenario hand-off
+    FIX = ROOT / "tests" / "fixtures"
+    for fname, fmt, n in [("sample.nessus", "Nessus", 3), ("sample-openvas.xml", "OpenVAS", 2), ("sample-defender.csv", "Defender", 4)]:
+        txt = (FIX / fname).read_text(encoding="utf-8")
+        r = await pg.evaluate("t=>{const r=parseReport(t);return {fmt:r.fmt,n:r.items.length,first:r.items[0]}}", txt)
+        assert fmt in r["fmt"] and r["n"] == n, (fname, r)
+    first = await pg.evaluate("t=>parseReport(t).items[0]", (FIX / "sample.nessus").read_text(encoding="utf-8"))
+    assert first["sev"] == "C" and first["exploit"] and "CVE-2017-0144" in first["cves"], first
+    await pg.evaluate("location.hash='vulns'")
+    await pg.wait_for_timeout(300)
+    await pg.click("#vDemo")
+    await pg.wait_for_timeout(500)
+    agg = await pg.evaluate("(()=>{const a=vulnAgg();return {n:a.list.length,top:a.list[0].name,hosts:a.hosts.size}})()")
+    assert agg["n"] == 10 and agg["hosts"] > 5, agg
+    await pg.screenshot(path=str(OUT / f"{tag}-vulns.png"))
+    await pg.click("#vToEng")
+    await pg.wait_for_timeout(1500)
+    eng = await pg.evaluate("({hash:location.hash,type:S.scen.type,sev:S.scen.sev})")
+    assert eng["hash"] == "#overview" and eng["type"] in ("ransomware", "vuln") and eng["sev"] == "C", eng
     await pg.evaluate("location.hash='overview'")
     await pg.wait_for_timeout(500)
     await pg.screenshot(path=str(OUT / f"{tag}-viewport-overview.png"))
