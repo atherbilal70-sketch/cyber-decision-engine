@@ -137,6 +137,8 @@ async def run(browser, w, h, tag, errors):
     await pg.evaluate("wsNew()")
     await pg.wait_for_timeout(1500)
     assert await pg.is_visible("#setupM .bx"), "setup wizard should open for a new organization"
+    await pg.click("#suNext")  # skip the template step
+    await pg.wait_for_timeout(300)
     await pg.fill("#suName", "Test Org")
     for _ in range(3):
         await pg.click("#suNext")
@@ -162,6 +164,35 @@ async def run(browser, w, h, tag, errors):
     await pg.wait_for_timeout(300)
     top = await pg.evaluate("(()=>{const a=vulnAgg();return {kev:a.kev,first:a.list[0].name,epss:a.list[0].epss}})()")
     assert top["kev"] == 1 and "EternalBlue" in top["first"] and top["epss"] == 0.97, top
+    # v5.2: sector templates, before/after report, billing & subscriptions
+    assert await pg.evaluate("TEMPLATES.length") >= 8
+    await pg.evaluate("openSetup()")
+    await pg.wait_for_timeout(300)
+    await pg.click("[data-tpl=bank]")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("SU.sector") == "finance" and await pg.evaluate("_su") == 1, "template should set sector and advance"
+    await pg.click("#suSkip")
+    # billing
+    await pg.evaluate("location.hash='billing'")
+    await pg.wait_for_timeout(300)
+    await pg.fill("#blName", "Test Bank")
+    await pg.fill("#blFee", "3000")
+    await pg.click("#blAdd")
+    await pg.wait_for_timeout(300)
+    bill = await pg.evaluate("(()=>{const s=billStats();return {n:s.n,mrr:s.mrr,next:S.bill.clients[0].next}})()")
+    assert bill["n"] == 1 and bill["mrr"] == 3000 and bill["next"], bill
+    await pg.click("[data-blpaid]")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("S.bill.clients[0].lastPaid"), "paid should advance next date"
+    await pg.click("[data-blinv]")
+    await pg.wait_for_timeout(400)
+    assert await pg.evaluate("document.querySelector('#rpBody .rpt').textContent.includes('Test Bank')"), "invoice should name the client"
+    await pg.click("#rpClose")
+    await pg.screenshot(path=str(OUT / f"{tag}-billing.png"))
+    # before/after report
+    await pg.evaluate("S.history=[{d:'2026-10-01',t:Date.now()-60*864e5,name:'A',type:'vuln',score:45,inh:5e6,res:2e6,res90:4e6,mat:2.2},{d:'2026-12-01',t:Date.now(),name:'A',type:'vuln',score:72,inh:5e6,res:900000,res90:2e6,mat:3.1}]")
+    html = await pg.evaluate("buildCompareReport(0,1)")
+    assert html and "+27" in html and ("قبل" in html or "Before" in html), "compare report"
     # v5.1: remediation knowledge base, benchmark, compliance coverage
     kb = await pg.evaluate("""(()=>{const a=kbFor('port3389'),b=kbFor('ver-openssh'),c=kbFor('exp-git'),v=kbForVuln('Apache Log4j Remote Code Execution (Log4Shell)');
       return {port:!!(a&&a.attack&&a.fix),ver:!!b,git:!!(c&&c.cmd),log4j:!!(v&&v.attack)}})()""")

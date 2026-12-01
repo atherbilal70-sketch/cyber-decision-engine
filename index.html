@@ -646,6 +646,14 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 .cov-c{display:flex;gap:4px;flex-wrap:wrap}
 .tagx2{font-size:10.5px;padding:2px 7px;border-radius:99px;background:var(--panel2);border:1px solid var(--line2);color:#aebde3;direction:ltr}
 
+/* v5.2: templates, compare, billing */
+.tpl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:46vh;overflow:auto}
+@media(max-width:560px){.tpl-grid{grid-template-columns:1fr}}
+.tpl{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:start;padding:11px 13px;border-radius:13px;border:1px solid var(--line2);background:var(--bg2);color:var(--tx);font:inherit;cursor:pointer;transition:.15s}
+.tpl:hover{border-color:var(--ac);transform:translateY(-2px)}.tpl.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px rgba(245,198,107,.4)}
+.tpl-i{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,#3b6cf6,#7c5cff);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 3px 0 #27359b}.tpl-i .ico{width:17px;height:17px}
+.tpl b{font-size:13px}.tpl small{font-size:11px;color:var(--mu);line-height:1.4}
+
 /* ================= v4 phone: app layout ================= */
 @media(max-width:720px){
  .app{display:block}
@@ -689,7 +697,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v5.1</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v5.2</span></span></div>
   </div>
   <button class="ws-btn" id="btnWs" type="button" title="Organizations"><span data-i="building"></span><span class="lb"><small data-en="Organization">المؤسسة</small><b id="wsName"></b></span><i id="wsCount"></i><span class="lb" data-i="swapv"></span></button>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
@@ -703,6 +711,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
     <a href="#treat" data-t="treat"><span class="n" data-i="shield"></span><span class="lb" data-en="Treatment & RACI">المعالجة و RACI</span><i class="st" data-st="treat">4</i></a>
     <a href="#plan" data-t="plan"><span class="n" data-i="cal"></span><span class="lb" data-en="Policy & 90 days">السياسات و 90 يوماً</span><i class="st" data-st="plan">5</i></a>
     <div class="sg" data-en="Tools">الأدوات</div>
+    <a href="#billing" data-t="billing"><span class="n" data-i="coins"></span><span class="lb" data-en="Clients & billing">العملاء والفوترة</span></a>
     <a href="#services" data-t="services"><span class="n" data-i="handshake"></span><span class="lb" data-en="Services for companies">خدمات للشركات</span></a>
     <a href="#tasks" data-t="tasks"><span class="n" data-i="kanban"></span><span class="lb" data-en="Action plan">خطة العمل</span><i class="st tk-badge" id="tkBadge" hidden></i></a>
     <a href="#scan" data-t="scan"><span class="n" data-i="radar"></span><span class="lb" data-en="Automated scan">الفحص التلقائي</span></a>
@@ -781,7 +790,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
   </div>
   <div class="card reveal" style="margin-top:14px">
     <h3><span class="ic" data-i="trend"></span><span data-en="Security posture over time">تطور الوضع الأمني عبر الزمن</span>
-      <span class="row end" style="gap:6px"><button class="btn sm" id="btnHistAdd"><span data-i="plus"></span><span data-en="Record snapshot">تسجيل لقطة الآن</span></button><button class="btn sm ghost" id="btnHistClr"><span data-i="trash"></span><span id="btnHistClrT"></span></button></span></h3>
+      <span class="row end" style="gap:6px"><button class="btn sm" id="btnHistAdd"><span data-i="plus"></span><span data-en="Record snapshot">تسجيل لقطة الآن</span></button><button class="btn sm" id="btnHistCmp"><span data-i="activity"></span><span data-en="Before / after">قبل وبعد</span></button><button class="btn sm ghost" id="btnHistClr"><span data-i="trash"></span><span id="btnHistClrT"></span></button></span></h3>
     <div class="sub" data-en="A snapshot is recorded each time you analyze (one per scenario per day). Use it to show the board whether posture is improving quarter by quarter.">تُسجَّل لقطة تلقائياً عند كل تحليل (واحدة لكل سيناريو في اليوم). استخدمها لتُري مجلس الإدارة هل يتحسن الوضع ربعاً بعد ربع.</div>
     <div id="ovHist"></div>
   </div>
@@ -1038,6 +1047,11 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
   <div id="taskApp"></div>
 </section>
 
+<!-- ============ TAB: BILLING ============ -->
+<section class="tab" id="t-billing">
+  <div id="billApp"></div>
+</section>
+
 <!-- ============ TAB: SERVICES FOR COMPANIES ============ -->
 <section class="tab" id="t-services">
   <div id="svcApp"></div>
@@ -1049,7 +1063,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v5.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 5.1</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v5.2">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 5.2</div>
 </footer>
 </div>
 </div>
@@ -1105,6 +1119,9 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 </div></div>
 <div class="modal tour" id="setupM"><div class="bx"><div id="suBody"></div>
  <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn sm ghost" id="suSkip"></button><div class="row"><button class="btn sm" id="suPrev"></button><button class="btn pri sm" id="suNext"></button></div></div>
+</div></div>
+<div class="modal tour" id="cmpM"><div class="bx"><div id="cmpBody"></div>
+ <div class="row" style="justify-content:space-between;margin-top:16px"><button class="btn sm ghost" id="cmpClose" data-en="Cancel">إلغاء</button><button class="btn pri sm" id="cmpGo"><span data-i="activity"></span><span data-en="Generate report">أنشئ التقرير</span></button></div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -2227,6 +2244,7 @@ function renderHistory(){
    plugins:{legend:{position:"bottom"},tooltip:{callbacks:{title:it=>{const x=h[it[0].dataIndex];return x.d+" · "+x.name;},label:c=>c.dataset.yAxisID==="y2"?c.dataset.label+": "+money(c.raw):c.dataset.label+": "+c.raw}}}}});
 }
 $("#btnHistAdd").onclick=()=>{recordHistory(true);save();renderHistory();toast(L("سُجّلت لقطة للوضع الأمني","Posture snapshot recorded"));};
+ if($("#btnHistCmp"))$("#btnHistCmp").onclick=openCompare;
 $("#btnHistClr").onclick=()=>{
  if(!_histArm){_histArm=true;renderHistory();clearTimeout(_histT);_histT=setTimeout(()=>{_histArm=false;renderHistory();},3500);return;}
  _histArm=false;S.history=[];save();renderHistory();toast(L("مُسح سجل الوضع الأمني","Posture history cleared"));};
@@ -2265,7 +2283,7 @@ document.addEventListener("drop",e=>{if(!hasFiles(e))return;e.preventDefault();_
 let _newArm=false,_newT;
 $("#btnNew").onclick=()=>{
  if(!_newArm){_newArm=true;renderOverview();clearTimeout(_newT);_newT=setTimeout(()=>{_newArm=false;renderOverview();},3500);return;}
- _newArm=false;const pf=S.portfolio,hs=S.history,sc=S.scan,vl=S.vuln,tk=S.tasks,sv=S.svc;S=JSON.parse(JSON.stringify(DEF));S.portfolio=pf;S.history=hs;S.scan=sc;S.vuln=vl;S.tasks=tk;S.svc=sv;
+ _newArm=false;const pf=S.portfolio,hs=S.history,sc=S.scan,vl=S.vuln,tk=S.tasks,sv=S.svc,bl=S.bill;S=JSON.parse(JSON.stringify(DEF));S.portfolio=pf;S.history=hs;S.scan=sc;S.vuln=vl;S.tasks=tk;S.svc=sv;S.bill=bl;
  S.org.name=L("مجموعة النخبة القابضة","Elite Holding Group");loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");
  AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="calibrate";toast(L("بدأ مشروع جديد — المحفظة محفوظة","New project started — portfolio kept"));
 };
@@ -2348,7 +2366,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v5.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v5.1 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v5.2 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v5.2 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
@@ -2405,7 +2423,7 @@ $("#tourM").addEventListener("click",e=>{if(e.target.id==="tourM")closeTour();})
 $("#btnHelp").onclick=openTour;$("#btnTour").onclick=openTour;$("#lnkTour").onclick=e=>{e.preventDefault();openTour();};
 
 /* ===================== Tabs routing ===================== */
-const TABS=["overview","calibrate","triage","fair","treat","plan","scan","vulns","tasks","services"];
+const TABS=["overview","calibrate","triage","fair","treat","plan","scan","vulns","tasks","services","billing"];
 let _lastTab=null;
 function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"overview";
  $$("a[data-t]").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
@@ -2417,6 +2435,7 @@ function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"over
  if(t==="vulns")renderVulns();
  if(t==="tasks")renderTasks();
  if(t==="services")renderServices();
+ if(t==="billing")renderBilling();
  globeState();}
 window.addEventListener("hashchange",route);
 
@@ -2445,7 +2464,8 @@ const TABMETA={
  scan:{i:"radar",n:["الفحص التلقائي للمواقع","Automated site scan"],c:["الأدوات","Tools"]},
  vulns:{i:"bars",n:["ثغرات الشركة من تقارير الفحص","Company vulnerabilities from scan reports"],c:["الأدوات","Tools"]},
  tasks:{i:"kanban",n:["خطة العمل ومتابعة التنفيذ","Action plan & tracking"],c:["الأدوات","Tools"]},
- services:{i:"handshake",n:["خدمات للشركات: عرض وتفويض","Services for companies: proposal & authorization"],c:["الأدوات","Tools"]}
+ services:{i:"handshake",n:["خدمات للشركات: عرض وتفويض","Services for companies: proposal & authorization"],c:["الأدوات","Tools"]},
+ billing:{i:"coins",n:["العملاء والفوترة والاشتراكات","Clients, billing & subscriptions"],c:["الأدوات","Tools"]}
 };
 function renderChrome(t){
  const m=TABMETA[t];if(!m)return;
@@ -2632,6 +2652,8 @@ function commands(){
  C.push({g:G.act,i:"wand",n:L("الإعداد السريع للمؤسسة","Quick organization setup"),kw:"setup wizard اعداد مؤسسة",run:openSetup});
  C.push({g:G.act,i:"building",n:L("المؤسسات — تبديل أو إضافة","Organizations — switch or add"),kw:"workspace organization company مؤسسة شركة",run:openWs});
  WS.list.filter(w=>w.id!==WS.cur).forEach(w=>C.push({g:L("المؤسسات","Organizations"),i:"swapv",n:L("انتقل إلى: ","Switch to: ")+w.name,kw:w.name,run:()=>wsSwitch(w.id)}));
+ C.push({g:G.act,i:"activity",n:L("تقرير قبل وبعد (تطور الوضع)","Before/after progress report"),kw:"before after compare قبل بعد تطور",run:openCompare});
+ C.push({g:G.act,i:"coins",n:L("العملاء والفوترة والاشتراكات","Clients, billing & subscriptions"),kw:"billing invoice subscription فوترة عملاء اشتراك",run:()=>{location.hash="billing";}});
  C.push({g:G.act,i:"stamp",n:L("خطاب تفويض بالفحص","Scan authorization letter"),kw:"authorization letter تفويض خطاب",run:()=>{location.hash="services";}});
  C.push({g:G.act,i:"handshake",n:L("عرض خدمات لشركة","Service proposal for a company"),kw:"proposal عرض خدمات",run:()=>{location.hash="services";}});
  C.push({g:G.act,i:"help",n:L("الجولة التعريفية","Welcome tour"),kw:"tour help guide دليل جوله",run:openTour});
@@ -3281,13 +3303,14 @@ $("#wsM").addEventListener("click",e=>{if(e.target.id==="wsM")closeWs();});
 let _su=0,SU=null;
 function openSetup(){
  const o=S.org;SU={name:o.name,sector:o.sector,region:o.region,size:o.size,public:o.public,critical:o.critical,structure:o.structure,mat:avgMat()>=3.5?"high":avgMat()>=2.25?"medium":"low",pressure:o.pressure};
- _su=0;renderSetup();$("#setupM").classList.add("on");
+ SU._preset=undefined;SU._tpl=undefined;_su=0;renderSetup();$("#setupM").classList.add("on");
 }
 function closeSetup(){$("#setupM").classList.remove("on");}
 function renderSetup(){
  const opt=(sel,list)=>list.map(([v,a,e])=>`<option value="${v}" ${sel===v?"selected":""}>${L(a,e)}</option>`).join("");
  const segs=(k,list)=>`<div class="seg" data-su="${k}">${list.map(([v,a,e])=>`<button type="button" data-v="${v}" class="${SU[k]===v?"on":""}">${L(a,e)}</button>`).join("")}</div>`;
- const steps=[
+ const tplStep=[L("ابدأ من قالب جاهز (اختياري)","Start from a template (optional)"),`<div class="tpl-grid">${TEMPLATES.map(tp=>`<button type="button" class="tpl ${SU._tpl===tp.id?"on":""}" data-tpl="${tp.id}"><span class="tpl-i">${ICO(tp.i)}</span><b>${P(tp.n)}</b><small>${P(tp.d)}</small></button>`).join("")}</div><div class="note i" style="margin-top:10px">${L("اختر قالباً ليملأ القطاع والحجم والنضج، أو تخطَّ وعبّئ يدوياً.","Pick a template to fill sector, size and maturity — or skip and fill it in manually.")}</div>`];
+ const steps=[tplStep,
   [L("من هي المؤسسة؟","Who is the organization?"),`<label class="f"><span>${L("اسم المؤسسة","Organization name")}</span><input type="text" id="suName" value="${esc(SU.name)}"></label>
    <label class="f"><span>${L("القطاع","Sector")}</span><select id="suSector">${opt(SU.sector,[["finance","الخدمات المالية والمصرفية","Financial services"],["health","الرعاية الصحية","Healthcare"],["energy","الطاقة والمرافق","Energy & utilities"],["retail","التجزئة والتجارة الإلكترونية","Retail & e-commerce"],["tech","التقنية والبرمجيات","Technology & SaaS"],["manufacturing","التصنيع","Manufacturing"],["gov","الحكومة والقطاع العام","Government"],["education","التعليم","Education"]])}</select></label>
    <label class="f"><span>${L("البلد / النطاق","Country / scope")}</span><select id="suRegion">${opt(SU.region,[["iq","العراق","Iraq"],["sa","السعودية","Saudi Arabia"],["ae","الإمارات","UAE"],["mena","الشرق الأوسط وشمال أفريقيا","MENA"],["eu","الاتحاد الأوروبي","European Union"],["us","الولايات المتحدة","United States"],["global","عالمي","Global"]])}</select></label>`],
@@ -3299,13 +3322,15 @@ function renderSetup(){
    <label class="f"><span>${L("الضغط الأمني (تهديدات وجهات رقابية)","Security pressure (threats & regulators)")}</span>${segs("pressure",[["low","منخفض","Low"],["medium","متوسط","Medium"],["high","عالٍ","High"]])}</label>
    <div class="note i">${L("ستُحسب شهية المخاطر تلقائياً من الحجم، وتستطيع تعديل كل شيء لاحقاً من «المعايرة والحوكمة».","Risk appetite is set from size; you can fine-tune everything later in “Calibration”.")}</div>`]];
  const [t,body]=steps[_su];
- $("#suBody").innerHTML=`<div class="su-steps">${steps.map((s,i)=>`<i class="${i<=_su?"on":""}"></i>`).join("")}</div><div class="slide-ic">${ICO(["building","layers","gauge"][_su])}</div><h3>${t}</h3>${body}`;
- $("#suPrev").style.visibility=_su?"visible":"hidden";$("#suPrev").textContent=L("السابق","Back");$("#suNext").textContent=_su===2?L("ابدأ التحليل","Start analysis"):L("التالي","Next");$("#suSkip").textContent=L("لاحقاً","Later");
+ $("#suBody").innerHTML=`<div class="su-steps">${steps.map((s,i)=>`<i class="${i<=_su?"on":""}"></i>`).join("")}</div><div class="slide-ic">${ICO(["template","building","layers","gauge"][_su])}</div><h3>${t}</h3>${body}`;
+ $("#suPrev").style.visibility=_su?"visible":"hidden";$("#suPrev").textContent=L("السابق","Back");$("#suNext").textContent=_su===3?L("ابدأ التحليل","Start analysis"):L("التالي","Next");$("#suSkip").textContent=L("لاحقاً","Later");
+ $$("#suBody [data-tpl]").forEach(b=>b.onclick=()=>{const tp=TEMPLATES.find(x=>x.id===b.dataset.tpl);if(tp)applyTemplate(tp);});
  $$("#suBody [data-su] button").forEach(b=>b.onclick=()=>{SU[b.parentElement.dataset.su]=b.dataset.v;renderSetup();});
  const keep=()=>{const n=$("#suName");if(n)SU.name=n.value.trim()||SU.name;const s=$("#suSector");if(s)SU.sector=s.value;const r=$("#suRegion");if(r)SU.region=r.value;const p=$("#suPub");if(p)SU.public=p.checked;const c=$("#suCrit");if(c)SU.critical=c.checked;};
- $("#suNext").onclick=()=>{keep();if(_su<2){_su++;renderSetup();return;}
+ $("#suNext").onclick=()=>{keep();if(_su<3){_su++;renderSetup();return;}
   const m={low:1.5,medium:2.5,high:3.5}[SU.mat];
   Object.assign(S.org,{name:SU.name,sector:SU.sector,region:SU.region,size:SU.size,public:SU.public,critical:SU.critical,structure:SU.structure,pressure:SU.pressure,complexity:SU.structure==="single"?"low":SU.structure==="multi"?"medium":"high",mPeople:m,mProcess:m,mTech:Math.min(5,m+.5),appetite:SIZE[SU.size].app});
+  if(SU._preset!=null&&PRESETS[SU._preset]){loadPreset(SU._preset);S.scen.type=PRESETS[SU._preset].t;}
   closeSetup();bindAll();wsTouch();analyze();};
  $("#suPrev").onclick=()=>{keep();if(_su>0){_su--;renderSetup();}};
 }
@@ -3638,6 +3663,120 @@ function renderBench(){
  renderCoverage();
 }
 
+/* ===================== v5.2: Sector quick-start templates ===================== */
+Object.assign(ICONS,{receipt:'<path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><path d="M8 7h8M8 11h8M8 15h5"/>',
+ template:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>',coins:'<circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18M7 6h1v4M16.71 13.88l.7.71-2.82 2.82"/>'});
+// Each template fills sector/size/maturity/pressure and a typical starting scenario (by preset index or type).
+const TEMPLATES=[
+ {id:"bank",i:"landmark",n:["بنك / مصرف","Bank"],d:["مصرف متوسط يقدّم خدمات دفع إلكتروني","Mid-size bank with e-payment services"],org:{sector:"finance",size:"medium",structure:"multi",public:true,critical:false,mat:"medium",pressure:"high"},preset:5},
+ {id:"hospital",i:"shield",n:["مستشفى / رعاية صحية","Hospital / healthcare"],d:["مستشفى يحفظ سجلات مرضى حساسة","Hospital holding sensitive patient records"],org:{sector:"health",size:"medium",structure:"single",public:false,critical:true,mat:"low",pressure:"high"},preset:0},
+ {id:"gov",i:"building",n:["دائرة حكومية","Government office"],d:["جهة حكومية بأنظمة قديمة وبيانات مواطنين","Government body with legacy systems and citizen data"],org:{sector:"gov",size:"large",structure:"multi",public:false,critical:true,mat:"low",pressure:"high"},preset:0},
+ {id:"telecom",i:"radar",n:["اتصالات / إنترنت","Telecom / ISP"],d:["مزود خدمة بنية تحتية حرجة","Service provider with critical infrastructure"],org:{sector:"tech",size:"large",structure:"conglo",public:true,critical:true,mat:"medium",pressure:"high"},preset:3},
+ {id:"retail",i:"folder",n:["تجارة إلكترونية","E-commerce / retail"],d:["متجر إلكتروني يعالج بطاقات الدفع","Online store processing card payments"],org:{sector:"retail",size:"medium",structure:"single",public:false,critical:false,mat:"medium",pressure:"medium"},preset:3},
+ {id:"oil",i:"gear",n:["نفط وطاقة / صناعة","Oil, energy & industry"],d:["منشأة صناعية بأنظمة تحكم OT/ICS","Industrial plant with OT/ICS control systems"],org:{sector:"energy",size:"large",structure:"conglo",public:false,critical:true,mat:"low",pressure:"high"},preset:4},
+ {id:"uni",i:"grad",n:["جامعة / تعليم","University / education"],d:["جامعة بشبكة واسعة وأجهزة شخصية","University with a large network and personal devices"],org:{sector:"education",size:"medium",structure:"multi",public:false,critical:false,mat:"low",pressure:"medium"},preset:7},
+ {id:"startup",i:"spark",n:["شركة ناشئة / تقنية","Startup / tech"],d:["شركة سحابية سريعة النمو","Fast-growing cloud company"],org:{sector:"tech",size:"small",structure:"single",public:false,critical:false,mat:"medium",pressure:"medium"},preset:3}
+];
+function applyTemplate(tp){
+ Object.assign(SU,{sector:tp.org.sector,size:tp.org.size,structure:tp.org.structure,public:tp.org.public,critical:tp.org.critical,mat:tp.org.mat,pressure:tp.org.pressure,_preset:tp.preset,_tpl:tp.id});
+ _su=1;renderSetup();
+}
+
+/* ===================== v5.2: Before/after comparison report ===================== */
+function buildCompareReport(aIdx,bIdx){
+ const h=S.history;if(h.length<2)return null;
+ const a=h[aIdx],b=h[bIdx],sec=(n,t)=>`<h2><span class="no">${n}</span>${t}</h2>`;
+ const delta=(from,to,lowerBetter)=>{const d=to-from,good=lowerBetter?d<0:d>0;return {d,good,arrow:d===0?"■":d>0?"▲":"▼",col:d===0?"#64748b":good?"#15803d":"#b91c1c"};};
+ const sc=delta(a.score,b.score,false),rs=delta(a.res,b.res,true),r9=delta(a.res90,b.res90,true),mt=delta(a.mat||0,b.mat||0,false);
+ const days=Math.max(1,Math.round((b.t-a.t)/864e5));
+ const row=(label,from,to,dl,fmt)=>`<tr><th>${label}</th><td class="num">${fmt(from)}</td><td class="num">${fmt(to)}</td><td class="num" style="color:${dl.col};font-weight:700">${dl.arrow} ${dl.d>0?"+":""}${fmt(dl.d)}</td></tr>`;
+ const money0=v=>money(v);
+ return docShell(`<div class="cover" style="background:linear-gradient(135deg,#0b1736,#15803d 70%,#0e7490)"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">${L("تقرير المقارنة — قبل وبعد","BEFORE & AFTER — PROGRESS REPORT")}</div>
+  <h1>${L("تقرير تطوّر الوضع الأمني","Security Posture Progress Report")}</h1><div class="sub">${esc(S.org.name)} · ${esc(a.d)} → ${esc(b.d)} (${days} ${L("يوماً","days")})</div>
+  <div class="badge">${sc.good&&sc.d>0?L("تحسّن الوضع","Posture improved"):sc.d<0?L("تراجع الوضع","Posture declined"):L("مستقر","Stable")}: ${sc.d>0?"+":""}${sc.d} ${L("نقطة","points")}</div></div>
+  ${sec(1,L("الملخص التنفيذي","Executive summary"))}
+  <p>${L(`خلال ${days} يوماً بين ${a.d} و${b.d}، ${sc.d>0?`ارتفع مؤشر الوضع الأمني من ${a.score} إلى ${b.score} (+${sc.d} نقطة)`:sc.d<0?`انخفض مؤشر الوضع الأمني من ${a.score} إلى ${b.score}`:`بقي مؤشر الوضع الأمني مستقراً عند ${b.score}`}، ${rs.good?`وانخفضت الخسارة السنوية المتوقعة من ${money0(a.res)} إلى ${money0(b.res)}`:`وتغيّرت الخسارة السنوية المتوقعة إلى ${money0(b.res)}`}.`,
+   `Over ${days} days between ${a.d} and ${b.d}, ${sc.d>0?`the security posture score rose from ${a.score} to ${b.score} (+${sc.d})`:sc.d<0?`the security posture score fell from ${a.score} to ${b.score}`:`the posture score stayed at ${b.score}`}, ${rs.good?`and expected annual loss dropped from ${money0(a.res)} to ${money0(b.res)}`:`and expected annual loss changed to ${money0(b.res)}`}.`)}</p>
+  ${sec(2,L("المؤشرات الرئيسية","Key metrics"))}
+  <table><tr><th>${L("المؤشر","Metric")}</th><th>${L("قبل","Before")} (${a.d})</th><th>${L("بعد","After")} (${b.d})</th><th>${L("التغيّر","Change")}</th></tr>
+   ${row(L("مؤشر الوضع الأمني","Security posture score"),a.score,b.score,sc,v=>Math.round(v))}
+   ${row(L("الخسارة السنوية المتوقعة","Expected annual loss"),a.res,b.res,rs,money0)}
+   ${row(L("ذيل الخطر (P90)","Risk tail (P90)"),a.res90,b.res90,r9,money0)}
+   ${a.mat!=null?row(L("متوسط النضج","Average maturity"),a.mat,b.mat,mt,v=>v.toFixed(1)):""}</table>
+  ${sec(3,L("القراءة","Interpretation"))}
+  <div class="dec" style="border-color:${sc.col};background:${sc.col}12"><b style="color:${sc.col}">${sc.d>0?L("في الاتجاه الصحيح","On the right track"):sc.d<0?L("يحتاج انتباهاً","Needs attention"):L("بلا تغيّر","No change")}</b> — ${L(sc.d>0?"استمرار الاستثمار في المعالجة يرفع المؤشر أكثر ويقلّص الخسارة المتوقعة.":sc.d<0?"ظهور مشكلات جديدة أو تأخر المعالجة؛ راجع المهام المتأخرة وأعد ترتيب الأولويات.":"لا تغيّر ملموس؛ نفّذ مهام خطة العمل لتحريك المؤشر.",sc.d>0?"Keep investing in remediation to lift the score further and cut expected loss.":sc.d<0?"New issues or delayed fixes; review overdue tasks and re-prioritize.":"No material change; execute the action plan to move the score.")}</div>
+  ${h.length>2?`<p class="num" style="color:#475569;font-size:11px">${L("مسار المؤشر:","Score path:")} ${h.map(x=>x.score).join(" → ")}</p>`:""}`);
+}
+let _cmpA=0,_cmpB=0;
+function openCompare(){
+ const h=S.history;if(h.length<2){toast(L("تحتاج لقطتين على الأقل للمقارنة — سجّل لقطة في أوقات مختلفة","You need at least two snapshots — record snapshots at different times"));return;}
+ _cmpA=0;_cmpB=h.length-1;
+ const opts=i=>h.map((x,k)=>`<option value="${k}" ${k===i?"selected":""}>${x.d} — ${x.name} (${x.score}/100)</option>`).join("");
+ $("#cmpBody").innerHTML=`<div class="slide-ic">${ICO("activity")}</div><h3 style="text-align:center">${L("تقرير قبل وبعد","Before & after report")}</h3>
+  <div class="grid g2" style="gap:10px"><label class="f"><span>${L("اللقطة الأولى (قبل)","First snapshot (before)")}</span><select id="cmpA">${opts(0)}</select></label><label class="f"><span>${L("اللقطة الثانية (بعد)","Second snapshot (after)")}</span><select id="cmpB">${opts(h.length-1)}</select></label></div>`;
+ $("#cmpM").classList.add("on");
+ $("#cmpA").onchange=e=>_cmpA=+e.target.value;$("#cmpB").onchange=e=>_cmpB=+e.target.value;
+}
+function closeCompare(){$("#cmpM").classList.remove("on");}
+$("#cmpGo").onclick=()=>{if(_cmpA===_cmpB){toast(L("اختر لقطتين مختلفتين","Pick two different snapshots"));return;}let a=_cmpA,b=_cmpB;if(a>b)[a,b]=[b,a];const html=buildCompareReport(a,b);if(html){closeCompare();showDoc(html,L("تقرير-قبل-وبعد","before-after")+"-"+todayStr());}};
+$("#cmpClose").onclick=closeCompare;
+$("#cmpM").addEventListener("click",e=>{if(e.target.id==="cmpM")closeCompare();});
+
+/* ===================== v5.2: Clients, billing & subscriptions ===================== */
+function ensureBill(){if(!S.bill||!Array.isArray(S.bill.clients))S.bill={clients:[]};}
+const SVC_FEE={ext:["تقييم سطح الهجوم الخارجي","External attack surface"],vm:["إدارة الثغرات (شهري)","Vuln management (monthly)"],crq:["القياس المالي للمخاطر","Risk quantification"],comp:["تقييم الامتثال","Compliance assessment"],mail:["أمن البريد","Email security"],aware:["التوعية ومحاكاة التصيد","Awareness & phishing"],ir:["الاستجابة للحوادث","Incident response"],tprm:["مخاطر الموردين","Vendor risk"],vciso:["مستشار أمن (vCISO)","Virtual CISO"],other:["خدمة أخرى","Other service"]};
+const BILL_ST={active:["نشط","Active","#22c55e"],paused:["متوقف","Paused","#f5a524"],ended:["منتهٍ","Ended","#64718f"]};
+function addMonths(d,n){const p=d.split("-").map(Number);const dt=new Date(p[0],p[1]-1+n,p[2]);return dt.getFullYear()+"-"+String(dt.getMonth()+1).padStart(2,"0")+"-"+String(dt.getDate()).padStart(2,"0");}
+function billStats(){
+ ensureBill();const c=S.bill.clients,active=c.filter(x=>x.status==="active");
+ const mrr=active.filter(x=>x.recurring).reduce((a,x)=>a+(+x.fee||0),0);
+ const oneoff=c.filter(x=>!x.recurring).reduce((a,x)=>a+(+x.fee||0),0);
+ const due=active.filter(x=>x.recurring&&x.next&&x.next<=addDays(7));
+ return {n:c.length,active:active.length,mrr,arr:mrr*12,oneoff,due};
+}
+function buildInvoice(cl){
+ const sec=(n,t)=>`<h2><span class="no">${n}</span>${t}</h2>`,svc=SVC_FEE[cl.svc]||SVC_FEE.other;
+ const inv=cl.invNo||("INV-"+todayStr().replace(/-/g,"")+"-"+String(cl.id).slice(-3));
+ return docShell(`<div class="cover"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">${L("فاتورة","INVOICE")} · ${esc(inv)}</div><h1>${L("فاتورة خدمات","Service Invoice")}</h1>
+  <div class="meta"><span>${L("إلى","To")}: <b>${esc(cl.name)}</b></span><span>${L("التاريخ","Date")}: <b>${todayStr()}</b></span>${cl.recurring?`<span>${L("فترة","Period")}: <b>${esc(cl.next?addMonths(cl.next,-1):todayStr())} → ${esc(cl.next||"")}</b></span>`:""}</div></div>
+  ${sec(1,L("التفاصيل","Details"))}
+  <table><tr><th>${L("الخدمة","Service")}</th><th>${L("النوع","Type")}</th><th>${L("المبلغ","Amount")}</th></tr>
+   <tr><td>${P(svc)}${cl.note?`<div class="small" style="color:#64748b">${esc(cl.note)}</div>`:""}</td><td>${cl.recurring?L("اشتراك شهري","Monthly subscription"):L("مرة واحدة","One-off")}</td><td class="num">${money(+cl.fee||0,true)}</td></tr>
+   <tr class="tot"><th colspan="2" style="text-align:end">${L("الإجمالي","Total")}</th><td class="num"><b>${money(+cl.fee||0,true)}</b></td></tr></table>
+  ${sec(2,L("الدفع","Payment"))}<p>${esc(cl.payterms||L("تُحدد طريقة وموعد الدفع بالاتفاق.","Payment method and terms as agreed."))}</p>
+  <p style="font-size:11px;color:#64748b">${L("نموذج فاتورة إرشادي — يُعدّل حسب متطلبات المحاسبة والضرائب في بلدك.","Template invoice — adapt to your country's accounting and tax requirements.")}</p>`);
+}
+let _billDel=null,_billDelT;
+function renderBilling(){
+ const box=$("#billApp");if(!box)return;ensureBill();const st=billStats(),c=S.bill.clients;
+ box.innerHTML=`<div class="ccw" style="margin-bottom:14px">
+   <div class="cc" style="--c:#22c55e"><div class="cc-i">${ICO("coins")}</div><div class="cc-b"><span>${L("الإيراد الشهري المتكرر (MRR)","Monthly recurring (MRR)")}</span><b>${money(st.mrr)}</b><small>${L("سنوياً","annual")} ${money(st.arr)}</small></div></div>
+   <div class="cc" style="--c:#5b8cff"><div class="cc-i">${ICO("handshake")}</div><div class="cc-b"><span>${L("عملاء نشطون","Active clients")}</span><b>${st.active} <small>/ ${st.n}</small></b><small>${L("إجمالي العملاء","total clients")}</small></div></div>
+   <div class="cc" style="--c:#f5a524"><div class="cc-i">${ICO("receipt")}</div><div class="cc-b"><span>${L("خدمات لمرة واحدة","One-off services")}</span><b>${money(st.oneoff)}</b><small>${L("إجمالي","total")}</small></div></div>
+   <div class="cc" style="--c:${st.due.length?"#f05252":"#64718f"}"><div class="cc-i">${ICO("cal")}</div><div class="cc-b"><span>${L("فواتير مستحقة قريباً","Invoices due soon")}</span><b>${st.due.length}</b><small>${L("خلال 7 أيام","within 7 days")}</small></div></div></div>
+  <div class="grid g3"><div class="card"><h3><span class="ic">${ICO("plus")}</span>${L("إضافة عميل / اشتراك","Add client / subscription")}</h3>
+   <label class="f"><span>${L("اسم العميل","Client name")}</span><input type="text" id="blName" placeholder="${L("اسم الشركة","Company name")}"></label>
+   <label class="f"><span>${L("الخدمة","Service")}</span><select id="blSvc">${Object.entries(SVC_FEE).map(([k,v])=>`<option value="${k}">${P(v)}</option>`).join("")}</select></label>
+   <div class="grid g2" style="gap:8px"><label class="f"><span>${L("الأتعاب ($)","Fee ($)")}</span><input type="number" id="blFee" step="100"></label><label class="f"><span>${L("تاريخ البدء","Start date")}</span><input type="date" id="blStart" value="${todayStr()}"></label></div>
+   <label class="chk"><input type="checkbox" id="blRec" checked><span>${L("اشتراك شهري متكرر","Recurring monthly subscription")}</span></label>
+   <button class="btn pri" id="blAdd" style="width:100%;justify-content:center">${ICO("plus")}${L("أضف","Add")}</button></div>
+  <div class="card s2"><h3><span class="ic">${ICO("receipt")}</span>${L("العملاء والاشتراكات","Clients & subscriptions")}<span class="tag end">${c.length}</span></h3>
+   ${c.length?`<div class="tw"><table><tr><th>${L("العميل","Client")}</th><th>${L("الخدمة","Service")}</th><th>${L("الأتعاب","Fee")}</th><th>${L("النوع","Type")}</th><th>${L("الفاتورة القادمة","Next invoice")}</th><th>${L("الحالة","Status")}</th><th></th></tr>
+    ${c.map(x=>{const stt=BILL_ST[x.status]||BILL_ST.active,due=x.recurring&&x.next&&x.next<=addDays(7);return `<tr><td><b>${esc(x.name)}</b></td><td class="small">${P(SVC_FEE[x.svc]||SVC_FEE.other)}</td><td class="num">${money(+x.fee||0)}</td><td class="small">${x.recurring?L("شهري","Monthly"):L("مرة","One-off")}</td><td class="num ${due?"pill-bad":""}">${x.recurring?(esc(x.next||"—")):"—"}</td>
+     <td><button class="btn sm" data-blst="${x.id}" style="border-color:${stt[2]};color:${stt[2]}">${P(stt)}</button></td>
+     <td style="white-space:nowrap"><button class="btn sm icon" data-blinv="${x.id}" title="${L("فاتورة","Invoice")}">${ICO("receipt")}</button>${x.recurring?`<button class="btn sm icon" data-blpaid="${x.id}" title="${L("سُدّدت — الشهر التالي","Paid — next month")}">${ICO("check2")}</button>`:""}<button class="btn sm icon ${_billDel===x.id?"danger":""}" data-bldel="${x.id}" title="${L("حذف","Delete")}">${ICO("trash")}</button></td></tr>`;}).join("")}</table></div>`
+   :`<div class="pf-empty">${ICO("coins")}<div style="margin-top:6px">${L("لا عملاء بعد. أضف عميلاً أو اشتراكاً شهرياً لتتابع إيرادك.","No clients yet. Add a client or a monthly subscription to track your revenue.")}</div></div>`}
+   <div class="note i" style="margin-top:10px">${L("زر ✓ يسجّل سداد فاتورة الشهر ويحرّك موعد الفاتورة القادمة شهراً. كل البيانات على جهازك فقط.","The ✓ button marks a month paid and moves the next-invoice date forward one month. All data stays on your device.")}</div></div></div>`;
+ $("#blAdd").onclick=()=>{const nm=$("#blName").value.trim();if(!nm){$("#blName").focus();return;}const start=$("#blStart").value||todayStr(),rec=$("#blRec").checked;
+  S.bill.clients.push({id:Date.now(),name:nm,svc:$("#blSvc").value,fee:+$("#blFee").value||0,start,recurring:rec,next:rec?addMonths(start,1):null,status:"active"});save();renderBilling();toast(L("أُضيف العميل","Client added"));};
+ $$("[data-blst]").forEach(b=>b.onclick=()=>{const x=S.bill.clients.find(y=>y.id==b.dataset.blst);if(x){x.status=x.status==="active"?"paused":x.status==="paused"?"ended":"active";save();renderBilling();}});
+ $$("[data-blpaid]").forEach(b=>b.onclick=()=>{const x=S.bill.clients.find(y=>y.id==b.dataset.blpaid);if(x&&x.next){x.next=addMonths(x.next,1);x.lastPaid=todayStr();save();renderBilling();toast(L("سُجّل السداد — الفاتورة القادمة: ","Payment recorded — next invoice: ")+x.next);}});
+ $$("[data-blinv]").forEach(b=>b.onclick=()=>{const x=S.bill.clients.find(y=>y.id==b.dataset.blinv);if(x)showDoc(buildInvoice(x),L("فاتورة","invoice")+"-"+esc(x.name).slice(0,20)+"-"+todayStr());});
+ $$("[data-bldel]").forEach(b=>b.onclick=()=>{const id=+b.dataset.bldel;if(_billDel!==id){_billDel=id;renderBilling();clearTimeout(_billDelT);_billDelT=setTimeout(()=>{_billDel=null;renderBilling();},3500);return;}_billDel=null;S.bill.clients=S.bill.clients.filter(x=>x.id!==id);save();renderBilling();toast(L("حُذف العميل","Client removed"));});
+}
+
+(function(){const h=document.querySelector("#btnHistCmp");})();
+function wireHistCmp(){const b=$("#btnHistCmp");if(b)b.onclick=openCompare;}
 /* ===================== Init ===================== */
 fillIcons();applyStatic();fillIcons();applyRail();updInstall();updNet();renderDeskTools();renderWsBtn();renderBell();
 if(!S.scen.text){loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");}
