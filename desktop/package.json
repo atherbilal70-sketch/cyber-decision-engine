@@ -1,0 +1,57 @@
+{
+  "name": "cyber-decision-engine",
+  "productName": "Cyber Decision Engine",
+  "version": "6.0.0",
+  "description": "محرك القرارات للأمن السيبراني — Cybersecurity Decision Engine (desktop app)",
+  "author": "Ather Bilal Mohammed",
+  "license": "CC-BY-4.0",
+  "main": "main.js",
+  "private": true,
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "io.github.atherbilal70.cyberdecisionengine",
+    "productName": "Cyber Decision Engine",
+    "copyright": "Prepared by student Ather Bilal Mohammed · تم إعداده بواسطة الطالب أثير بلال محمد",
+    "directories": {
+      "output": "release/${version}",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "scanner.js",
+      "active.js",
+      "intel.js",
+      "websec.js",
+      "retire-fallback.json",
+      "app/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "CyberDecisionEngine-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "محرك القرارات للأمن السيبراني",
+      "artifactName": "CyberDecisionEngine-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "CyberDecisionEngine-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "chart.js": "4.4.1",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8"
+  }
+}

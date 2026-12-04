@@ -11,6 +11,12 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 
 ## Hard constraints
 - **Everything lives in `index.html`** (HTML + CSS + JS). No build step, no framework, no server. Keep it that way unless the owner asks.
+  The only extra files are the PWA shell: `manifest.webmanifest`, `sw.js` (bump `VERSION` when shipping) and `icons/`.
+  The service worker is registered only on https/localhost and never inside claude.ai.
+- `desktop/` is the Windows app (Electron 33). `prepare.js` copies `../index.html` into `desktop/app/` and swaps the cdnjs Chart.js + Google Fonts tags for bundled copies — if those tags change, update `prepare.js`. Build: `cd desktop && npm install && npm run dist` → `desktop/dist/*.exe` (unsigned).
+- Automated scan (v4.2): `desktop/scanner.js` does the PASSIVE check (HTTPS, TLS cert, headers, cookies, public DNS SPF/DMARC/CAA/MTA-STS, security.txt). v5.0 `desktop/active.js` adds the AUTHORIZED active mode (per-target `t.active`, needs the written-authorization checkbox): TCP connect to ~30 ports, banners, legacy-TLS test, content-validated GETs for exposed files (contents never stored). Keep it non-destructive: never add exploitation, brute force, fuzzing or DoS. `desktop/intel.js`: CISA KEV (24h cache), FIRST EPSS, NVD CPE version lookups (rate-limited 6.5 s), crt.sh subdomains — only public identifiers leave the device. Remediation KB (v5.1): `KB`/`KBV` in index.html map finding keys and CVE-name keywords to {attack, fix, cmd, verify, effort, ref}; `kbFor()`/`kbForVuln()` resolve, `kbDrawerHTML()` renders the expandable drawer (educational defence only — never add working exploits). `benchmark()` compares to `PEER[sector]`; `complianceCoverage()` maps open findings' controls (via `CTL_FW`) to framework families. Sector templates (v5.2): `TEMPLATES` fill the setup wizard's new step 0 (`applyTemplate` → SU + `_preset`). Before/after report: `buildCompareReport(aIdx,bIdx)` over `S.history`, via `openCompare` modal. Billing: `S.bill.clients` {id,name,svc,fee,recurring,next,status}; `billStats()` computes MRR/ARR; `buildInvoice()` generates a printable invoice; the ✓ button (`addMonths`) advances `next`. Deep security (v6.0): `desktop/websec.js` — vulnerable JS libs via retire.js DB (`vulnLibs`, cached 7d, `retire-fallback.json` offline), subdomain takeover fingerprints (`takeover`, IPC `asm:takeover`), deep DNS/email (`dnsEmailDeep`: DNSSEC via DoH, DKIM selector probe, SPF lookup count). Scanner adds `r.libs/r.deep/r.mail`. Frontend `evalDeep()` turns them into findings; `gradeBreakdown()` scores per category (FCAT); `owaspSummary()` maps keys to OWASP Top 10 (OWASP map). Keep all of it non-destructive. Builds go to `desktop/release/<version>/`. `preload.js` exposes `window.desktop` (scan, notify, background/tray). In the page, `DESK` is null on the web, so the `#scan` tab shows a download card there; `evalScan(raw)` turns raw facts into bilingual findings at render time, and every remote string must go through `esc()`. Targets live in `S.scan` and need the ownership confirmation.
+- Company vulnerabilities (v4.3, `#vulns`, works on web + desktop): `parseReport()` reads Nessus `.nessus`, OpenVAS/Greenbone XML and CSV exports (Nessus, OpenVAS, Microsoft Defender, generic) into `S.vuln.items`; `vulnAgg()` groups by vulnerability and sets fix windows from `RMX`. Reports never leave the device; the AI prompt gets aggregated names/CVEs and host COUNTS only — keep it that way. Fixtures: `tests/fixtures/`.
+- Action plan (v4.4, `#tasks`): `S.tasks` items `{id,key,title(string|[ar,en]),src,sev,owner(ROLES index),due,status}`; `addTasks()` dedupes by `key`; due dates come from `RMX`. Dashboard command center = `renderCC()`; report extra sections = `reportExtra()` (numbering via `_rptNo`). Workspaces (v4.5): active org in `rcde_v2`, others in `rcde_ws_<id>`, list in `rcde_wsl` (`WS`); switch with `wsSwitch()`, never write another org's data into `S`. Setup wizard `openSetup()`; notifications `pushNote()` (global `rcde_notes`). Desktop PDF: `report:pdf` IPC renders `reportDoc('%%FONTS%%')` offline; `RCDE_PDF_OUT` env var skips the save dialog in tests only. Desktop backups: `backup:save` IPC → Documents\Cyber Decision Engine Backups (latest 14).
 - Only external loads: Chart.js 4.4.1 from cdnjs, IBM Plex Sans Arabic from Google Fonts, and `fetch` to `https://api.anthropic.com/v1/messages` (bring-your-own-key AI).
 - The page must also work as a claude.ai artifact: there `window.claude.use("sample")` (AI) and `use("downloads")` exist, `window.print()`/`alert()`/`confirm()` do not work, and fetch to other hosts is blocked. Always keep the fallbacks (`SAMPLE` → `API_KEY` → local engine; `DL` → Blob download → clipboard).
 - **Never remove the footer credit** "تم إعداده بواسطة الطالب أثير بلال محمد / Prepared by student Ather Bilal Mohammed" (footer, tour last slide, executive report).
@@ -35,7 +41,8 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 | `Recompute & render` | `recompute()` → `renderAll()` → `renderT1..T5`, `renderSens`, `renderOverview` |
 | `AI` | BYOK settings modal, `callClaudeAPI`, `aiPrompt`, `aiAnalyze` |
 | `v3: …` | icons, count-up, sensitivity tornado, executive overview + gauge, portfolio, export/import/new, executive report (`buildReport`, `RPT_CSS`), welcome tour |
-| `Tabs routing` / `Init` | `TABS` (hash routes: overview, calibrate, triage, fair, treat, plan), splash, tour on first visit |
+| `v4: …` | extra icons, `TABMETA` + `renderChrome` (page title, pager), sidebar rail, 3D tilt, hero globe (`GLOBE`, `drawGlobe`), 3D risk map (`MAP`, `renderMap3d`, `drawMap3d`), command palette (`commands`, Ctrl K), PWA install / offline / `registerSW` |
+| `Tabs routing` / `Init` | `TABS` (hash routes: overview, calibrate, triage, fair, treat, plan), `route()` toggles every `a[data-t]` (sidebar `.snav` + phone `.bnav`), splash, tour on first visit |
 
 Data flow: inputs bind via `data-k="path.in.S"` → `onChange` → `recompute(runSim)` → all tabs re-render. `analyze()` classifies the scenario, applies defaults, recomputes, then calls the AI if available, and routes to `#overview`.
 
@@ -50,12 +57,10 @@ After visual changes, look at the screenshots the test writes to `tests/out/` (d
 ## Git & release
 - Work on a branch and open a PR unless the owner asks to push to `main`; pushing to `main` redeploys the live site.
 - Commit messages in Arabic, short summary line + bullet list.
-- Bump the version badge (`<span class="ver">v3.0</span>`), footer version text and README when shipping a release.
+- Bump the version badge (`<span class="ver">v6.0</span>`), footer version text and README when shipping a release.
 - Refresh `docs/*.png` screenshots when the UI changes noticeably (README and the OG preview use them).
 
 ## Ideas backlog (from the owner's roadmap)
 - Real case study with published breach figures to validate the model
-- PWA / offline install (manifest + service worker; skip SW inside claude.ai)
-- Regional compliance frameworks (e.g. Saudi NCA ECC, Central Bank of Iraq guidance)
 - Shared multi-user portfolio (needs a backend or artifact database)
 - Quarterly snapshots to track posture over time
