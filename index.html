@@ -119,7 +119,7 @@ th{color:var(--mu);font-weight:600;font-size:12px;background:var(--bg2)}
 .yn button.n.on{background:var(--panel2);color:var(--tx);border-color:var(--ac)}
 .yn button.y.on.good{background:var(--gr);border-color:var(--gr)}
 .funnel{display:flex;flex-direction:column;gap:6px;align-items:center}
-.funnel div{border-radius:9px;padding:8px;text-align:center;font-size:12.5px;font-weight:600;color:#fff}
+.funnel div{border-radius:9px;padding:9px 10px;min-width:170px;white-space:nowrap;text-align:center;font-size:12.5px;font-weight:600;color:#fff}
 .pestle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.pestle{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pestle{grid-template-columns:1fr}}
@@ -150,9 +150,11 @@ th{color:var(--mu);font-weight:600;font-size:12px;background:var(--bg2)}
 .opt .oi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px}
 .opt p{margin:0;font-size:12.5px;color:#c5cde0}
 .opt .rb{position:absolute;top:-10px;inset-inline-start:12px}
-.csf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media(max-width:1100px){.csf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.csf{grid-template-columns:1fr}}
+#planTbl th{white-space:nowrap}
+.csf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.csfc.wide .cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.csfc.wide .cl .ctl:nth-child(even){border-inline-start:1px solid var(--line)}
+@media(max-width:1100px){.csf{grid-template-columns:repeat(2,minmax(0,1fr))}.csfc.wide{grid-column:1/-1}}
+@media(max-width:560px){.csf{grid-template-columns:1fr}.csfc.wide .cl{grid-template-columns:1fr}.csfc.wide .cl .ctl:nth-child(even){border-inline-start:0}}
 .csfc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .csfc .ch{padding:9px 12px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
 .ctl{padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer;display:flex;gap:8px}
@@ -282,6 +284,7 @@ nav.tabs a.act .n{background:var(--grad);color:#fff}
 .gauge-cap{font-size:12px;color:var(--mu);text-align:center;margin-top:4px}
 .bigk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
 @media(max-width:960px){.bigk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bigk{grid-template-columns:1fr}}
 .bk{padding:16px 18px;display:flex;align-items:center;gap:14px}
 .bk .bi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
 .bk .bi .ico{width:20px;height:20px}
@@ -448,7 +451,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
     </div>
     <div class="card">
       <h3><span class="ic" data-i="radar"></span><span data-en="Maturity radar">رادار النضج</span></h3>
-      <div class="chartbox sm"><canvas id="cRadar"></canvas></div>
+      <div class="chartbox" style="height:340px"><canvas id="cRadar"></canvas></div>
       <div class="small muted" style="margin-top:6px" data-en="Suggested 12-month target: +0.5 to +1.0 on each dimension, focusing on the weakest.">الهدف المقترح خلال 12 شهراً: +0.5 إلى +1.0 على كل محور، مع التركيز على المحور الأضعف.</div>
     </div>
   </div>
@@ -564,7 +567,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
     <div class="card">
       <h3><span class="ic" data-i="calc"></span><span data-en="Model breakdown">تفكيك النموذج</span></h3>
       <div class="tw"><table id="fairTbl"></table></div>
-      <div class="small muted" style="margin-top:8px" data-en="Controls selected in tab 4 automatically adjust the residual model (lower TEF, higher RS, lower loss magnitude).">تعدّل الضوابط المختارة في التبويب الرابع معاملات النموذج المتبقي تلقائياً (خفض TEF، رفع RS، خفض حجم الخسارة).</div>
+      <div class="small muted" style="margin-top:8px" data-en="Controls selected in tab 4 automatically adjust the residual model (lower TEF, lower vulnerability, lower loss magnitude).">تعدّل الضوابط المختارة في التبويب الرابع معاملات النموذج المتبقي تلقائياً (خفض TEF، خفض قابلية الإصابة، خفض حجم الخسارة).</div>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -1187,7 +1190,7 @@ function defaultPlan(){
  const O={culture:"CISO + HR",risk:"CRO",baseline:"CIO",simplify:"CIO",access:"CISO",resil:L("CISO + فريق IR","CISO + IR team")};
  const A=AIx();
  return PRIOS.map(p=>{const w=pw.find(x=>x.k===p.k);const ai=A&&Array.isArray(A.plan)?A.plan.find(x=>x&&x.priority===p.k):null;
-  return {k:p.k,n:N(p),in:w.focus,cur:+cur[p.k].toFixed(1),tgt:+Math.min(5,cur[p.k]+1).toFixed(1),goals:ai?.goals||P(G[p.k]).join(" · "),metric:ai?.metric||P(M[p.k]),owner:O[p.k],m30:L("تقييم الوضع وتحديد الأدوار","Assess current state, assign roles"),m60:L("تنفيذ الهدف الأول وقياسه","Deliver and measure the first goal"),m90:L("مراجعة النتائج مع الإدارة العليا","Review results with senior leadership")};});
+  return {k:p.k,n:N(p),in:w.focus,cur:+cur[p.k].toFixed(1),tgt:+Math.min(5,cur[p.k]+1).toFixed(1),goals:ai?.goals||P(G[p.k]).join(" · "),metric:ai?.metric||P(M[p.k]),owner:O[p.k],m30:ai?.m30||P(G[p.k])[0],m60:ai?.m60||P(G[p.k])[1],m90:ai?.m90||(P(G[p.k])[2]+L(" + مراجعة المقاييس مع الإدارة"," + review metrics with leadership"))};});
 }
 function defaultStake(){
  return LANG==="en"?[
@@ -1258,7 +1261,7 @@ function renderT1(){
  mkChart("cRadar",{type:"radar",data:{labels:[L("الأفراد","People"),L("العمليات","Process"),L("التكنولوجيا","Technology")],datasets:[
   {label:L("الحالي","Current"),data:[o.mPeople,o.mProcess,o.mTech],borderColor:"#5b8cff",backgroundColor:"rgba(91,140,255,.25)",pointBackgroundColor:"#5b8cff"},
   {label:L("الهدف","Target"),data:[o.mPeople,o.mProcess,o.mTech].map(v=>Math.min(5,v+1)),borderColor:"#22c55e",backgroundColor:"rgba(34,197,94,.06)",borderDash:[5,4],pointRadius:0}]},
-  options:{maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:"transparent"},grid:{color:"rgba(47,63,107,.6)"},angleLines:{color:"rgba(47,63,107,.6)"},pointLabels:{font:{size:13}}}},plugins:{legend:{position:"bottom"}}}});
+  options:{maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:"transparent"},grid:{color:"rgba(47,63,107,.6)"},angleLines:{color:"rgba(47,63,107,.6)"},pointLabels:{font:{size:14,weight:"600"},color:"#c9d3ee"}}},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,padding:16}}}}});
  const pw=R.prio;
  mkChart("cPareto",{data:{labels:pw.map(p=>N(p,"s")),datasets:[
   {type:"bar",label:L("الوزن %","Weight %"),data:pw.map(p=>+p.p.toFixed(1)),backgroundColor:pw.map(p=>p.focus?"rgba(91,140,255,.85)":"rgba(100,113,143,.45)"),borderRadius:6,yAxisID:"y",order:2},
@@ -1288,7 +1291,7 @@ function renderT2(){
  const b=R.bra;
  $("#braTag").className="tag end "+tc[b.k];$("#braTag").textContent=b.n+" ("+b.s+")";
  $("#braOut").innerHTML=`<div class="kpi ${tc[b.k]}"><div class="l">${L("مستوى التوقيع المطلوب","Required sign-off level")}</div><div class="v" style="font-size:16px">${b.sign}</div></div>`;
- const fl=[[L("100 مشكلة مكتشفة","100 issues found"),100,"#334155"],[L("≈ 90 تُحل عبر SOP","≈ 90 solved via SOP"),88,"#1d4ed8"],[L("≈ 10 تقييم خفيف BRA","≈ 10 lightweight BRA"),56,"#b45309"],[L("≈ 2 تحليل FAIR كامل","≈ 2 full FAIR analyses"),30,"#be123c"]];
+ const fl=[[L("100 مشكلة مكتشفة","100 issues found"),100,"#334155"],[L("≈ 90 تُحل عبر SOP","≈ 90 solved via SOP"),88,"#1d4ed8"],[L("≈ 10 تقييم خفيف BRA","≈ 10 lightweight BRA"),56,"#b45309"],[L("≈ 2 تحليل FAIR كامل","≈ 2 full FAIR analyses"),34,"#be123c"]];
  const pos=escl?(hiBra?3:2):1;
  $("#funnel").innerHTML=fl.map(([t,w,c],i)=>`<div style="width:${w}%;background:${c};${i===pos?"box-shadow:0 0 0 2px #fff;":""}">${t}</div>`).join("")+`<div class="small" style="margin-top:6px">${L("موقع هذا السيناريو:","This scenario sits at:")} <b>${[ "", "SOP", L("تقييم خفيف","Lightweight assessment"), L("تحليل FAIR كامل","Full FAIR analysis")][pos]}</b></div>`;
  const box=$("#aiSummary");if(A&&A.summary){box.classList.add("on");box.innerHTML="✦ <b>"+L("خلاصة الذكاء الاصطناعي:","AI summary:")+"</b> "+esc(A.summary);}else box.classList.remove("on");
@@ -1355,7 +1358,7 @@ function renderT4(){
  $("#bcdr").innerHTML=`<div class="grid g3" style="gap:8px;margin-bottom:8px"><div class="kpi"><div class="l">${L("RTO المستهدف","Target RTO")}</div><div class="v" style="font-size:16px">${bc.rto}</div></div><div class="kpi"><div class="l">${L("RPO المستهدف","Target RPO")}</div><div class="v" style="font-size:16px">${bc.rpo}</div></div><div class="kpi a"><div class="l">${L("تكلفة ساعة التوقف","Cost per downtime hour")}</div><div class="v n" style="font-size:16px">${money(bc.hr)}</div></div></div><ol class="steps">${bcx.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
  const t=S.scen.type,m=SIZE[S.org.size].c,yr=L("سنة","yr");
  $("#csf").innerHTML=Object.entries(CSF).map(([f,v])=>{const list=CTL.filter(c=>c.f===f);const ns=list.filter(c=>S.ctl.includes(c.id)).length;
-  return `<div class="csfc"><div class="ch" style="background:${v.c}1f;color:${v.c}"><span>${N(v)}</span><span class="tag">${ns}/${list.length}</span></div>${list.map(c=>`<label class="ctl ${c.t.includes(t)?"rel":""}"><input type="checkbox" data-c="${c.id}" ${S.ctl.includes(c.id)?"checked":""}><div><div class="cn">${N(c)}</div><div class="cc">${money(c.cost*m)}/${yr}</div><div class="mp">ISO ${c.iso} · NIST ${c.nist}<br>COBIT ${c.cobit} · CCM ${c.ccm}</div></div></label>`).join("")}</div>`;}).join("");
+  return `<div class="csfc${list.length>6?" wide":""}"><div class="ch" style="background:${v.c}1f;color:${v.c}"><span>${N(v)}</span><span class="tag">${ns}/${list.length}</span></div><div class="cl">${list.map(c=>`<label class="ctl ${c.t.includes(t)?"rel":""}"><input type="checkbox" data-c="${c.id}" ${S.ctl.includes(c.id)?"checked":""}><div><div class="cn">${N(c)}</div><div class="cc">${money(c.cost*m)}/${yr}</div><div class="mp">ISO ${c.iso} · NIST ${c.nist}<br>COBIT ${c.cobit} · CCM ${c.ccm}</div></div></label>`).join("")}</div></div>`;}).join("");
  $$("#csf input[data-c]").forEach(cb=>cb.onchange=()=>{const id=cb.dataset.c;S.ctl=cb.checked?[...new Set([...S.ctl,id])]:S.ctl.filter(x=>x!==id);S.chosen=null;recompute(true);toast(L("أُعيد حساب الخطر المتبقي و ROSI","Residual risk and ROSI recalculated"));});
  const cs2=$("#ctlSum");cs2.textContent=`${R.eff.n} ${L("ضابط","controls")} · ${money(R.eff.cost)}/${yr} · ROSI ${R.eff.cost?pct(R.rosi):"—"}`;
  cs2.className="tag end "+(R.rosi>=0?"g":"r");
