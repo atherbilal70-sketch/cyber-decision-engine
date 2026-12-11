@@ -119,7 +119,7 @@ th{color:var(--mu);font-weight:600;font-size:12px;background:var(--bg2)}
 .yn button.n.on{background:var(--panel2);color:var(--tx);border-color:var(--ac)}
 .yn button.y.on.good{background:var(--gr);border-color:var(--gr)}
 .funnel{display:flex;flex-direction:column;gap:6px;align-items:center}
-.funnel div{border-radius:9px;padding:8px;text-align:center;font-size:12.5px;font-weight:600;color:#fff}
+.funnel div{border-radius:9px;padding:9px 10px;min-width:170px;white-space:nowrap;text-align:center;font-size:12.5px;font-weight:600;color:#fff}
 .pestle{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 @media(max-width:900px){.pestle{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.pestle{grid-template-columns:1fr}}
@@ -150,9 +150,11 @@ th{color:var(--mu);font-weight:600;font-size:12px;background:var(--bg2)}
 .opt .oi{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:16px}
 .opt p{margin:0;font-size:12.5px;color:#c5cde0}
 .opt .rb{position:absolute;top:-10px;inset-inline-start:12px}
-.csf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media(max-width:1100px){.csf{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.csf{grid-template-columns:1fr}}
+#planTbl th{white-space:nowrap}
+.csf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:10px;align-items:start}
+.csfc.wide .cl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.csfc.wide .cl .ctl:nth-child(even){border-inline-start:1px solid var(--line)}
+@media(max-width:1100px){.csf{grid-template-columns:repeat(2,minmax(0,1fr))}.csfc.wide{grid-column:1/-1}}
+@media(max-width:560px){.csf{grid-template-columns:1fr}.csfc.wide .cl{grid-template-columns:1fr}.csfc.wide .cl .ctl:nth-child(even){border-inline-start:0}}
 .csfc{background:var(--bg2);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .csfc .ch{padding:9px 12px;font-weight:700;font-size:13px;display:flex;justify-content:space-between;align-items:center}
 .ctl{padding:9px 12px;border-top:1px solid var(--line);font-size:12.5px;cursor:pointer;display:flex;gap:8px}
@@ -264,6 +266,7 @@ nav.tabs a .n{width:26px;height:26px;border-radius:8px}
 nav.tabs a .n .ico{width:14px;height:14px}
 nav.tabs a.act{background:linear-gradient(135deg,rgba(59,108,246,.28),rgba(124,92,255,.16));box-shadow:inset 0 0 0 1px rgba(124,140,255,.45),0 6px 22px rgba(59,108,246,.22)}
 nav.tabs a.act .n{background:var(--grad);color:#fff}
+@media(max-width:720px){nav.tabs a{flex:0 0 auto;padding:8px 11px;font-size:12.5px;gap:6px}nav.tabs a .n{width:22px;height:22px}nav.tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}}
 .oi .ico{width:17px;height:17px}
 /* overview */
 .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
@@ -281,6 +284,7 @@ nav.tabs a.act .n{background:var(--grad);color:#fff}
 .gauge-cap{font-size:12px;color:var(--mu);text-align:center;margin-top:4px}
 .bigk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
 @media(max-width:960px){.bigk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.bigk{grid-template-columns:1fr}}
 .bk{padding:16px 18px;display:flex;align-items:center;gap:14px}
 .bk .bi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 40%,transparent)}
 .bk .bi .ico{width:20px;height:20px}
@@ -351,6 +355,110 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 .reveal{animation:rise .45s ease both}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ================= v4 executive layer: ink + champagne gold ================= */
+:root{
+  --bg:#06080e;--bg2:#0b0f19;--panel:#0f1420;--panel2:#151c2c;--line:rgba(255,255,255,.07);--line2:rgba(255,255,255,.12);
+  --tx:#eef0f5;--mu:#9aa3b8;--mu2:#6b7489;
+  --ac:#d6b46a;--ac2:#e9cf8f;--gold:#d6b46a;--gold2:#f3e2b3;--steel:#8fa8ff;
+  --glass:rgba(11,15,25,.78);
+  --grad:linear-gradient(135deg,#f6e6b8 0%,#d6b46a 48%,#a9853f 100%);
+  --r:18px;--sh:0 1px 0 rgba(255,255,255,.04) inset,0 18px 50px -18px rgba(0,0,0,.7);
+}
+html,body{font-size:14.5px;letter-spacing:.005em}
+body{background:radial-gradient(1100px 520px at 50% -12%,rgba(214,180,106,.10),transparent 62%),radial-gradient(900px 600px at 100% 100%,rgba(143,168,255,.05),transparent 60%),var(--bg)}
+body::before{opacity:.35}
+.aurora{opacity:.28;filter:saturate(.5)}
+::selection{background:rgba(214,180,106,.35)}
+.wrap{max-width:1380px;padding:22px 22px 48px}
+
+/* header */
+header.top{border-radius:20px;padding:14px 18px;background:linear-gradient(180deg,rgba(19,24,38,.86),rgba(10,13,22,.86));border:1px solid var(--line2);box-shadow:var(--sh)}
+.logo{background:var(--grad);box-shadow:0 10px 28px -8px rgba(214,180,106,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+.logo svg{stroke:#1d1608}
+.ttl h1{font-size:19.5px;font-weight:700;letter-spacing:-.01em;background:linear-gradient(90deg,#fff 0%,#f6ead0 60%,#e2c88c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ver{background:rgba(214,180,106,.1);border-color:rgba(214,180,106,.45);color:var(--gold2)}
+
+/* buttons */
+.btn{background:rgba(255,255,255,.035);border-color:var(--line2);border-radius:11px;font-weight:600}
+.btn:hover{background:rgba(255,255,255,.07);border-color:rgba(214,180,106,.45)}
+.btn.pri{background:var(--grad);background-size:160% 160%;color:#1d1608;border-color:transparent;box-shadow:0 10px 26px -10px rgba(214,180,106,.7),inset 0 1px 0 rgba(255,255,255,.45);animation:none}
+.btn.pri:hover{filter:brightness(1.06);background-position:100% 50%}
+.btn.gold{background:rgba(214,180,106,.08);border-color:rgba(214,180,106,.4);color:var(--gold2)}
+.btn.gold:hover{background:rgba(214,180,106,.14)}
+.langsw,.seg{background:rgba(0,0,0,.28);border-color:var(--line2)}
+.langsw button.on,.seg button.on{background:var(--grad);color:#1d1608;box-shadow:0 4px 14px -6px rgba(214,180,106,.7)}
+.yn button.n.on{border-color:var(--gold);color:var(--gold2);background:rgba(214,180,106,.08)}
+
+/* tabs */
+nav.tabs{border-radius:16px;padding:5px;background:var(--glass);border-color:var(--line2);top:8px}
+nav.tabs a{color:var(--mu);border-radius:12px;transition:color .2s,background .2s}
+nav.tabs a:hover{color:var(--tx);background:rgba(255,255,255,.03)}
+nav.tabs a .n{background:rgba(255,255,255,.04);color:var(--mu);box-shadow:inset 0 0 0 1px var(--line)}
+nav.tabs a.act{color:var(--tx);background:linear-gradient(180deg,rgba(214,180,106,.14),rgba(214,180,106,.04));box-shadow:inset 0 0 0 1px rgba(214,180,106,.38),0 8px 24px -12px rgba(214,180,106,.5)}
+nav.tabs a.act .n{background:var(--grad);color:#1d1608;box-shadow:none}
+
+/* page heads */
+.pagehead{display:flex;align-items:flex-end;gap:18px;margin:6px 4px 18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.pagehead .ph-n{font-size:40px;line-height:1;font-weight:300;color:transparent;-webkit-text-stroke:1px rgba(214,180,106,.7);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.pagehead h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.01em}
+.pagehead p{margin:3px 0 0;color:var(--mu);font-size:13.5px;max-width:760px}
+.pagehead .ph-k{margin-inline-start:auto;font-size:11.5px;color:var(--mu2);white-space:nowrap}
+kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:6px;border:1px solid var(--line2);border-bottom-width:2px;background:rgba(255,255,255,.04);font:600 11px/1 ui-monospace,monospace;color:var(--tx)}
+@media(max-width:720px){.pagehead{gap:12px;margin:2px 2px 12px}.pagehead .ph-n{font-size:30px}.pagehead h2{font-size:18px}.pagehead p{font-size:12.5px}.pagehead .ph-k{display:none}}
+
+/* cards */
+.grid{gap:16px}
+.card{border-radius:var(--r);padding:20px;background:linear-gradient(180deg,rgba(20,26,40,.9),rgba(11,15,24,.92));border:1px solid var(--line);box-shadow:var(--sh)}
+.card::before{background:linear-gradient(180deg,rgba(214,180,106,.28),transparent 22%,transparent 80%,rgba(255,255,255,.04))}
+.card:hover{border-color:rgba(255,255,255,.1);box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 24px 60px -22px rgba(0,0,0,.85)}
+.card h3{font-size:15px;font-weight:700;letter-spacing:-.005em;margin-bottom:14px}
+.card h3 .ic{width:30px;height:30px;border-radius:9px;background:rgba(214,180,106,.09);color:var(--gold2);box-shadow:inset 0 0 0 1px rgba(214,180,106,.28)}
+.sub{color:var(--mu);font-size:12.8px;line-height:1.75}
+.kpi,.bk{border-radius:16px}
+.kpi{background:linear-gradient(180deg,rgba(17,22,35,.95),rgba(9,12,20,.95));border-color:var(--line)}
+.kpi .v,.bk .v{font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.kpi::after{width:2px;opacity:.9}
+.bk .v{font-size:26px}
+.tag{border-color:var(--line2);background:rgba(255,255,255,.04)}
+.tag.b{background:rgba(143,168,255,.1);border-color:rgba(143,168,255,.3);color:#c3d0ff}
+input[type=text],input[type=password],input[type=number],select,textarea{background:rgba(0,0,0,.3);border-color:var(--line2);border-radius:10px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,textarea:focus{border-color:rgba(214,180,106,.7);box-shadow:0 0 0 3px rgba(214,180,106,.14)}
+input[type=range],.chk input{accent-color:var(--gold)}
+th{background:rgba(255,255,255,.025);color:var(--mu);font-weight:600;letter-spacing:.01em}
+.tw{border-color:var(--line);border-radius:14px}
+tr:hover td{background:rgba(255,255,255,.015)}
+
+/* overview */
+.hero-main{padding:26px}
+.hero-main::after{display:none}
+.eyebrow{color:var(--gold);letter-spacing:.12em}
+.hero h2{font-size:27px;letter-spacing:-.015em}
+.step.done .bul{background:var(--grad);color:#1d1608;box-shadow:0 8px 20px -8px rgba(214,180,106,.7)}
+.stepper::before{background:linear-gradient(90deg,transparent,rgba(214,180,106,.45),transparent)}
+.insight{background:rgba(214,180,106,.06);border-color:rgba(214,180,106,.25);color:#f1e4c3}
+.slide-ic{background:var(--grad);color:#1d1608;box-shadow:0 14px 34px -10px rgba(214,180,106,.6)}
+.dots i.on{background:var(--gold)}
+#splash{background:radial-gradient(60% 50% at 50% 40%,#151b2b,#06080e)}
+#splash .logo svg{stroke:#1d1608}
+@keyframes pop{to{transform:scale(1.05);box-shadow:0 14px 46px -8px rgba(214,180,106,.7)}}
+footer.site .credit{border-color:rgba(214,180,106,.45)}
+
+/* optimizer */
+.opt-res{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0}
+@media(max-width:720px){.opt-res{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opt-res div{background:rgba(0,0,0,.25);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.opt-res span{display:block;font-size:11.5px;color:var(--mu)}
+.opt-res b{font-size:18px;direction:ltr;display:block;font-variant-numeric:tabular-nums}
+[dir=rtl] .opt-res b{text-align:right}
+.opt-list{display:grid;gap:6px;align-content:start;margin:0;padding:0;list-style:none;counter-reset:o}
+.opt-list li{counter-increment:o;display:flex;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:rgba(255,255,255,.02);font-size:13px}
+.opt-list li::before{content:counter(o);width:22px;height:22px;border-radius:7px;display:grid;place-items:center;background:rgba(214,180,106,.12);color:var(--gold2);font-size:11.5px;font-weight:700;flex:none}
+.opt-list li span{flex:1}
+.opt-list li em{font-style:normal;font-size:12px;color:#86efac;white-space:nowrap;direction:ltr}
+.opt-row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.opt-row label.f{margin:0;flex:1;min-width:180px}
+.ctl .mp .ecc{color:var(--gold2)}
 </style>
 </head>
 <body>
@@ -359,7 +467,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 <div class="wrap">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v3.0</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
+  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v4.0</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
   <div class="sp"></div>
   <div class="status"><span class="dot" id="aiDot"></span><span id="aiStat"></span></div>
   <div class="langsw" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="en">English</button></div>
@@ -380,6 +488,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 0: OVERVIEW ============ -->
 <section class="tab" id="t-overview">
+  <div class="pagehead"><div class="ph-n">01</div><div><h2 data-en="Executive dashboard">لوحة القيادة التنفيذية</h2><p data-en="The decision, the key numbers and the risk portfolio at a glance.">القرار والأرقام الأساسية ومحفظة المخاطر في نظرة واحدة.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>1</kbd></div></div>
   <div class="hero">
     <div class="card hero-main reveal" id="ovHero"></div>
     <div class="card reveal">
@@ -415,6 +524,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 1 ============ -->
 <section class="tab" id="t-calibrate">
+  <div class="pagehead"><div class="ph-n">02</div><div><h2 data-en="Calibration & governance">معايرة المؤسسة والحوكمة</h2><p data-en="Define size, maturity and risk appetite; every number downstream is built on this calibration.">عرّف حجم المؤسسة ونضجها وشهية المخاطر؛ كل الأرقام اللاحقة تُبنى على هذه المعايرة.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>2</kbd></div></div>
   <div class="grid g4" id="k1"></div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card">
@@ -447,7 +557,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
     </div>
     <div class="card">
       <h3><span class="ic" data-i="radar"></span><span data-en="Maturity radar">رادار النضج</span></h3>
-      <div class="chartbox sm"><canvas id="cRadar"></canvas></div>
+      <div class="chartbox" style="height:340px"><canvas id="cRadar"></canvas></div>
       <div class="small muted" style="margin-top:6px" data-en="Suggested 12-month target: +0.5 to +1.0 on each dimension, focusing on the weakest.">الهدف المقترح خلال 12 شهراً: +0.5 إلى +1.0 على كل محور، مع التركيز على المحور الأضعف.</div>
     </div>
   </div>
@@ -472,6 +582,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 2 ============ -->
 <section class="tab" id="t-triage">
+  <div class="pagehead"><div class="ph-n">03</div><div><h2 data-en="Scenario & rapid triage">السيناريو والفرز السريع</h2><p data-en="Describe the issue and rate the asset to see whether standard procedures suffice or a quantitative analysis is needed.">صف المشكلة وقيّم الأصل لتعرف هل تكفي الإجراءات القياسية أم يلزم تحليل كمي.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>3</kbd></div></div>
   <div class="aibox" id="aiSummary"></div>
   <div class="grid g3">
     <div class="card s2">
@@ -525,6 +636,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 3 ============ -->
 <section class="tab" id="t-fair">
+  <div class="pagehead"><div class="ph-n">04</div><div><h2 data-en="Open FAIR quantification">القياس الكمي Open FAIR</h2><p data-en="Ten thousand simulated years turn risk into dollars, before and after controls.">عشرة آلاف سنة افتراضية تحوّل الخطر إلى دولارات قبل الضوابط وبعدها.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>4</kbd></div></div>
   <div class="grid g5" id="k3"></div>
   <div class="grid g3" style="margin-top:14px">
     <div class="card">
@@ -563,7 +675,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
     <div class="card">
       <h3><span class="ic" data-i="calc"></span><span data-en="Model breakdown">تفكيك النموذج</span></h3>
       <div class="tw"><table id="fairTbl"></table></div>
-      <div class="small muted" style="margin-top:8px" data-en="Controls selected in tab 4 automatically adjust the residual model (lower TEF, higher RS, lower loss magnitude).">تعدّل الضوابط المختارة في التبويب الرابع معاملات النموذج المتبقي تلقائياً (خفض TEF، رفع RS، خفض حجم الخسارة).</div>
+      <div class="small muted" style="margin-top:8px" data-en="Controls selected in tab 4 automatically adjust the residual model (lower TEF, lower vulnerability, lower loss magnitude).">تعدّل الضوابط المختارة في التبويب الرابع معاملات النموذج المتبقي تلقائياً (خفض TEF، خفض قابلية الإصابة، خفض حجم الخسارة).</div>
     </div>
   </div>
   <div class="card" style="margin-top:14px">
@@ -576,6 +688,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 4 ============ -->
 <section class="tab" id="t-treat">
+  <div class="pagehead"><div class="ph-n">05</div><div><h2 data-en="Treatment, controls & roles">المعالجة والضوابط والأدوار</h2><p data-en="Pick the treatment and controls, or let the optimizer suggest the best mix within your budget.">اختر خيار المعالجة والضوابط، أو دع المُحسِّن يقترح أفضل مزيج ضمن ميزانيتك.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>5</kbd></div></div>
   <div class="card">
     <h3><span class="ic" data-i="puzzle"></span><span data-en="The four treatment options">خيارات المعالجة الأربعة</span><span class="tag ai-badge end" style="background:rgba(167,139,250,.15);border-color:rgba(167,139,250,.4);color:#ddd6fe" data-en="✦ AI-enhanced">✦ مُعزّز بالذكاء الاصطناعي</span></h3>
     <div class="grid g4" id="opts"></div>
@@ -599,8 +712,18 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
   </div>
   <div class="card" style="margin-top:14px">
     <h3><span class="ic" data-i="layers"></span><span data-en="Controls across the five NIST CSF functions">الضوابط عبر وظائف NIST CSF الخمس</span><span class="tag end" id="ctlSum"></span></h3>
-    <div class="sub" data-en="● = directly relevant to the scenario type. Selecting a control updates residual risk and ROSI in tab 3. References: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4.">● = مرتبط مباشرة بنوع السيناريو. اختيار الضابط يحدّث الخطر المتبقي وROSI في التبويب الثالث. المراجع: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4.</div>
+    <div class="sub" data-en="● = directly relevant to the scenario type. Selecting a control updates residual risk and ROSI in tab 3. References: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4 · Saudi NCA ECC-1:2018.">● = مرتبط مباشرة بنوع السيناريو. اختيار الضابط يحدّث الخطر المتبقي وROSI في التبويب الثالث. المراجع: ISO 27001:2022 · NIST 800-53 r5 · COBIT 5 · CSA CCM v4 · الضوابط الأساسية NCA ECC-1:2018.</div>
     <div class="csf" id="csf"></div>
+  </div>
+  <div class="card" style="margin-top:14px" id="optCard">
+    <h3><span class="ic" data-i="target"></span><span data-en="Control-mix optimizer">مُحسِّن مزيج الضوابط</span><span class="tag b end" data-en="Monte Carlo · greedy search">مونت كارلو · بحث جشع</span></h3>
+    <div class="sub" data-en="Finds the set of controls that gives the highest net benefit (risk reduction minus cost) within your annual budget, and draws the cost-versus-residual-risk curve.">يبحث عن مجموعة الضوابط التي تحقق أعلى صافي فائدة (خفض الخطر ناقص التكلفة) ضمن ميزانيتك السنوية، ويرسم منحنى التكلفة مقابل الخطر المتبقي.</div>
+    <div class="opt-row">
+      <label class="f"><span data-en="Annual security budget ($)">الميزانية الأمنية السنوية ($)</span><input type="number" id="optBudget" min="0" step="10000"></label>
+      <button class="btn pri" id="btnOpt"><span data-i="zap"></span><span data-en="Suggest the best mix">اقترح أفضل مزيج</span></button>
+      <button class="btn" id="btnOptApply" disabled><span data-i="check"></span><span data-en="Apply this mix">طبّق هذا المزيج</span></button>
+    </div>
+    <div id="optOut"><div class="pf-empty" style="margin-top:12px" data-en="Set a budget and press “Suggest the best mix”.">حدّد الميزانية واضغط «اقترح أفضل مزيج».</div></div>
   </div>
   <div class="card" style="margin-top:14px">
     <h3><span class="ic" data-i="users"></span><span data-en="Interactive RACI matrix">مصفوفة RACI التفاعلية</span><span class="tag end" id="raciChk"></span></h3>
@@ -619,6 +742,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 
 <!-- ============ TAB 5 ============ -->
 <section class="tab" id="t-plan">
+  <div class="pagehead"><div class="ph-n">06</div><div><h2 data-en="Policy, culture & 90-day plan">السياسات والثقافة وخطة 90 يوماً</h2><p data-en="Lock the decision in: the required document, the awareness message, the board brief and the plan.">ثبّت القرار: الوثيقة المطلوبة، رسالة التوعية، موجز المجلس، وخطة التنفيذ.</p></div><div class="ph-k"><span data-en="Shortcut">اختصار</span> <kbd>6</kbd></div></div>
   <div class="grid g2">
     <div class="card">
       <h3><span class="ic" data-i="pyramid"></span><span data-en="Policy pyramid — required document">هرم السياسات — الوثيقة المطلوبة</span></h3>
@@ -652,7 +776,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v3.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 3.0</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.0</div>
 </footer>
 </div>
 
@@ -805,6 +929,9 @@ const CTL=[
  {id:"bkp",f:"RC",n:"نسخ احتياطية معزولة غير قابلة للتعديل",nE:"Isolated immutable backups",iso:"A.8.13",nist:"CP-9, CP-10",cobit:"DSS04.07",ccm:"BCR-08",cost:90e3,tef:0,rs:0,lm:.45,sl:.1,t:["ransomware","general"]},
  {id:"bcdr",f:"RC",n:"اختبار BC/DR مبني على تحليل أثر الأعمال BIA",nE:"BIA-driven BC/DR testing",iso:"A.5.29, A.5.30",nist:"CP-2, CP-4",cobit:"DSS04",ccm:"BCR-02",cost:65e3,tef:0,rs:0,lm:.25,sl:.15,t:["ransomware","general","thirdparty"]}
 ];
+// Saudi NCA Essential Cybersecurity Controls (ECC-1:2018) subdomain for each control
+const ECC={inv:"2-1",tprm:"4-1",pbd:"2-7",mfa:"2-2",pam:"2-2",patch:"2-10",cspm:"4-2",enc:"2-7, 2-8",seg:"2-5",mdm:"2-6",devsec:"1-6, 2-15",debt:"2-3",aware:"1-10",pay:"2-4",edr:"2-3",siem:"2-12",ir:"2-13",ins:"1-5",bkp:"2-9",bcdr:"3-1"};
+CTL.forEach(c=>c.ecc=ECC[c.id]);
 const CSF={ID:{n:"تحديد Identify",nE:"Identify",c:"#5b8cff"},PR:{n:"حماية Protect",nE:"Protect",c:"#a78bfa"},DE:{n:"كشف Detect",nE:"Detect",c:"#f5a524"},RS:{n:"استجابة Respond",nE:"Respond",c:"#f05252"},RC:{n:"تعافٍ Recover",nE:"Recover",c:"#22c55e"}};
 const PRIOS=[
  {k:"culture",n:"ثقافة أمنية صحية ونموذج حوكمة",nE:"Healthy security culture & governance model",s:"الثقافة والحوكمة",sE:"Culture & governance"},
@@ -963,11 +1090,13 @@ function gammaS(a,r){
 }
 function pert(r,[a,m,b]){a=+a;m=+m;b=+b;if(!(b>a))return m||a;m=clamp(m,a,b);const al=1+4*(m-a)/(b-a),be=1+4*(b-m)/(b-a);const x=gammaS(al,r),y=gammaS(be,r);return a+(b-a)*x/(x+y);}
 function poisson(r,l){if(l<=0)return 0;if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*Math.sqrt(-2*Math.log(r()||1e-12))*Math.cos(2*Math.PI*r())));const Lx=Math.exp(-l);let k=0,p=1;do{k++;p*=r();}while(p>Lx);return k-1;}
-function ctlEffects(){
- const sel=CTL.filter(c=>S.ctl.includes(c.id)),t=S.scen.type,m=SIZE[S.org.size].c;
- let tef=1,rs=0,lm=1,sl=1,cost=0;
- sel.forEach(c=>{const f=c.t.includes(t)?1:.35;tef*=1-c.tef*f;rs+=c.rs*f*.5;lm*=1-c.lm*f;sl*=1-c.sl*f;cost+=c.cost*m;});
- return {tef:Math.max(tef,.2),rs:Math.min(rs,18),lm:Math.max(lm,.25),sl:Math.max(sl,.25),cost,n:sel.length};
+function ctlEffects(ids=S.ctl){
+ const sel=CTL.filter(c=>ids.includes(c.id)),t=S.scen.type,m=SIZE[S.org.size].c;
+ // Each control scales vulnerability multiplicatively (diminishing returns) instead of shifting
+ // resistance strength additively, which produced an unrealistic cliff (residual ≈ 0).
+ let tef=1,vf=1,lm=1,sl=1,cost=0;
+ sel.forEach(c=>{const f=c.t.includes(t)?1:.35;tef*=1-c.tef*f;vf*=1-Math.min(.5,c.rs*.025*f);lm*=1-c.lm*f;sl*=1-c.sl*f;cost+=c.cost*m;});
+ return {tef:Math.max(tef,.2),vf:Math.max(vf,.25),lm:Math.max(lm,.25),sl:Math.max(sl,.25),cost,n:sel.length};
 }
 function simulate(F,Nn,seed,eff){
  const r=rng(seed),out=new Float64Array(Nn);let ev=0,le=0,vuln=0,vt=0,prim=0,sec=0;
@@ -975,8 +1104,8 @@ function simulate(F,Nn,seed,eff){
   const tef=pert(r,F.tef)*eff.tef, poa=pert(r,F.poa)/100;
   const n=poisson(r,tef*poa);ev+=n;let Ls=0;
   for(let j=0;j<n&&j<200;j++){
-   const tc=pert(r,F.tcap), rs=Math.min(99,pert(r,F.rs)+eff.rs);vt++;
-   if(tc>rs){le++;vuln++;const p=pert(r,F.pl)*eff.lm;Ls+=p;prim+=p;if(r()<F.slef/100){const s=pert(r,F.sl)*eff.sl;Ls+=s;sec+=s;}}
+   const tc=pert(r,F.tcap), rs=pert(r,F.rs);vt++;
+   if(tc>rs&&(eff.vf>=1||r()<eff.vf)){le++;vuln++;const p=pert(r,F.pl)*eff.lm;Ls+=p;prim+=p;if(r()<F.slef/100){const s=pert(r,F.sl)*eff.sl;Ls+=s;sec+=s;}}
   }
   out[i]=Ls;
  }
@@ -987,7 +1116,7 @@ function simulate(F,Nn,seed,eff){
 }
 function runMC(){
  const Nn=+$("#iters").value||10000;
- const none={tef:1,rs:0,lm:1,sl:1,cost:0};
+ const none={tef:1,vf:1,lm:1,sl:1,cost:0,n:0};
  const eff=ctlEffects();
  const t0=performance.now();
  R.inh=simulate(S.fair,Nn,4242,none);
@@ -1002,7 +1131,9 @@ function runMC(){
 function applyScenarioDefaults(type){
  const T=SCTYPES[type],m=SIZE[S.org.size].m,pr={low:.6,medium:1,high:1.6}[S.org.pressure];
  const secM=(S.asset.regulated?1.3:1)*(S.org.critical?1.4:1)*(1+compliance().length*.05);
- const base=clamp(20+S.org.mTech*12,25,85);
+ // People-driven threats (phishing, BYOD) are resisted by people maturity, the rest by technology maturity
+ const mat=(type==="phishing"||type==="byod")?S.org.mPeople:S.org.mTech;
+ const base=clamp(20+mat*12,25,85);
  S.fair={tef:T.tef.map(x=>+(x*pr).toFixed(1)),poa:[...T.poa],tcap:[...T.tcap],rs:[Math.round(base-15),Math.round(base),Math.round(Math.min(95,base+12))],
   pl:T.pl.map(x=>Math.round(x*m/1000)*1000),slef:T.slef,sl:T.sl.map(x=>Math.round(x*m*secM/1000)*1000)};
  S.scen.sev=T.sev;
@@ -1016,7 +1147,8 @@ function applyScenarioDefaults(type){
 function recommend(){
  const ap=S.org.appetite,t=S.scen.type,b=R.bra,inh=R.inh,res=R.res;
  let k,why;
- if(inh.p90<=ap){k="accept";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})؛ تكلفة الضوابط الإضافية غير مبررة.`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)}); extra control spend is not justified.`);}
+ if(inh.p90<=ap&&R.rosi>0&&R.eff.n>0){k="mitigate";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})، لكن الضوابط المختارة تسترد تكلفتها بعائد ${pct(R.rosi)}؛ التخفيف مبرر اقتصادياً.`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)}), but the selected controls pay for themselves with a ${pct(R.rosi)} return, so mitigation is economically justified.`);}
+ else if(inh.p90<=ap){k="accept";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})${R.eff.n?"، والضوابط المختارة لا تسترد تكلفتها؛ يمكن إلغاء اختيارها وتوثيق القبول.":"؛ لا حاجة لإنفاق إضافي على الضوابط."}`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)})${R.eff.n?" and the selected controls don't pay back; deselect them and document the acceptance.":"; no extra control spend is needed."}`);}
  else if(t==="thirdparty"&&b.k==="C"&&R.rosi<0){k="avoid";why=L("مورد بخطر حرج وضوابط لا تسترد تكلفتها: رفض التعاقد أو اختيار بديل أقل خطراً.","Critical-risk vendor and controls that don't pay back: decline the contract or choose a lower-risk alternative.");}
  else if(R.rosi>0&&res.p90<=ap){k="mitigate";why=L(`الضوابط المختارة تخفض الخطر إلى ما دون الشهية بعائد استثمار ${pct(R.rosi)}.`,`The selected controls bring risk below appetite with a ${pct(R.rosi)} return on investment.`);}
  else if(res.p95>ap){k="transfer";why=L(`حتى بعد التخفيف يبقى ذيل الخسارة (P95 ${money(res.p95)}) فوق الشهية: انقل الجزء المتبقي عبر التأمين وعقود SLA مع استمرار التخفيف.`,`Even after mitigation the loss tail (P95 ${money(res.p95)}) exceeds appetite: transfer the remainder through insurance and SLAs while continuing to mitigate.`);}
@@ -1181,7 +1313,7 @@ function defaultPlan(){
  const O={culture:"CISO + HR",risk:"CRO",baseline:"CIO",simplify:"CIO",access:"CISO",resil:L("CISO + فريق IR","CISO + IR team")};
  const A=AIx();
  return PRIOS.map(p=>{const w=pw.find(x=>x.k===p.k);const ai=A&&Array.isArray(A.plan)?A.plan.find(x=>x&&x.priority===p.k):null;
-  return {k:p.k,n:N(p),in:w.focus,cur:+cur[p.k].toFixed(1),tgt:+Math.min(5,cur[p.k]+1).toFixed(1),goals:ai?.goals||P(G[p.k]).join(" · "),metric:ai?.metric||P(M[p.k]),owner:O[p.k],m30:L("تقييم الوضع وتحديد الأدوار","Assess current state, assign roles"),m60:L("تنفيذ الهدف الأول وقياسه","Deliver and measure the first goal"),m90:L("مراجعة النتائج مع الإدارة العليا","Review results with senior leadership")};});
+  return {k:p.k,n:N(p),in:w.focus,cur:+cur[p.k].toFixed(1),tgt:+Math.min(5,cur[p.k]+1).toFixed(1),goals:ai?.goals||P(G[p.k]).join(" · "),metric:ai?.metric||P(M[p.k]),owner:O[p.k],m30:ai?.m30||P(G[p.k])[0],m60:ai?.m60||P(G[p.k])[1],m90:ai?.m90||(P(G[p.k])[2]+L(" + مراجعة المقاييس مع الإدارة"," + review metrics with leadership"))};});
 }
 function defaultStake(){
  return LANG==="en"?[
@@ -1213,10 +1345,10 @@ function recompute(runSim=true){
  if(!S.chosen)S.chosen=R.rec.k;
  renderAll();save();
 }
-function renderAll(){renderT1();renderT2();renderT3();renderSens();renderT4();renderT5();renderOverview();}
+function renderAll(){renderT1();renderT2();renderT3();renderSens();renderT4();renderT5();renderOverview();if(typeof renderOpt==="function"){if(OPT&&(OPT.fair!==JSON.stringify(S.fair)||OPT.lang!==LANG))OPT=null;renderOpt();}}
 let charts={};
 function mkChart(id,cfg){if(typeof Chart==="undefined")return;if(charts[id]){charts[id].destroy();}charts[id]=new Chart(document.getElementById(id),cfg);}
-if(typeof Chart!=="undefined"){Chart.defaults.color="#8e9bbb";Chart.defaults.font.family='"IBM Plex Sans Arabic",system-ui';Chart.defaults.borderColor="rgba(47,63,107,.5)";}
+if(typeof Chart!=="undefined"){Chart.defaults.color="#9aa3b8";Chart.defaults.font.family='"IBM Plex Sans Arabic",system-ui';Chart.defaults.borderColor="rgba(255,255,255,.07)";}
 
 /* -------- Tab 1 -------- */
 function renderT1(){
@@ -1252,7 +1384,7 @@ function renderT1(){
  mkChart("cRadar",{type:"radar",data:{labels:[L("الأفراد","People"),L("العمليات","Process"),L("التكنولوجيا","Technology")],datasets:[
   {label:L("الحالي","Current"),data:[o.mPeople,o.mProcess,o.mTech],borderColor:"#5b8cff",backgroundColor:"rgba(91,140,255,.25)",pointBackgroundColor:"#5b8cff"},
   {label:L("الهدف","Target"),data:[o.mPeople,o.mProcess,o.mTech].map(v=>Math.min(5,v+1)),borderColor:"#22c55e",backgroundColor:"rgba(34,197,94,.06)",borderDash:[5,4],pointRadius:0}]},
-  options:{maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:"transparent"},grid:{color:"rgba(47,63,107,.6)"},angleLines:{color:"rgba(47,63,107,.6)"},pointLabels:{font:{size:13}}}},plugins:{legend:{position:"bottom"}}}});
+  options:{maintainAspectRatio:false,scales:{r:{min:0,max:5,ticks:{stepSize:1,backdropColor:"transparent"},grid:{color:"rgba(47,63,107,.6)"},angleLines:{color:"rgba(47,63,107,.6)"},pointLabels:{font:{size:14,weight:"600"},color:"#c9d3ee"}}},plugins:{legend:{position:"bottom",labels:{usePointStyle:true,padding:16}}}}});
  const pw=R.prio;
  mkChart("cPareto",{data:{labels:pw.map(p=>N(p,"s")),datasets:[
   {type:"bar",label:L("الوزن %","Weight %"),data:pw.map(p=>+p.p.toFixed(1)),backgroundColor:pw.map(p=>p.focus?"rgba(91,140,255,.85)":"rgba(100,113,143,.45)"),borderRadius:6,yAxisID:"y",order:2},
@@ -1282,7 +1414,7 @@ function renderT2(){
  const b=R.bra;
  $("#braTag").className="tag end "+tc[b.k];$("#braTag").textContent=b.n+" ("+b.s+")";
  $("#braOut").innerHTML=`<div class="kpi ${tc[b.k]}"><div class="l">${L("مستوى التوقيع المطلوب","Required sign-off level")}</div><div class="v" style="font-size:16px">${b.sign}</div></div>`;
- const fl=[[L("100 مشكلة مكتشفة","100 issues found"),100,"#334155"],[L("≈ 90 تُحل عبر SOP","≈ 90 solved via SOP"),88,"#1d4ed8"],[L("≈ 10 تقييم خفيف BRA","≈ 10 lightweight BRA"),56,"#b45309"],[L("≈ 2 تحليل FAIR كامل","≈ 2 full FAIR analyses"),30,"#be123c"]];
+ const fl=[[L("100 مشكلة مكتشفة","100 issues found"),100,"#334155"],[L("≈ 90 تُحل عبر SOP","≈ 90 solved via SOP"),88,"#1d4ed8"],[L("≈ 10 تقييم خفيف BRA","≈ 10 lightweight BRA"),56,"#b45309"],[L("≈ 2 تحليل FAIR كامل","≈ 2 full FAIR analyses"),34,"#be123c"]];
  const pos=escl?(hiBra?3:2):1;
  $("#funnel").innerHTML=fl.map(([t,w,c],i)=>`<div style="width:${w}%;background:${c};${i===pos?"box-shadow:0 0 0 2px #fff;":""}">${t}</div>`).join("")+`<div class="small" style="margin-top:6px">${L("موقع هذا السيناريو:","This scenario sits at:")} <b>${[ "", "SOP", L("تقييم خفيف","Lightweight assessment"), L("تحليل FAIR كامل","Full FAIR analysis")][pos]}</b></div>`;
  const box=$("#aiSummary");if(A&&A.summary){box.classList.add("on");box.innerHTML="✦ <b>"+L("خلاصة الذكاء الاصطناعي:","AI summary:")+"</b> "+esc(A.summary);}else box.classList.remove("on");
@@ -1327,7 +1459,7 @@ function renderT3(){
   <tr><td>${L("الخسارة الثانوية المتوقعة/سنة","Expected secondary loss/yr")}</td><td class="num">${money(i.sec)}</td><td class="num">${money(r.sec)}</td></tr>
   <tr><td>${L("سنوات بلا خسارة","Loss-free years")}</td><td class="num">${pct(i.pZero)}</td><td class="num">${pct(r.pZero)}</td></tr>
   <tr><td>P50 / P90 / P99</td><td class="num">${money(i.p50)} / ${money(i.p90)} / ${money(i.p99)}</td><td class="num">${money(r.p50)} / ${money(r.p90)} / ${money(r.p99)}</td></tr>
-  <tr><td>${L("تعديلات الضوابط","Control adjustments")}</td><td class="num">—</td><td class="num">TEF×${e.tef.toFixed(2)} · RS+${e.rs.toFixed(0)} · LM×${e.lm.toFixed(2)}</td></tr>`;
+  <tr><td>${L("تعديلات الضوابط","Control adjustments")}</td><td class="num">—</td><td class="num">TEF×${e.tef.toFixed(2)} · Vuln×${e.vf.toFixed(2)} · LM×${e.lm.toFixed(2)} · SL×${e.sl.toFixed(2)}</td></tr>`;
 }
 
 /* -------- Tab 4 -------- */
@@ -1349,7 +1481,7 @@ function renderT4(){
  $("#bcdr").innerHTML=`<div class="grid g3" style="gap:8px;margin-bottom:8px"><div class="kpi"><div class="l">${L("RTO المستهدف","Target RTO")}</div><div class="v" style="font-size:16px">${bc.rto}</div></div><div class="kpi"><div class="l">${L("RPO المستهدف","Target RPO")}</div><div class="v" style="font-size:16px">${bc.rpo}</div></div><div class="kpi a"><div class="l">${L("تكلفة ساعة التوقف","Cost per downtime hour")}</div><div class="v n" style="font-size:16px">${money(bc.hr)}</div></div></div><ol class="steps">${bcx.map(x=>`<li>${esc(x)}</li>`).join("")}</ol>`;
  const t=S.scen.type,m=SIZE[S.org.size].c,yr=L("سنة","yr");
  $("#csf").innerHTML=Object.entries(CSF).map(([f,v])=>{const list=CTL.filter(c=>c.f===f);const ns=list.filter(c=>S.ctl.includes(c.id)).length;
-  return `<div class="csfc"><div class="ch" style="background:${v.c}1f;color:${v.c}"><span>${N(v)}</span><span class="tag">${ns}/${list.length}</span></div>${list.map(c=>`<label class="ctl ${c.t.includes(t)?"rel":""}"><input type="checkbox" data-c="${c.id}" ${S.ctl.includes(c.id)?"checked":""}><div><div class="cn">${N(c)}</div><div class="cc">${money(c.cost*m)}/${yr}</div><div class="mp">ISO ${c.iso} · NIST ${c.nist}<br>COBIT ${c.cobit} · CCM ${c.ccm}</div></div></label>`).join("")}</div>`;}).join("");
+  return `<div class="csfc${list.length>6?" wide":""}"><div class="ch" style="background:${v.c}1f;color:${v.c}"><span>${N(v)}</span><span class="tag">${ns}/${list.length}</span></div><div class="cl">${list.map(c=>`<label class="ctl ${c.t.includes(t)?"rel":""}"><input type="checkbox" data-c="${c.id}" ${S.ctl.includes(c.id)?"checked":""}><div><div class="cn">${N(c)}</div><div class="cc">${money(c.cost*m)}/${yr}</div><div class="mp">ISO ${c.iso} · NIST ${c.nist}<br>COBIT ${c.cobit} · CCM ${c.ccm}<br><span class="ecc">NCA ECC ${c.ecc}</span></div></div></label>`).join("")}</div></div>`;}).join("");
  $$("#csf input[data-c]").forEach(cb=>cb.onchange=()=>{const id=cb.dataset.c;S.ctl=cb.checked?[...new Set([...S.ctl,id])]:S.ctl.filter(x=>x!==id);S.chosen=null;recompute(true);toast(L("أُعيد حساب الخطر المتبقي و ROSI","Residual risk and ROSI recalculated"));});
  const cs2=$("#ctlSum");cs2.textContent=`${R.eff.n} ${L("ضابط","controls")} · ${money(R.eff.cost)}/${yr} · ROSI ${R.eff.cost?pct(R.rosi):"—"}`;
  cs2.className="tag end "+(R.rosi>=0?"g":"r");
@@ -1849,8 +1981,8 @@ function buildReport(){
  <div class="grid2" style="grid-template-columns:1.6fr 1fr;margin-top:10px">${ch.lec?`<img src="${ch.lec}" alt="LEC">`:""}${ch.ros?`<img src="${ch.ros}" alt="ROSI">`:""}</div>
  ${R.sens?`<p style="color:#475569;margin-top:8px">${L("أكثر العوامل تأثيراً في الخطر المتبقي:","Top drivers of residual risk:")} ${R.sens.items.slice(0,3).map(x=>`<span class="tagx">${P(SENS_LBL[x.k])}</span>`).join("")}</p>`:""}
  ${sec(5,L("الضوابط المختارة","Selected controls"))}
- <table><tr><th>CSF</th><th>${L("الضابط","Control")}</th><th>ISO 27001</th><th>NIST 800-53</th><th>${L("التكلفة/سنة","Cost/yr")}</th></tr>
- ${ctl.map(c=>`<tr><td>${c.f}</td><td>${N(c)}</td><td class="num">${c.iso}</td><td class="num">${c.nist}</td><td class="num">${money(c.cost*m)}</td></tr>`).join("")}</table>
+ <table><tr><th>CSF</th><th>${L("الضابط","Control")}</th><th>ISO 27001</th><th>NIST 800-53</th><th>NCA ECC</th><th>${L("التكلفة/سنة","Cost/yr")}</th></tr>
+ ${ctl.map(c=>`<tr><td>${c.f}</td><td>${N(c)}</td><td class="num">${c.iso}</td><td class="num">${c.nist}</td><td class="num">${c.ecc}</td><td class="num">${money(c.cost*m)}</td></tr>`).join("")}</table>
  ${sec(6,L("مصفوفة RACI","RACI matrix"))}
  <table style="font-size:10.5px"><tr><th>${L("النشاط","Activity")}</th>${ROLES.map(x=>`<th style="text-align:center">${P(x)}</th>`).join("")}</tr>${ACTS.map(([n],k)=>`<tr><td>${P(n)}</td>${ROLES.map((_,j)=>`<td style="text-align:center;font-weight:700;color:${{R:"#1d4ed8",A:"#be123c",C:"#b45309",I:"#475569"}[S.raci?.[k]?.[j]]||"#94a3b8"}">${S.raci?.[k]?.[j]||""}</td>`).join("")}</tr>`).join("")}</table>
  ${sec(7,L("خطة النجاح — 90 يوماً","Success plan — 90 days"))}
@@ -1859,7 +1991,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(8,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v3.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v3.0 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.0 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptHTML="";
@@ -1903,10 +2035,63 @@ $("#tourSkip").onclick=closeTour;
 $("#tourM").addEventListener("click",e=>{if(e.target.id==="tourM")closeTour();});
 $("#btnHelp").onclick=openTour;$("#btnTour").onclick=openTour;$("#lnkTour").onclick=e=>{e.preventDefault();openTour();};
 
+/* ===================== v4: Control-mix optimizer ===================== */
+let OPT=null;
+function netOf(ids,base,Nn){const e=ctlEffects(ids);const res=simulate(S.fair,Nn,4242,e).mean;return {ids,res,cost:e.cost,net:base-res-e.cost};}
+async function optimizeControls(budget){
+ const Nn=3000,base=simulate(S.fair,Nn,4242,{tef:1,vf:1,lm:1,sl:1,cost:0,n:0}).mean,m=SIZE[S.org.size].c;
+ let cur={ids:[],res:base,cost:0,net:0};const path=[{cost:0,res:base}],gains=[];
+ const btn=$("#btnOpt");btn.disabled=true;
+ for(;;){
+  let best=null;
+  for(const c of CTL){if(cur.ids.includes(c.id)||cur.cost+c.cost*m>budget)continue;const t=netOf([...cur.ids,c.id],base,Nn);if(!best||t.net>best.net)best=t;}
+  if(!best||best.net<=cur.net+1)break;
+  gains.push({id:best.ids[best.ids.length-1],gain:best.net-cur.net});cur=best;path.push({cost:cur.cost,res:cur.res});
+  $("#optOut").innerHTML=`<div class="pf-empty" style="margin-top:12px">${L("جارٍ البحث…","Searching…")} ${cur.ids.length}</div>`;
+  await new Promise(r=>setTimeout(r,0));
+ }
+ btn.disabled=false;
+ const now=netOf(S.ctl,base,Nn);
+ OPT={...cur,base,path,gains,now,budget,fair:JSON.stringify(S.fair),lang:LANG};renderOpt();
+}
+function renderOpt(){
+ const b=$("#optBudget");if(b&&!b.value)b.value=Math.round(Math.max(R.eff?R.eff.cost:0,500000*SIZE[S.org.size].c)/10000)*10000;
+ if(!OPT){$("#btnOptApply").disabled=true;return;}
+ const o=OPT,rosi=o.cost?(o.base-o.res-o.cost)/o.cost:0,same=o.ids.length===S.ctl.length&&o.ids.every(i=>S.ctl.includes(i));
+ $("#btnOptApply").disabled=same||!o.ids.length;
+ const d=o.net-o.now.net;
+ $("#optOut").innerHTML=!o.ids.length?`<div class="pf-empty" style="margin-top:12px">${L("لا يوجد مزيج يسترد تكلفته ضمن هذه الميزانية؛ قبول الخطر قد يكون الخيار الأرشد.","No mix pays for itself within this budget; accepting the risk may be the rational choice.")}</div>`:
+ `<div class="opt-res"><div><span>${L("التكلفة السنوية","Annual cost")}</span><b>${money(o.cost)}</b></div><div><span>${L("الخطر المتبقي (متوسط)","Residual risk (mean)")}</span><b>${money(o.res)}</b></div><div><span>ROSI</span><b>${pct(rosi)}</b></div><div><span>${L("صافي الفائدة","Net benefit")}</span><b style="color:#86efac">${money(o.net)}</b></div></div>
+ <div class="insight" style="margin:0 0 12px">${same?L("اختيارك الحالي هو نفسه المزيج الأمثل ضمن هذه الميزانية.","Your current selection already is the optimal mix within this budget."):L(`مقارنةً باختيارك الحالي (${S.ctl.length} ضوابط، صافي ${money(o.now.net)}) يزيد هذا المزيج صافي الفائدة بـ <b>${money(d)}</b> سنوياً.`,`Compared with your current selection (${S.ctl.length} controls, net ${money(o.now.net)}), this mix adds <b>${money(d)}</b> of net benefit per year.`)}</div>
+ <div class="grid g2"><ol class="opt-list">${o.gains.map(g=>{const c=CTL.find(x=>x.id===g.id);return `<li><span>${N(c)}</span><em>+${money(g.gain)}</em></li>`;}).join("")}</ol><div class="chartbox"><canvas id="cOpt"></canvas></div></div>`;
+ if(!o.ids.length)return;
+ mkChart("cOpt",{type:"scatter",data:{datasets:[
+  {label:L("المزيج الأمثل خطوة بخطوة","Optimal mix, step by step"),data:o.path.map(p=>({x:p.cost,y:p.res})),showLine:true,borderColor:"#d6b46a",backgroundColor:"#d6b46a",pointRadius:4,tension:.25},
+  {label:L("اختيارك الحالي","Your current selection"),data:[{x:o.now.cost,y:o.now.res}],backgroundColor:"#8fa8ff",pointRadius:7,pointStyle:"rectRot"}]},
+  options:{maintainAspectRatio:false,scales:{x:{reverse:RTL(),title:{display:true,text:L("التكلفة السنوية للضوابط","Annual control cost")},ticks:{callback:v=>money(v)}},y:{position:RTL()?"right":"left",title:{display:true,text:L("الخطر المتبقي (متوسط ALE)","Residual risk (mean ALE)")},ticks:{callback:v=>money(v)}}},
+  plugins:{legend:{position:"bottom",labels:{usePointStyle:true}},tooltip:{callbacks:{label:c=>`${money(c.parsed.x)} → ${money(c.parsed.y)}`}}}}});
+}
+$("#btnOpt").onclick=()=>{const b=+$("#optBudget").value||0;optimizeControls(b);};
+$("#btnOptApply").onclick=()=>{if(!OPT)return;S.ctl=[...OPT.ids];S.chosen=null;recompute(true);renderOpt();toast(L("طُبّق المزيج الأمثل وأُعيد الحساب","Optimal mix applied and recalculated"));};
+
+/* ===================== v4: Keyboard shortcuts ===================== */
+document.addEventListener("keydown",e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey)return;const t=e.target;
+ if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
+ if($("#reportView")&&$("#reportView").classList.contains("on"))return;
+ const k=e.key;
+ if(/^[1-6]$/.test(k)){location.hash=TABS[+k-1];scrollTo({top:0,behavior:"smooth"});e.preventDefault();}
+ else if(k==="a"||k==="A"||k==="ش"){$("#btnAnalyze").click();e.preventDefault();}
+ else if(k==="r"||k==="R"||k==="ق"){$("#btnReport").click();e.preventDefault();}
+ else if(k==="?"||k==="؟"){openTour();e.preventDefault();}
+});
+
 /* ===================== Tabs routing ===================== */
 const TABS=["overview","calibrate","triage","fair","treat","plan"];
 function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"overview";
  $$("nav.tabs a").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
+ const nav=$("nav.tabs"),a=nav&&nav.querySelector("a.act");
+ if(a&&nav.scrollWidth>nav.clientWidth){const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();nav.scrollBy({left:ar.left+ar.width/2-(nr.left+nr.width/2),behavior:"smooth"});}
  Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});}
 window.addEventListener("hashchange",route);
 

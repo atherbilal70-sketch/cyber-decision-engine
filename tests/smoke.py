@@ -2,7 +2,7 @@
 
 Loads index.html in Chromium (desktop + mobile), skips the welcome tour, analyzes three
 preset scenarios, saves them to the portfolio, switches AR/EN, opens the executive report and
-exports the project. Fails (exit 1) on any page error. Screenshots go to tests/out/.
+runs the control optimizer and exports the project. Fails (exit 1) on any page error. Screenshots go to tests/out/.
 
 Usage:  python tests/smoke.py
 """
@@ -35,6 +35,17 @@ async def run(browser, w, h, tag, errors):
         await pg.click("#btnPfSave")
         await pg.wait_for_timeout(150)
     assert await pg.evaluate("S.portfolio.length") == 3, "portfolio should hold 3 scenarios"
+    # v4: control-mix optimizer + keyboard shortcut
+    await pg.keyboard.press("5")
+    await pg.wait_for_timeout(300)
+    assert await pg.evaluate("location.hash") == "#treat", "shortcut 5 should open the treatment tab"
+    await pg.click("#btnOpt")
+    await pg.wait_for_function("OPT !== null", timeout=60000)
+    assert await pg.evaluate("OPT.net >= OPT.now.net - 1"), "optimizer should not be worse than the current mix"
+    if await pg.is_enabled("#btnOptApply"):
+        await pg.click("#btnOptApply")
+        await pg.wait_for_timeout(500)
+        assert await pg.evaluate("S.ctl.length") == await pg.evaluate("OPT.ids.length")
     for lang in ["ar", "en"]:
         await pg.click(f'.langsw button[data-lang="{lang}"]')
         await pg.wait_for_timeout(400)
