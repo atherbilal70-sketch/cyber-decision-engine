@@ -35,6 +35,7 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 | `Recompute & render` | `recompute()` → `renderAll()` → `renderT1..T5`, `renderSens`, `renderOverview` |
 | `AI` | BYOK settings modal, `callClaudeAPI`, `aiPrompt`, `aiAnalyze` |
 | `v3: …` | icons, count-up, sensitivity tornado, executive overview + gauge, portfolio, export/import/new, executive report (`buildReport`, `RPT_CSS`), welcome tour |
+| `v4: …` | control-mix optimizer (`optimizeControls`, `renderOpt`, `OPT`; uses `ctlEffects(ids)` + `simulate`), keyboard shortcuts. Design tokens live in the `v4 executive layer` CSS block (ink + champagne gold; `--grad` is gold, so text on it is dark `#1d1608`). Each tab starts with a `.pagehead`. Controls carry `ecc` (Saudi NCA ECC-1:2018 subdomain) via the `ECC` map |
 | `Tabs routing` / `Init` | `TABS` (hash routes: overview, calibrate, triage, fair, treat, plan), splash, tour on first visit |
 
 Data flow: inputs bind via `data-k="path.in.S"` → `onChange` → `recompute(runSim)` → all tabs re-render. `analyze()` classifies the scenario, applies defaults, recomputes, then calls the AI if available, and routes to `#overview`.
@@ -50,12 +51,12 @@ After visual changes, look at the screenshots the test writes to `tests/out/` (d
 ## Git & release
 - Work on a branch and open a PR unless the owner asks to push to `main`; pushing to `main` redeploys the live site.
 - Commit messages in Arabic, short summary line + bullet list.
-- Bump the version badge (`<span class="ver">v3.0</span>`), footer version text and README when shipping a release.
+- Bump the version badge (`<span class="ver">v4.0</span>`), footer version text and README when shipping a release.
 - Refresh `docs/*.png` screenshots when the UI changes noticeably (README and the OG preview use them).
 
 ## Ideas backlog (from the owner's roadmap)
 - Real case study with published breach figures to validate the model
 - PWA / offline install (manifest + service worker; skip SW inside claude.ai)
-- Regional compliance frameworks (e.g. Saudi NCA ECC, Central Bank of Iraq guidance)
+- Regional compliance frameworks: Saudi NCA ECC done in v4.0; Central Bank of Iraq guidance still open (needs verified clause IDs)
 - Shared multi-user portfolio (needs a backend or artifact database)
 - Quarterly snapshots to track posture over time
