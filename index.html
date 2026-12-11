@@ -264,6 +264,7 @@ nav.tabs a .n{width:26px;height:26px;border-radius:8px}
 nav.tabs a .n .ico{width:14px;height:14px}
 nav.tabs a.act{background:linear-gradient(135deg,rgba(59,108,246,.28),rgba(124,92,255,.16));box-shadow:inset 0 0 0 1px rgba(124,140,255,.45),0 6px 22px rgba(59,108,246,.22)}
 nav.tabs a.act .n{background:var(--grad);color:#fff}
+@media(max-width:720px){nav.tabs a{flex:0 0 auto;padding:8px 11px;font-size:12.5px;gap:6px}nav.tabs a .n{width:22px;height:22px}nav.tabs{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 22px,#000 calc(100% - 22px),transparent 100%)}}
 .oi .ico{width:17px;height:17px}
 /* overview */
 .hero{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
@@ -359,7 +360,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 <div class="wrap">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v3.0</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
+  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v3.1</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
   <div class="sp"></div>
   <div class="status"><span class="dot" id="aiDot"></span><span id="aiStat"></span></div>
   <div class="langsw" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="en">English</button></div>
@@ -652,7 +653,7 @@ footer.site .credit b{background:linear-gradient(90deg,#fde7b0,#f5c66b);-webkit-
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v3.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 3.0</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v3.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 3.1</div>
 </footer>
 </div>
 
@@ -965,9 +966,11 @@ function pert(r,[a,m,b]){a=+a;m=+m;b=+b;if(!(b>a))return m||a;m=clamp(m,a,b);con
 function poisson(r,l){if(l<=0)return 0;if(l>30)return Math.max(0,Math.round(l+Math.sqrt(l)*Math.sqrt(-2*Math.log(r()||1e-12))*Math.cos(2*Math.PI*r())));const Lx=Math.exp(-l);let k=0,p=1;do{k++;p*=r();}while(p>Lx);return k-1;}
 function ctlEffects(){
  const sel=CTL.filter(c=>S.ctl.includes(c.id)),t=S.scen.type,m=SIZE[S.org.size].c;
- let tef=1,rs=0,lm=1,sl=1,cost=0;
- sel.forEach(c=>{const f=c.t.includes(t)?1:.35;tef*=1-c.tef*f;rs+=c.rs*f*.5;lm*=1-c.lm*f;sl*=1-c.sl*f;cost+=c.cost*m;});
- return {tef:Math.max(tef,.2),rs:Math.min(rs,18),lm:Math.max(lm,.25),sl:Math.max(sl,.25),cost,n:sel.length};
+ // Each control scales vulnerability multiplicatively (diminishing returns) instead of shifting
+ // resistance strength additively, which produced an unrealistic cliff (residual ≈ 0).
+ let tef=1,vf=1,lm=1,sl=1,cost=0;
+ sel.forEach(c=>{const f=c.t.includes(t)?1:.35;tef*=1-c.tef*f;vf*=1-Math.min(.5,c.rs*.025*f);lm*=1-c.lm*f;sl*=1-c.sl*f;cost+=c.cost*m;});
+ return {tef:Math.max(tef,.2),vf:Math.max(vf,.25),lm:Math.max(lm,.25),sl:Math.max(sl,.25),cost,n:sel.length};
 }
 function simulate(F,Nn,seed,eff){
  const r=rng(seed),out=new Float64Array(Nn);let ev=0,le=0,vuln=0,vt=0,prim=0,sec=0;
@@ -975,8 +978,8 @@ function simulate(F,Nn,seed,eff){
   const tef=pert(r,F.tef)*eff.tef, poa=pert(r,F.poa)/100;
   const n=poisson(r,tef*poa);ev+=n;let Ls=0;
   for(let j=0;j<n&&j<200;j++){
-   const tc=pert(r,F.tcap), rs=Math.min(99,pert(r,F.rs)+eff.rs);vt++;
-   if(tc>rs){le++;vuln++;const p=pert(r,F.pl)*eff.lm;Ls+=p;prim+=p;if(r()<F.slef/100){const s=pert(r,F.sl)*eff.sl;Ls+=s;sec+=s;}}
+   const tc=pert(r,F.tcap), rs=pert(r,F.rs);vt++;
+   if(tc>rs&&(eff.vf>=1||r()<eff.vf)){le++;vuln++;const p=pert(r,F.pl)*eff.lm;Ls+=p;prim+=p;if(r()<F.slef/100){const s=pert(r,F.sl)*eff.sl;Ls+=s;sec+=s;}}
   }
   out[i]=Ls;
  }
@@ -987,7 +990,7 @@ function simulate(F,Nn,seed,eff){
 }
 function runMC(){
  const Nn=+$("#iters").value||10000;
- const none={tef:1,rs:0,lm:1,sl:1,cost:0};
+ const none={tef:1,vf:1,lm:1,sl:1,cost:0,n:0};
  const eff=ctlEffects();
  const t0=performance.now();
  R.inh=simulate(S.fair,Nn,4242,none);
@@ -1002,7 +1005,9 @@ function runMC(){
 function applyScenarioDefaults(type){
  const T=SCTYPES[type],m=SIZE[S.org.size].m,pr={low:.6,medium:1,high:1.6}[S.org.pressure];
  const secM=(S.asset.regulated?1.3:1)*(S.org.critical?1.4:1)*(1+compliance().length*.05);
- const base=clamp(20+S.org.mTech*12,25,85);
+ // People-driven threats (phishing, BYOD) are resisted by people maturity, the rest by technology maturity
+ const mat=(type==="phishing"||type==="byod")?S.org.mPeople:S.org.mTech;
+ const base=clamp(20+mat*12,25,85);
  S.fair={tef:T.tef.map(x=>+(x*pr).toFixed(1)),poa:[...T.poa],tcap:[...T.tcap],rs:[Math.round(base-15),Math.round(base),Math.round(Math.min(95,base+12))],
   pl:T.pl.map(x=>Math.round(x*m/1000)*1000),slef:T.slef,sl:T.sl.map(x=>Math.round(x*m*secM/1000)*1000)};
  S.scen.sev=T.sev;
@@ -1016,7 +1021,8 @@ function applyScenarioDefaults(type){
 function recommend(){
  const ap=S.org.appetite,t=S.scen.type,b=R.bra,inh=R.inh,res=R.res;
  let k,why;
- if(inh.p90<=ap){k="accept";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})؛ تكلفة الضوابط الإضافية غير مبررة.`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)}); extra control spend is not justified.`);}
+ if(inh.p90<=ap&&R.rosi>0&&R.eff.n>0){k="mitigate";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})، لكن الضوابط المختارة تسترد تكلفتها بعائد ${pct(R.rosi)}؛ التخفيف مبرر اقتصادياً.`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)}), but the selected controls pay for themselves with a ${pct(R.rosi)} return, so mitigation is economically justified.`);}
+ else if(inh.p90<=ap){k="accept";why=L(`الخطر الكامن عند المئين 90 (${money(inh.p90)}) ضمن شهية المخاطر (${money(ap)})${R.eff.n?"، والضوابط المختارة لا تسترد تكلفتها؛ يمكن إلغاء اختيارها وتوثيق القبول.":"؛ لا حاجة لإنفاق إضافي على الضوابط."}`,`Inherent risk at P90 (${money(inh.p90)}) is within appetite (${money(ap)})${R.eff.n?" and the selected controls don't pay back; deselect them and document the acceptance.":"; no extra control spend is needed."}`);}
  else if(t==="thirdparty"&&b.k==="C"&&R.rosi<0){k="avoid";why=L("مورد بخطر حرج وضوابط لا تسترد تكلفتها: رفض التعاقد أو اختيار بديل أقل خطراً.","Critical-risk vendor and controls that don't pay back: decline the contract or choose a lower-risk alternative.");}
  else if(R.rosi>0&&res.p90<=ap){k="mitigate";why=L(`الضوابط المختارة تخفض الخطر إلى ما دون الشهية بعائد استثمار ${pct(R.rosi)}.`,`The selected controls bring risk below appetite with a ${pct(R.rosi)} return on investment.`);}
  else if(res.p95>ap){k="transfer";why=L(`حتى بعد التخفيف يبقى ذيل الخسارة (P95 ${money(res.p95)}) فوق الشهية: انقل الجزء المتبقي عبر التأمين وعقود SLA مع استمرار التخفيف.`,`Even after mitigation the loss tail (P95 ${money(res.p95)}) exceeds appetite: transfer the remainder through insurance and SLAs while continuing to mitigate.`);}
@@ -1327,7 +1333,7 @@ function renderT3(){
   <tr><td>${L("الخسارة الثانوية المتوقعة/سنة","Expected secondary loss/yr")}</td><td class="num">${money(i.sec)}</td><td class="num">${money(r.sec)}</td></tr>
   <tr><td>${L("سنوات بلا خسارة","Loss-free years")}</td><td class="num">${pct(i.pZero)}</td><td class="num">${pct(r.pZero)}</td></tr>
   <tr><td>P50 / P90 / P99</td><td class="num">${money(i.p50)} / ${money(i.p90)} / ${money(i.p99)}</td><td class="num">${money(r.p50)} / ${money(r.p90)} / ${money(r.p99)}</td></tr>
-  <tr><td>${L("تعديلات الضوابط","Control adjustments")}</td><td class="num">—</td><td class="num">TEF×${e.tef.toFixed(2)} · RS+${e.rs.toFixed(0)} · LM×${e.lm.toFixed(2)}</td></tr>`;
+  <tr><td>${L("تعديلات الضوابط","Control adjustments")}</td><td class="num">—</td><td class="num">TEF×${e.tef.toFixed(2)} · Vuln×${e.vf.toFixed(2)} · LM×${e.lm.toFixed(2)} · SL×${e.sl.toFixed(2)}</td></tr>`;
 }
 
 /* -------- Tab 4 -------- */
@@ -1859,7 +1865,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(8,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v3.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v3.0 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v3.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v3.1 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptHTML="";
@@ -1907,6 +1913,8 @@ $("#btnHelp").onclick=openTour;$("#btnTour").onclick=openTour;$("#lnkTour").oncl
 const TABS=["overview","calibrate","triage","fair","treat","plan"];
 function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"overview";
  $$("nav.tabs a").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
+ const nav=$("nav.tabs"),a=nav&&nav.querySelector("a.act");
+ if(a&&nav.scrollWidth>nav.clientWidth){const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();nav.scrollBy({left:ar.left+ar.width/2-(nr.left+nr.width/2),behavior:"smooth"});}
  Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});}
 window.addEventListener("hashchange",route);
 
