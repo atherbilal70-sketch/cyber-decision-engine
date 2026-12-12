@@ -1,0 +1,105 @@
+// Saved, imported and portfolio state is untrusted input: it must never crash the app or inject markup.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { loadApp, sleep } from "./lib/app.mjs";
+
+const BAD_SAVES = [
+  { org: { size: "huge" } },
+  { org: {}, fair: { tef: "x" } },
+  { org: {}, ctl: "mfa" },
+  { org: { appetite: "abc" } },
+  { org: {}, fair: { tef: [1, 2, 3] } },
+  { org: {}, asset: null },
+  { org: {}, scen: { type: "zzz", text: "hi" } },
+  { org: { mPeople: 99, sector: "moon" }, bra: [1, 2], fair: { poa: [300, -5, 50], pl: [-1, 2, 3] } },
+  { org: {}, portfolio: [{ name: 5, state: {} }, null, { name: "ok", type: "nope", rec: "x", inh: "1e3", state: { fair: "bad" } }] },
+  { org: {}, raci: [["R", "<b>"]], plan: [{ cur: "\"><b class=\"xp\">x</b>", tgt: 9 }], stake: "no" },
+];
+
+test("the app starts cleanly from broken or old saved data", async () => {
+  for (const saved of BAD_SAVES) {
+    const app = await loadApp({ saved });
+    await sleep(50);
+    assert.deepEqual(app.errors, [], `start with ${JSON.stringify(saved)}`);
+    const s = app.get("({size:S.org.size,type:S.scen.type,ctl:Array.isArray(S.ctl),inh:R.inh.mean,pf:S.portfolio.length})");
+    assert.ok(["small", "medium", "large"].includes(s.size));
+    assert.ok(s.ctl && isFinite(s.inh));
+    // and every tab still renders
+    for (const t of ["overview", "calibrate", "triage", "fair", "treat", "plan"]) { app.window.location.hash = t; await sleep(10); }
+    app.js("renderPlan(false)");
+    assert.equal(app.window.document.querySelector(".xp"), null, "markup from saved data was injected");
+    assert.deepEqual(app.errors, [], `tabs with ${JSON.stringify(saved)}`);
+    app.close();
+  }
+});
+
+test("unreadable saved data is kept as a backup instead of being overwritten", async () => {
+  const app = await loadApp({ saved: "{not json" });
+  assert.equal(app.js("localStorage.getItem('rcde_v2_backup')"), "{not json");
+  assert.deepEqual(app.errors, []);
+  app.close();
+});
+
+test("cleanState keeps valid values, fixes bad ones and bounds numbers", async () => {
+  const app = await loadApp();
+  const c = app.get(`cleanState({org:{size:"large",mTech:7,appetite:-5,name:"Acme"},scen:{type:"cloud",sev:"Z"},asset:{cls:3,records:"1200"},
+    fair:{tef:[9,1,4],poa:[120,50,-3],slef:150},ctl:["mfa","mfa","bogus","edr"],chosen:"x",memo:"transfer",preset:99})`);
+  assert.equal(c.org.size, "large");
+  assert.equal(c.org.name, "Acme");
+  assert.equal(c.org.mTech, 5);
+  assert.equal(c.org.appetite, 0);
+  assert.equal(c.scen.type, "cloud");
+  assert.equal(c.scen.sev, app.js("DEF.scen.sev"));
+  assert.equal(c.asset.cls, "3");
+  assert.equal(c.asset.records, 1200);
+  assert.deepEqual(c.fair.tef, [1, 4, 9]);
+  assert.deepEqual(c.fair.poa, [0, 50, 100]);
+  assert.equal(c.fair.slef, 100);
+  assert.deepEqual(c.ctl, ["mfa", "edr"]);
+  assert.equal(c.chosen, null);
+  assert.equal(c.memo, "transfer");
+  assert.equal(c.preset, -1);
+  app.close();
+});
+
+test("a normal project survives a save → load round trip unchanged", async () => {
+  const app = await loadApp();
+  app.js("loadPreset(2);S.scen.type=PRESETS[2].t;applyScenarioDefaults(S.scen.type);recompute(true);renderPlan(true);$('#btnPfSave').click();S.chosen='transfer';S.raci=raciDefault();S.raci[0][0]='C';S.analyzed=true");
+  const s = app.get("S"), c = app.get("cleanState(JSON.parse(JSON.stringify(S)))");
+  assert.deepEqual(c, s);
+  app.close();
+});
+
+test("importing a project file restores it, and a broken file is refused without harm", async () => {
+  const a = await loadApp();
+  a.js("loadPreset(3);S.scen.type=PRESETS[3].t;applyScenarioDefaults(S.scen.type);S.org.name='Imported Co';recompute(true)");
+  const file = a.js("JSON.stringify({app:'rcde',version:3,state:S})"), before = a.get("S.fair");
+  a.close();
+
+  const b = await loadApp();
+  const imp = async text => { await b.js(`$("#fileIn").onchange({target:{files:[{text:async()=>${JSON.stringify(text)}}],value:""}})`); await sleep(30); };
+  await imp(file);
+  assert.equal(b.js("S.org.name"), "Imported Co");
+  assert.deepEqual(b.get("S.fair"), before);
+  await imp(JSON.stringify({ app: "rcde", state: { org: { size: 1 }, fair: { tef: "x" }, ctl: 7, asset: 3 } }));
+  assert.ok(["small", "medium", "large"].includes(b.js("S.org.size")));
+  await imp("this is not json");
+  assert.deepEqual(b.errors, []);
+  b.close();
+});
+
+test("user text, AI text and portfolio names are always shown as text, never as markup", async () => {
+  const app = await loadApp();
+  const P = '<b class=\\"xp\\">X</b>';
+  app.js(`S.asset.name="${P}";S.scen.text="${P}";S.org.name="${P}";recompute(true);$("#btnPfSave").click();`);
+  app.js(`AI={lang:LANG,scenarioType:"ransomware",summary:"${P}",pestle:{P:"${P}",E:"${P}",S:"${P}",T:"${P}",L:"${P}",En:"${P}"},fair:{rationale:"${P}"},
+    treatment:{mitigate:"${P}",transfer:"${P}",avoid:"${P}",accept:"${P}"},resilience:{dwell:["${P}"],csirt:["${P}"],bcdr:["${P}"]},
+    policy:{level:2,title:"${P}",rationale:"${P}"},awareness:{title:"${P}",body:"${P}"},board:["${P}","${P}"],
+    plan:[{priority:"culture",goals:"${P}",metric:"${P}",m30:"${P}"}]};recompute(false);renderPlan(true);`);
+  for (const t of ["overview", "calibrate", "triage", "fair", "treat", "plan"]) { app.window.location.hash = t; await sleep(10); }
+  app.js(`$("#btnReport").click()`);
+  await sleep(50);
+  assert.equal(app.window.document.querySelectorAll(".xp").length, 0);
+  assert.deepEqual(app.errors, []);
+  app.close();
+});

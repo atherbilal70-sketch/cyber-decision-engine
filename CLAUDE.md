@@ -41,6 +41,15 @@ Live site: GitHub Pages from `main` / root → https://atherbilal70-sketch.githu
 Data flow: inputs bind via `data-k="path.in.S"` → `onChange` → `recompute(runSim)` → all tabs re-render. `analyze()` classifies the scenario, applies defaults, recomputes, then calls the AI if available, and routes to `#overview`.
 
 ## How to test
+Engine, decision, saved-state and UI tests run in Node with jsdom (no browser), and on every push/PR in GitHub Actions:
+```bash
+npm install && npm test          # tests/*.test.mjs — loads index.html and calls the real functions
+```
+Add a test with every change to the maths, the decision rule or the saved state. `tests/lib/app.mjs` loads the page;
+`app.js(code)` runs code in it and `app.get(code)` returns the value as plain JSON.
+Saved/imported state goes through `cleanState()` (in the `State` banner) — add new state fields there too.
+
+Real-browser smoke test (desktop + mobile screenshots):
 ```bash
 pip install playwright && python -m playwright install chromium   # once
 python tests/smoke.py            # loads both languages, runs analyze, portfolio, report, export; fails on any JS error
