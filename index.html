@@ -467,7 +467,7 @@ footer.site .credit{border-color:rgba(214,180,106,.45)}
 <div class="wrap">
 <header class="top">
   <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v4.0</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
+  <div class="ttl"><h1><span data-en="Cybersecurity Decision Engine">محرك القرارات للأمن السيبراني</span><span class="ver">v4.1</span></h1><p data-en="Decision support for business-aligned security · Rational Cybersecurity for Business (Dan Blum) · 80/20 rule">نظام دعم قرار لمواءمة الأمن مع الأعمال · منهجية Rational Cybersecurity for Business (Dan Blum) · قاعدة 80/20</p></div>
   <div class="sp"></div>
   <div class="status"><span class="dot" id="aiDot"></span><span id="aiStat"></span></div>
   <div class="langsw" role="group" aria-label="Language"><button data-lang="ar">العربية</button><button data-lang="en">English</button></div>
@@ -776,7 +776,7 @@ footer.site .credit{border-color:rgba(214,180,106,.45)}
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.0</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v4.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 4.0</div>
 </footer>
 </div>
 
@@ -828,6 +828,22 @@ function applyStatic(){
  document.querySelectorAll(".langsw button").forEach(b=>b.classList.toggle("on",b.dataset.lang===LANG));
  $("#scText").placeholder=L("صف المشكلة أو التهديد: ما الأصل المتأثر؟ ما الذي اكتُشف؟ من المورد؟ ما أثره على العمليات؟","Describe the issue or threat: which asset is affected? what was found? which vendor? what is the operational impact?");
  $("#preset").innerHTML=`<option value="">${L("— اختر سيناريو جاهزاً أو اكتب سيناريوك —","— Pick a ready scenario or write your own —")}</option>`+PRESETS.map((p,i)=>`<option value="${i}">${N(p)}</option>`).join("");
+}
+
+/* Accessibility: give every control and chart a spoken name in the current language, and mark dialogs and the active tab. */
+function applyA11y(){
+ const T3=[L("أدنى","min"),L("الأرجح","most likely"),L("أقصى","max")],txt=el=>(el&&el.textContent||"").replace(/\s+/g," ").trim();
+ $$(".fair3, .mat-row").forEach(row=>{const b=txt(row.querySelector("b")),ins=[...row.querySelectorAll("input")];
+  ins.forEach((el,i)=>el.setAttribute("aria-label",ins.length===3?`${b}: ${T3[i]}`:b));});
+ const sc=$("#scText");if(sc)sc.setAttribute("aria-label",L("وصف السيناريو","Scenario description"));
+ const ths=$$("#planTbl tr:first-child th").map(txt);
+ $$("#planTbl tr").forEach(tr=>{const pr=txt(tr.children[1]);tr.querySelectorAll("input,[contenteditable]").forEach(el=>{const c=el.closest("td");if(!c)return;
+  const col=el.type==="checkbox"?L("ضمن الخطة","In plan"):ths[[...tr.children].indexOf(c)]||"";el.setAttribute("aria-label",`${pr}: ${col}`);});});
+ $$("canvas").forEach(cv=>{const box=cv.closest(".chartbox"),prev=box&&box.previousElementSibling,card=cv.closest(".card,.rpt,section");
+  const lbl=(prev&&!prev.querySelector("canvas")?txt(prev):"")||txt(card&&card.querySelector("h3,h2"));
+  cv.setAttribute("role","img");cv.setAttribute("aria-label",lbl||L("مخطط","Chart"));});
+ $$(".modal").forEach(m=>{m.setAttribute("role","dialog");m.setAttribute("aria-modal","true");});
+ $$("nav.tabs a").forEach(a=>a.classList.contains("act")?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
 }
 
 /* ===================== Utilities ===================== */
@@ -975,6 +991,7 @@ const BRAQ=[
  {q:"هل سبق تحليل سيناريو مماثل ومعالجته بنجاح؟",qE:"Has a similar scenario been analyzed and treated before?",w:-1,good:true}
 ];
 const RMX={C:{C:2,H:7,M:30,L:90},H:{C:7,H:14,M:60,L:120},M:{C:14,H:30,M:90,L:180},L:{C:30,H:60,M:180,L:365}};
+const OPTN={accept:["القبول","Accept"],mitigate:["التخفيف","Mitigate"],transfer:["النقل","Transfer"],avoid:["التجنب","Avoid"]};
 const SEVN={C:["حرج","Critical"],H:["عالٍ","High"],M:["متوسط","Medium"],L:["منخفض","Low"]};
 const sev=k=>P(SEVN[k]);
 
@@ -990,8 +1007,46 @@ const DEF={
 let S=JSON.parse(JSON.stringify(DEF));
 let AI=null; // {lang, ...}
 let R={};
-try{const sv=JSON.parse(localStorage.getItem("rcde_v2")||"null");if(sv&&sv.org)S=Object.assign(S,sv);}catch(e){}
-if(!Array.isArray(S.portfolio))S.portfolio=[];
+/* State validation: saved, imported and portfolio state can be old, partial or hand-edited. Merge it over
+   the defaults field by field and drop wrong types, unknown choices and out-of-range numbers, so that a bad
+   file or an older save can never crash the app (it saves on every change, so a crash would stick). */
+function cleanState(raw,base=DEF){
+ const d=JSON.parse(JSON.stringify(base)),o=raw&&typeof raw==="object"&&!Array.isArray(raw)?raw:{};
+ const num=(v,dv,a=-Infinity,b=Infinity)=>{if(typeof v==="string"&&v.trim()!=="")v=+v;return typeof v==="number"&&isFinite(v)?clamp(v,a,b):dv;};
+ const str=(v,dv)=>typeof v==="string"?v.slice(0,4000):dv;
+ const bool=(v,dv)=>typeof v==="boolean"?v:dv;
+ const one=(v,dv,ok)=>ok.includes(v)?v:dv;
+ const opts=k=>{const el=document.querySelector(`select[data-k="${k}"],[data-seg="${k}"]`);return el?[...el.querySelectorAll("option,button")].map(x=>x.tagName==="OPTION"?x.value:x.dataset.v):null;};
+ const RANGE={"org.mPeople":[1,5],"org.mProcess":[1,5],"org.mTech":[1,5],"org.appetite":[0,1e12],"asset.records":[0,1e12],"asset.recValue":[0,1e9],"asset.revDay":[0,1e12],"scen.sopDays":[0,3650]};
+ ["org","scen","asset"].forEach(sec=>{const src=o[sec]&&typeof o[sec]==="object"?o[sec]:{};
+  Object.keys(d[sec]).forEach(k=>{const dv=d[sec][k],v=src[k],key=sec+"."+k,ok=opts(key);
+   if(typeof dv==="number")d[sec][k]=num(v,dv,...(RANGE[key]||[]));
+   else if(typeof dv==="boolean")d[sec][k]=bool(v,dv);
+   else if(ok)d[sec][k]=one(v==null?v:String(v),dv,ok);
+   else d[sec][k]=str(v,dv);});});
+ d.org.size=one(d.org.size,base.org.size,Object.keys(SIZE));d.org.sector=one(d.org.sector,base.org.sector,Object.keys(SECTOR));
+ d.scen.type=one(o.scen&&o.scen.type,base.scen.type,Object.keys(SCTYPES));d.scen.sev=one(d.scen.sev,base.scen.sev,Object.keys(SEVN));
+ if(Array.isArray(o.bra)&&o.bra.length===d.bra.length)d.bra=o.bra.map(v=>v?1:0);
+ const F=o.fair&&typeof o.fair==="object"?o.fair:{};
+ ["tef","poa","tcap","rs","pl","sl"].forEach(k=>{const a=F[k],pc=k==="poa"||k==="tcap"||k==="rs";
+  if(Array.isArray(a)&&a.length===3&&a.every(x=>num(x,null)!==null))d.fair[k]=a.map(x=>clamp(+x,0,pc?100:1e12)).sort((x,y)=>x-y);});
+ d.fair.slef=num(F.slef,d.fair.slef,0,100);
+ if(Array.isArray(o.ctl))d.ctl=[...new Set(o.ctl.filter(id=>CTL.some(c=>c.id===id)))];
+ if(Array.isArray(o.raci)&&o.raci.every(r=>Array.isArray(r)))d.raci=o.raci.map(r=>r.map(v=>one(v,"",["R","A","C","I",""])));
+ if(Array.isArray(o.plan)&&o.plan.every(r=>r&&typeof r==="object"))d.plan=o.plan.map(r=>({k:str(r.k,""),n:str(r.n,""),in:!!r.in,cur:num(r.cur,1,1,5),tgt:num(r.tgt,1,1,5),goals:str(r.goals,""),metric:str(r.metric,""),owner:str(r.owner,""),m30:str(r.m30,""),m60:str(r.m60,""),m90:str(r.m90,"")}));
+ if(Array.isArray(o.stake)&&o.stake.every(r=>Array.isArray(r)))d.stake=o.stake.map(r=>r.map(c=>str(c,"")));
+ d.planLang=one(o.planLang,null,["ar","en"]);d.stakeLang=one(o.stakeLang,null,["ar","en"]);
+ d.planEdited=bool(o.planEdited,false)&&!!d.plan;d.stakeEdited=bool(o.stakeEdited,false)&&!!d.stake;
+ d.memo=one(o.memo,base.memo,Object.keys(OPTN));d.chosen=one(o.chosen,null,Object.keys(OPTN));
+ d.preset=Number.isInteger(o.preset)&&o.preset>=-1&&o.preset<PRESETS.length?o.preset:-1;
+ if(o.analyzed===true)d.analyzed=true;
+ if(Array.isArray(o.portfolio))d.portfolio=o.portfolio.filter(x=>x&&typeof x==="object"&&x.state&&typeof x.state==="object").slice(-20).map(x=>({
+  id:num(x.id,0),name:str(x.name,"—"),type:one(x.type,"general",Object.keys(SCTYPES)),date:str(x.date,"").slice(0,10),
+  inh:num(x.inh,0,0),inh90:num(x.inh90,0,0),res:num(x.res,0,0),res90:num(x.res90,0,0),cost:num(x.cost,0,0),rosi:num(x.rosi,0),rec:one(x.rec,"accept",Object.keys(OPTN)),state:x.state}));
+ return d;
+}
+{let raw=null;try{raw=localStorage.getItem("rcde_v2");const sv=JSON.parse(raw||"null");if(sv&&sv.org)S=cleanState(sv);}
+ catch(e){try{if(raw)localStorage.setItem("rcde_v2_backup",raw);}catch(_){}} } // keep an unreadable save instead of overwriting it
 function save(){try{localStorage.setItem("rcde_v2",JSON.stringify(S));}catch(e){}}
 const AIx=()=>AI&&AI.lang===LANG?AI:null; // AI text only shown in its language
 
@@ -1155,7 +1210,6 @@ function recommend(){
  else {k="mitigate";why=L("التخفيف هو الخيار الأمثل؛ راجع مزيج الضوابط لتحسين ROSI.","Mitigation is the best option; review the control mix to improve ROSI.");}
  return {k,why};
 }
-const OPTN={accept:["القبول","Accept"],mitigate:["التخفيف","Mitigate"],transfer:["النقل","Transfer"],avoid:["التجنب","Avoid"]};
 
 /* ===================== Text generators ===================== */
 function localPestle(){
@@ -1345,7 +1399,7 @@ function recompute(runSim=true){
  if(!S.chosen)S.chosen=R.rec.k;
  renderAll();save();
 }
-function renderAll(){renderT1();renderT2();renderT3();renderSens();renderT4();renderT5();renderOverview();if(typeof renderOpt==="function"){if(OPT&&(OPT.fair!==JSON.stringify(S.fair)||OPT.lang!==LANG))OPT=null;renderOpt();}}
+function renderAll(){renderT1();renderT2();renderT3();renderSens();renderT4();renderT5();renderOverview();if(typeof renderOpt==="function"){if(OPT&&(OPT.fair!==JSON.stringify(S.fair)||OPT.lang!==LANG))OPT=null;renderOpt();}applyA11y();}
 let charts={};
 function mkChart(id,cfg){if(typeof Chart==="undefined")return;if(charts[id]){charts[id].destroy();}charts[id]=new Chart(document.getElementById(id),cfg);}
 if(typeof Chart!=="undefined"){Chart.defaults.color="#9aa3b8";Chart.defaults.font.family='"IBM Plex Sans Arabic",system-ui';Chart.defaults.borderColor="rgba(255,255,255,.07)";}
@@ -1525,12 +1579,13 @@ function renderPlan(force){
  if(!S.stake||(S.stakeLang!==LANG&&!S.stakeEdited)){S.stake=defaultStake();S.stakeLang=LANG;S.stakeEdited=false;}
  const hd=[L("الأولوية","Priority"),L("الحالي (1-5)","Current (1-5)"),L("المستهدف","Target"),L("أهداف التحسين (1-3)","Improvement goals (1-3)"),L("مقاييس الأداء","Metrics"),L("المالك","Owner"),L("يوم 30","Day 30"),L("يوم 60","Day 60"),L("يوم 90","Day 90")];
  $("#planTbl").innerHTML=`<tr><th>✓</th>${hd.map(h=>`<th>${h}</th>`).join("")}</tr>`+
-  S.plan.map((r,i)=>`<tr><td><input type="checkbox" data-pi="${i}" data-f="in" ${r.in?"checked":""} style="accent-color:var(--ac)"></td><td style="font-weight:600;min-width:150px">${esc(r.n)}</td><td><input type="number" min="1" max="5" step="0.5" value="${r.cur}" data-pi="${i}" data-f="cur"></td><td><input type="number" min="1" max="5" step="0.5" value="${r.tgt}" data-pi="${i}" data-f="tgt"></td>${["goals","metric","owner","m30","m60","m90"].map(f=>`<td contenteditable data-pi="${i}" data-f="${f}">${esc(r[f])}</td>`).join("")}</tr>`).join("");
+  S.plan.map((r,i)=>`<tr><td><input type="checkbox" data-pi="${i}" data-f="in" ${r.in?"checked":""} style="accent-color:var(--ac)"></td><td style="font-weight:600;min-width:150px">${esc(r.n)}</td><td><input type="number" min="1" max="5" step="0.5" value="${esc(r.cur)}" data-pi="${i}" data-f="cur"></td><td><input type="number" min="1" max="5" step="0.5" value="${esc(r.tgt)}" data-pi="${i}" data-f="tgt"></td>${["goals","metric","owner","m30","m60","m90"].map(f=>`<td contenteditable data-pi="${i}" data-f="${f}">${esc(r[f])}</td>`).join("")}</tr>`).join("");
  $$("#planTbl [data-pi]").forEach(el=>{const i=+el.dataset.pi,f=el.dataset.f;
   el.addEventListener(el.isContentEditable?"input":"change",()=>{S.plan[i][f]=el.type==="checkbox"?el.checked:el.type==="number"?parseFloat(el.value):el.innerText.trim();if(el.isContentEditable)S.planEdited=true;save();});});
  const sh=[L("صاحب المصلحة","Stakeholder"),L("الاهتمام / الدور","Interest / role"),L("قناة وتكرار التواصل","Channel & frequency"),L("المسؤول عن التواصل","Communication owner")];
  $("#stakeTbl").innerHTML=`<tr>${sh.map(h=>`<th>${h}</th>`).join("")}</tr>`+S.stake.map((r,i)=>`<tr>${r.map((c,j)=>`<td contenteditable data-si="${i}" data-sj="${j}">${esc(c)}</td>`).join("")}</tr>`).join("");
  $$("#stakeTbl [data-si]").forEach(el=>el.addEventListener("input",()=>{S.stake[+el.dataset.si][+el.dataset.sj]=el.innerText.trim();S.stakeEdited=true;save();}));
+ applyA11y();
 }
 $("#btnPlanReset").onclick=()=>{S.planEdited=false;S.stakeEdited=false;S.stake=null;renderPlan(true);save();toast(L("أُعيد توليد خطة 90 يوماً","90-day plan regenerated"));};
 
@@ -1603,7 +1658,7 @@ function setStatus(k){
 function openSettings(){
  $("#kIn").value=API_KEY;$("#kModel").value=API_MODEL;$("#kRemember").checked=!!stGet("localStorage",KEYS.k);$("#kStat").textContent="";
  $("#envNote").textContent=SAMPLE?L("أنت تفتح الصفحة داخل claude.ai: التحليل الذكي يعمل عبر حسابك هناك مباشرة ولا يحتاج مفتاحاً.","You're viewing this page inside claude.ai: AI analysis runs through your account there and needs no key."):L("أنت تفتح الصفحة على موقع خارجي: أضف مفتاح Claude API لتفعيل التحليل الذكي. بدونه يعمل المحرك المحلي فقط.","You're viewing this page on an external site: add a Claude API key to enable AI analysis. Without it, only the local engine runs.");
- $("#setM").classList.add("on");
+ $("#setM").classList.add("on");setTimeout(()=>$("#kIn").focus(),0);
 }
 $("#btnSettings").onclick=openSettings;
 $("#kClose").onclick=()=>$("#setM").classList.remove("on");
@@ -1882,7 +1937,7 @@ function renderPortfolio(){
  mkChart("cPf",{type:"bar",data:{labels:pf.map(x=>x.name.length>22?x.name.slice(0,21)+"…":x.name),datasets:[{label:L("كامن","Inherent"),data:pf.map(x=>x.inh),backgroundColor:"rgba(240,82,82,.8)",borderRadius:5},{label:L("متبقٍ","Residual"),data:pf.map(x=>x.res),backgroundColor:"rgba(34,197,94,.85)",borderRadius:5}]},
   options:{indexAxis:"y",maintainAspectRatio:false,scales:{x:{reverse:RTL(),ticks:{callback:v=>money(v)}},y:{position:RTL()?"right":"left"}},plugins:{legend:{position:"bottom"},tooltip:{callbacks:{label:c=>c.dataset.label+": "+money(c.parsed.x)}}}}});
  $$("[data-pfd]").forEach(b=>b.onclick=()=>{S.portfolio.splice(+b.dataset.pfd,1);save();renderPortfolio();toast(L("حُذف من المحفظة","Removed from portfolio"));});
- $$("[data-pfo]").forEach(b=>b.onclick=()=>{const x=S.portfolio[+b.dataset.pfo];if(!x||!x.state)return;Object.assign(S,JSON.parse(JSON.stringify(x.state)));S.preset=-1;S.chosen=null;S.plan=null;S.analyzed=true;AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);toast(L("فُتح السيناريو: ","Opened scenario: ")+x.name);});
+ $$("[data-pfo]").forEach(b=>b.onclick=()=>{const x=S.portfolio[+b.dataset.pfo];if(!x||!x.state)return;{const c=cleanState({...S,...x.state});["scen","asset","bra","fair","ctl"].forEach(k=>S[k]=c[k]);}S.preset=-1;S.chosen=null;S.plan=null;S.analyzed=true;AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);toast(L("فُتح السيناريو: ","Opened scenario: ")+x.name);});
 }
 $("#btnPfSave").onclick=()=>{
  const sn=snapshot(),i=S.portfolio.findIndex(x=>x.name===sn.name&&x.type===sn.type);
@@ -1902,7 +1957,7 @@ $("#fileIn").onchange=async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
  try{const j=JSON.parse(await f.text());const st=j&&j.app==="rcde"?j.state:null;
   if(!st||!st.org||!st.fair)throw 0;
-  S=Object.assign(JSON.parse(JSON.stringify(DEF)),st);if(!Array.isArray(S.portfolio))S.portfolio=[];
+  S=cleanState(st);
   AI=null;document.body.classList.remove("has-ai");bindAll();recompute(true);location.hash="overview";toast(L("تم استيراد المشروع","Project imported"));
  }catch(err){toast(L("الملف غير صالح — اختر ملف مشروع مُصدَّر من هذا التطبيق","Invalid file — choose a project exported from this app"));}
 };
@@ -1991,7 +2046,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(8,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.0 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v4.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v4.1 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptHTML="";
@@ -2027,7 +2082,7 @@ function renderTour(){
  $("#tourSkip").textContent=L("تخطي","Skip");$("#tourPrev").textContent=L("السابق","Back");$("#tourPrev").style.visibility=_tour?"visible":"hidden";
  $("#tourNext").textContent=_tour===sl.length-1?L("ابدأ الآن","Get started"):L("التالي","Next");
 }
-function openTour(){_tour=0;renderTour();$("#tourM").classList.add("on");}
+function openTour(){_tour=0;renderTour();$("#tourM").classList.add("on");setTimeout(()=>{const b=$("#tourNext");b&&b.focus();},0);}
 function closeTour(){$("#tourM").classList.remove("on");try{localStorage.setItem("rcde_tour","1");}catch(e){}}
 $("#tourNext").onclick=()=>{if(_tour<tourSlides().length-1){_tour++;renderTour();}else{closeTour();location.hash="overview";}};
 $("#tourPrev").onclick=()=>{if(_tour>0){_tour--;renderTour();}};
@@ -2092,7 +2147,7 @@ function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"over
  $$("nav.tabs a").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
  const nav=$("nav.tabs"),a=nav&&nav.querySelector("a.act");
  if(a&&nav.scrollWidth>nav.clientWidth){const nr=nav.getBoundingClientRect(),ar=a.getBoundingClientRect();nav.scrollBy({left:ar.left+ar.width/2-(nr.left+nr.width/2),behavior:"smooth"});}
- Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});}
+ Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});applyA11y();}
 window.addEventListener("hashchange",route);
 
 /* ===================== Init ===================== */
