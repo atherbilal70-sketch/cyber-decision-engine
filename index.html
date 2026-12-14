@@ -493,6 +493,7 @@ section.tab.act{animation:enter3d .5s cubic-bezier(.2,.8,.2,1)}
 .hist-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:10px}
 @media(max-width:640px){.hist-k{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .hist-k div{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.qt td,.qt th{white-space:nowrap}
 .hist-k span{font-size:11px;color:var(--mu)}.hist-k b{display:block;font-size:16px;direction:ltr}
 [dir=rtl] .hist-k b{text-align:right}
 .dropzone{position:fixed;inset:0;z-index:200;display:none;place-items:center;background:rgba(5,8,16,.78);backdrop-filter:blur(6px);pointer-events:none}
@@ -738,7 +739,7 @@ input.sminp:focus,select.sminp:focus{border-color:var(--ac)}
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v6.1</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v6.2</span></span></div>
   </div>
   <button class="ws-btn" id="btnWs" type="button" title="Organizations"><span data-i="building"></span><span class="lb"><small data-en="Organization">المؤسسة</small><b id="wsName"></b></span><i id="wsCount"></i><span class="lb" data-i="swapv"></span></button>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
@@ -1114,7 +1115,7 @@ input.sminp:focus,select.sminp:focus{border-color:var(--ac)}
 
 <footer class="site">
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.1</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.2">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.2</div>
 </footer>
 </div>
 </div>
@@ -2355,6 +2356,23 @@ function recordHistory(manual){
  if(!manual&&last&&last.d===e.d&&last.name===e.name&&last.type===e.type)h[h.length-1]=e;else h.push(e);
  if(h.length>80)h.splice(0,h.length-80);
 }
+// v6.2: quarterly review — one row per calendar quarter: the posture at the quarter's last snapshot,
+// the latest residual loss of each scenario seen in that quarter (summed), and the change from the previous quarter.
+function histQuarters(h=S.history){
+ const qs=new Map();
+ for(const e of h){if(!e||typeof e.d!=="string"||!/^\d{4}-\d{2}/.test(e.d))continue;
+  const y=+e.d.slice(0,4),q=Math.floor((+e.d.slice(5,7)-1)/3)+1,k=`${y}-Q${q}`;
+  if(!qs.has(k))qs.set(k,{k,y,q,n:0,sum:0,last:null,sc:new Map()});
+  const o=qs.get(k);o.n++;o.sum+=+e.score||0;o.last=e;o.sc.set((e.name||"")+"|"+(e.type||""),+e.res||0);}
+ const out=[...qs.values()].sort((a,b)=>a.y-b.y||a.q-b.q).map(o=>({k:o.k,n:o.n,score:o.last.score,avg:Math.round(o.sum/o.n),res:[...o.sc.values()].reduce((a,b)=>a+b,0),scen:o.sc.size,to:o.last.d}));
+ out.forEach((o,i)=>{const p=out[i-1];o.dScore=p?o.score-p.score:null;o.dRes=p?o.res-p.res:null;});
+ return out;
+}
+function quarterTableHTML(Q,forReport){
+ const ar=(v,good)=>v==null?"—":`<span style="color:${v===0?(forReport?"#64748b":"var(--mu)"):good?(forReport?"#15803d":"#86efac"):(forReport?"#b91c1c":"#fca5a5")}">${v>0?"▲":v<0?"▼":"■"} ${v>0?"+":""}${typeof v==="number"&&Math.abs(v)>=1000?money(v):v}</span>`;
+ return `<table class="${forReport?"":"qt"}"><tr><th>${L("الربع","Quarter")}</th><th>${L("مؤشر الوضع (آخر لقطة)","Posture (last snapshot)")}</th><th>${L("التغيّر","Change")}</th><th>${L("الخسارة المتبقية / سنة","Residual loss / yr")}</th><th>${L("التغيّر","Change")}</th><th>${L("لقطات · سيناريوهات","Snapshots · scenarios")}</th></tr>
+ ${Q.map(o=>`<tr><td><b>${esc(o.k)}</b></td><td class="num">${o.score}</td><td class="num">${ar(o.dScore,o.dScore>0)}</td><td class="num">${money(o.res)}</td><td class="num">${ar(o.dRes,o.dRes<0)}</td><td class="num">${o.n} · ${o.scen}</td></tr>`).join("")}</table>`;
+}
 let _histArm=false,_histT;
 function renderHistory(){
  const h=S.history,box=$("#ovHist");if(!box)return;
@@ -2364,7 +2382,8 @@ function renderHistory(){
  const arrow=(v,good)=>`<span style="color:${v===0?"var(--mu)":good?"#86efac":"#fca5a5"}">${v>0?"▲":v<0?"▼":"■"}</span>`;
  box.innerHTML=`<div class="hist-k"><div><span>${L("عدد اللقطات","Snapshots")}</span><b>${h.length}</b></div><div><span>${L("من","From")} → ${L("إلى","to")}</span><b style="font-size:13px">${esc(a.d)} → ${esc(z.d)}</b></div>
   <div><span>${L("تغيّر مؤشر الوضع","Posture score change")}</span><b>${arrow(ds,ds>0)} ${ds>0?"+":""}${ds}</b></div><div><span>${L("تغيّر الخسارة المتبقية","Residual loss change")}</span><b>${arrow(dr,dr<0)} ${dr>0?"+":""}${money(dr)}</b></div></div>
-  <div class="chartbox sm"><canvas id="cHist2"></canvas></div>`;
+  <div class="chartbox sm"><canvas id="cHist2"></canvas></div>
+  ${(()=>{const Q=histQuarters(h);return `<div class="small muted" style="margin:10px 0 6px">${ICO("cal")} ${L("المراجعة الربع سنوية","Quarterly review")}${Q.length<2?L(" — تظهر المقارنة بين الأرباع بعد تسجيل لقطات في ربعين مختلفين."," — the quarter-on-quarter comparison appears once snapshots exist in two different quarters."):""}</div><div class="tw">${quarterTableHTML(Q)}</div>`;})()}`;
  mkChart("cHist2",{data:{labels:h.map(x=>x.d.slice(5)),datasets:[
   {type:"line",label:L("مؤشر الوضع الأمني","Posture score"),data:h.map(x=>x.score),borderColor:"#22d3ee",backgroundColor:"rgba(34,211,238,.15)",fill:true,tension:.3,yAxisID:"y",pointRadius:3},
   {type:"bar",label:L("الخسارة المتبقية / سنة","Residual loss / yr"),data:h.map(x=>x.res),backgroundColor:"rgba(124,92,255,.45)",borderRadius:5,yAxisID:"y2"}]},
@@ -2494,7 +2513,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span>${L("محرك القرارات للأمن السيبراني v6.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.1 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span>${L("محرك القرارات للأمن السيبراني v6.2 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.2 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
@@ -2505,6 +2524,7 @@ function reportExtra(sec){
  if(S.vuln.items.length){const A=vulnAgg();out+=sec(n++,L("ثغرات الشركة من تقارير الفحص","Company vulnerabilities from scan reports"))+`<div class="kpis"><div><span>${L("الأجهزة","Hosts")}</span><b>${A.hosts.size}</b></div><div><span>${L("حرجة / عالية","Critical / high")}</span><b style="color:#b91c1c">${A.cnt.C} / ${A.cnt.H}</b></div><div><span>${L("لها استغلال علني","Publicly exploitable")}</span><b style="color:#b45309">${A.expl}</b></div><div><span>${S.vuln.intel?L("تُستغل فعلياً (KEV)","Exploited in the wild (KEV)"):L("ثغرات فريدة","Unique vulnerabilities")}</span><b>${S.vuln.intel?A.kev:A.list.length}</b></div></div>
   <table><tr><th>#</th><th>${L("الثغرة","Vulnerability")}</th><th>${L("الشدة","Severity")}</th><th>${L("الأجهزة","Hosts")}</th><th>${L("المعالجة خلال","Fix within")}</th></tr>${A.list.slice(0,10).map((g,i)=>`<tr><td>${i+1}</td><td>${esc(g.name)}${g.exploit?` <span class="tagx">${L("استغلال علني","exploit")}</span>`:""}</td><td>${sev(g.sev)}</td><td class="num">${g.hosts}</td><td class="num">${g.days} ${L("يوم","d")}</td></tr>`).join("")}</table>`;}
  if(S.tasks.length){const st=tasksStats(),late=S.tasks.filter(isLate).slice(0,10);out+=sec(n++,L("متابعة تنفيذ خطة العمل","Action plan execution"))+`<div class="kpis"><div><span>${L("نسبة الإنجاز","Completion")}</span><b style="color:#15803d">${st.pct}%</b></div><div><span>${L("مفتوحة / قيد التنفيذ","To do / in progress")}</span><b>${st.todo} / ${st.doing}</b></div><div><span>${L("منجزة","Done")}</span><b>${st.done}</b></div><div><span>${L("متأخرة","Overdue")}</span><b style="color:#b91c1c">${st.late}</b></div></div>`+(late.length?`<table><tr><th>${L("مهمة متأخرة","Overdue task")}</th><th>${L("المسؤول","Owner")}</th><th>${L("الموعد","Due")}</th></tr>${late.map(t=>`<tr><td>${esc(tTitle(t))}</td><td>${t.owner>=0?P(ROLES[t.owner]):"—"}</td><td class="num">${esc(t.due)}</td></tr>`).join("")}</table>`:`<p style="color:#15803d">${L("لا توجد مهام متأخرة.","No overdue tasks.")}</p>`);}
+ {const Q=histQuarters();if(Q.length>=2)out+=sec(n++,L("المراجعة الربع سنوية للوضع الأمني","Quarterly security posture review"))+quarterTableHTML(Q,true);}
  _rptNo=n;return out;
 }
 let _rptHTML="",_rptName="";

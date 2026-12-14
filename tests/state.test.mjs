@@ -135,3 +135,21 @@ test("user text, AI text and portfolio names are always shown as text, never as 
   assert.deepEqual(app.errors, []);
   app.close();
 });
+
+test("quarterly review groups snapshots by calendar quarter with quarter-on-quarter change", async () => {
+  const app = await loadApp();
+  const Q = app.get(`histQuarters([
+    {d:"2026-01-10",name:"A",type:"ransomware",score:50,res:900000},
+    {d:"2026-02-20",name:"A",type:"ransomware",score:58,res:700000},
+    {d:"2026-03-05",name:"B",type:"cloud",score:60,res:300000},
+    {d:"2026-04-02",name:"A",type:"ransomware",score:71,res:400000},
+    {d:"bad"},null])`);
+  assert.deepEqual(Q.map(q => q.k), ["2026-Q1", "2026-Q2"]);
+  assert.equal(Q[0].score, 60, "posture of the quarter's last snapshot");
+  assert.equal(Q[0].res, 700000 + 300000, "latest residual of each scenario, summed");
+  assert.equal(Q[0].n, 3); assert.equal(Q[0].dScore, null);
+  assert.equal(Q[1].dScore, 11); assert.equal(Q[1].dRes, 400000 - 1000000);
+  assert.ok(app.get(`quarterTableHTML(histQuarters([{d:"2026-01-10",name:"A",type:"x",score:5,res:1}]))`).includes("2026-Q1"));
+  assert.deepEqual(app.errors, []);
+  app.close();
+});

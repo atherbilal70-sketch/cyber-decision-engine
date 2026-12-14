@@ -1,6 +1,6 @@
 /* Service worker — Cybersecurity Decision Engine (offline app shell).
    Registered from index.html only on https/localhost and never inside claude.ai. */
-const VERSION = "rcde-v6.1.0";
+const VERSION = "rcde-v6.2.0";
 const SHELL = [
   "./",
   "./index.html",
