@@ -116,6 +116,7 @@ ipcMain.handle("report:pdf", async (_e, { html, name }) => {
 ipcMain.handle("backup:open", () => { fs.mkdirSync(BK(), { recursive: true }); return shell.openPath(BK()); });
 ipcMain.handle("scan:domain", (_e, domain, opts) => scan(domain, { active: !!(opts && opts.active) }).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("intel:enrich", (_e, cves) => intel.enrich(Array.isArray(cves) ? cves.map(String) : []).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
+ipcMain.handle("intel:feed", (_e, days) => intel.feed(days).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("asm:subdomains", (_e, d) => intel.subdomains(String(d || "")).catch((e) => ({ ok: false, error: String(e && e.message || e) })));
 ipcMain.handle("asm:takeover", async (_e, names) => { const list = (Array.isArray(names) ? names : []).slice(0, 150); const out = []; for (const n of list) { try { const r = await websec.takeover(String(n)); if (r) out.push(r); } catch {} } return { ok: true, vulnerable: out }; });
 ipcMain.handle("app:notify", (_e, { title, body }) => notify(String(title).slice(0, 120), String(body).slice(0, 300)));

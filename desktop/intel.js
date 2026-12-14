@@ -85,4 +85,13 @@ async function subdomains(domain) {
   return { ok: true, domain: d, total: out.length, list: out.sort((a, b) => (b.live - a.live) || a.name.localeCompare(b.name)) };
 }
 
-module.exports = { setDir, enrich, nvd, subdomains, kev };
+// ---- v6.1 SOAR: recent CISA KEV entries as a threat-intel feed (only the public catalogue is downloaded) ----
+async function feed(days) {
+  const k = await kev(), d = Math.max(1, Math.min(365, +days || 30));
+  const cut = new Date(Date.now() - d * 864e5).toISOString().slice(0, 10);
+  const items = [...k.map.values()].filter((v) => String(v.dateAdded || "") >= cut).slice(0, 400);
+  const e = await epss(items.map((v) => v.cveID)).catch(() => ({}));
+  return { ok: true, at: k.at, items, epss: e };
+}
+
+module.exports = { setDir, enrich, nvd, subdomains, kev, feed };
