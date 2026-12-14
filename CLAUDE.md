@@ -55,7 +55,7 @@ npm install && npm test          # tests/*.test.mjs — loads index.html and cal
 Add a test with every change to the maths, the decision rule or the saved state. `tests/lib/app.mjs` loads the page;
 `app.js(code)` runs code in it and `app.get(code)` returns the value as plain JSON.
 Saved, imported, workspace and portfolio state goes through `cleanState()` (in the `State` banner) — add new state fields there too.
-v6.0 still has the pre-v3.1 control model (controls add up to +18 resistance points); two decision tests are marked `todo` for that.
+Control model (v3.1, ported in v6.2): `ctlEffects()` returns `{tef, vf, lm, sl, cost, n}`; each control multiplies vulnerability by `1-min(.5, rs*.025*f)` (floor .25) — never go back to adding resistance points (it made residual collapse to ~0).
 
 Real-browser smoke test (desktop + mobile screenshots):
 ```bash

@@ -1,6 +1,6 @@
-// Unit tests for the Monte Carlo / Open FAIR engine in index.html (v6.0 engine).
-// In v6.0 a control adds to resistance strength (eff.rs, up to +18 points) instead of scaling
-// vulnerability (the v4.0 "vf" factor), so the control tests below follow that model.
+// Unit tests for the Monte Carlo / Open FAIR engine in index.html.
+// Control model (v3.1, ported in v6.2): each control multiplies vulnerability (eff.vf) with diminishing
+// returns; it no longer adds resistance points (which made the residual collapse to ~0).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { loadApp, draw, mean } from "./lib/app.mjs";
@@ -9,7 +9,7 @@ let app;
 before(async () => { app = await loadApp(); });
 after(() => app.close());
 
-const NONE = "{tef:1,rs:0,lm:1,sl:1,cost:0,n:0}";
+const NONE = "{tef:1,vf:1,lm:1,sl:1,cost:0,n:0}";
 const near = (x, want, tol, msg) => assert.ok(Math.abs(x - want) <= tol, `${msg}: got ${x}, want ${want} ± ${tol}`);
 
 test("the page loads without script errors", () => {
@@ -61,15 +61,14 @@ test("simulate matches the expected annual loss of a fixed scenario", () => {
 test("control effects scale the loss the way the model says", () => {
   const N = 40000, F = FIXED({ slef: 50 });
   const base = app.js(`simulate(${F},${N},3,${NONE}).mean`);
-  near(app.js(`simulate(${F},${N},3,{tef:.5,rs:0,lm:1,sl:1}).mean`), base / 2, base * 0.04, "TEF ×0.5");
-  near(app.js(`simulate(${F},${N},3,{tef:1,rs:0,lm:.5,sl:1}).mean`), 2 * (500 + 2000), base * 0.04, "primary loss ×0.5");
-  near(app.js(`simulate(${F},${N},3,{tef:1,rs:0,lm:1,sl:.5}).mean`), 2 * (1000 + 1000), base * 0.04, "secondary loss ×0.5");
-  // Resistance bonus: attacker capability 50 vs resistance 40. +5 keeps resistance below 50 (no change), +18 lifts it above (no loss).
-  const G = FIXED({ slef: 50, tcap: [50, 50, 50], rs: [40, 40, 40] });
-  const g0 = app.js(`simulate(${G},${N},3,${NONE}).mean`);
-  near(g0, 2 * (1000 + 2000), g0 * 0.04, "capability above resistance");
-  assert.equal(app.js(`simulate(${G},${N},3,{tef:1,rs:5,lm:1,sl:1}).mean`), g0, "a bonus that leaves resistance below capability changes nothing");
-  assert.equal(app.js(`simulate(${G},${N},3,{tef:1,rs:18,lm:1,sl:1}).mean`), 0, "a bonus that lifts resistance above capability removes the loss");
+  near(app.js(`simulate(${F},${N},3,{tef:.5,vf:1,lm:1,sl:1}).mean`), base / 2, base * 0.04, "TEF ×0.5");
+  near(app.js(`simulate(${F},${N},3,{tef:1,vf:1,lm:.5,sl:1}).mean`), 2 * (500 + 2000), base * 0.04, "primary loss ×0.5");
+  near(app.js(`simulate(${F},${N},3,{tef:1,vf:1,lm:1,sl:.5}).mean`), 2 * (1000 + 1000), base * 0.04, "secondary loss ×0.5");
+  // Vulnerability factor: only that share of successful contacts becomes a loss event, smoothly (no cliff).
+  near(app.js(`simulate(${F},${N},3,{tef:1,vf:.5,lm:1,sl:1}).mean`), base / 2, base * 0.04, "vulnerability ×0.5");
+  near(app.js(`simulate(${F},${N},3,{tef:1,vf:.25,lm:1,sl:1}).mean`), base / 4, base * 0.05, "vulnerability ×0.25 (floor)");
+  // An effect object without vf (older saved data) behaves as vf = 1.
+  assert.equal(app.js(`simulate(${F},${N},3,{tef:1,lm:1,sl:1}).mean`), base, "missing vf means no vulnerability effect");
 });
 
 test("no loss when the attacker can never beat the resistance, or no threat events occur", () => {
@@ -92,14 +91,14 @@ test("simulate is reproducible and its statistics are consistent", () => {
 });
 
 test("ctlEffects: no controls means no effect and no cost", () => {
-  assert.deepEqual(app.get("ctlEffects([])"), { tef: 1, rs: 0, lm: 1, sl: 1, cost: 0, n: 0 });
-  assert.deepEqual(app.get("ctlEffects(['no-such-control'])"), { tef: 1, rs: 0, lm: 1, sl: 1, cost: 0, n: 0 });
+  assert.deepEqual(app.get("ctlEffects([])"), { tef: 1, vf: 1, lm: 1, sl: 1, cost: 0, n: 0 });
+  assert.deepEqual(app.get("ctlEffects(['no-such-control'])"), { tef: 1, vf: 1, lm: 1, sl: 1, cost: 0, n: 0 });
 });
 
 test("ctlEffects: every factor stays within its floor even with all controls", () => {
   for (const t of app.get("Object.keys(SCTYPES)")) {
     const e = app.get(`(()=>{S.scen.type=${JSON.stringify(t)};return ctlEffects(CTL.map(c=>c.id));})()`);
-    assert.ok(e.tef >= 0.2 && e.tef <= 1 && e.rs >= 0 && e.rs <= 18 && e.lm >= 0.25 && e.lm <= 1 && e.sl >= 0.25 && e.sl <= 1, `${t}: ${JSON.stringify(e)}`);
+    assert.ok(e.tef >= 0.2 && e.tef <= 1 && e.vf >= 0.25 && e.vf <= 1 && e.lm >= 0.25 && e.lm <= 1 && e.sl >= 0.25 && e.sl <= 1, `${t}: ${JSON.stringify(e)}`);
     assert.equal(e.n, app.js("CTL.length"));
   }
   app.js("S.scen.type='ransomware'");
@@ -113,8 +112,7 @@ test("ctlEffects: adding a control never weakens protection or lowers cost", () 
     for (const id of ids) {
       sel.push(id);
       const e = app.get(`ctlEffects(${JSON.stringify(sel)})`);
-      for (const k of ["tef", "lm", "sl"]) assert.ok(e[k] <= prev[k] + 1e-12, `${t}: adding ${id} raised ${k}`);
-      assert.ok(e.rs >= prev.rs - 1e-12, `${t}: adding ${id} lowered the resistance bonus`);
+      for (const k of ["tef", "vf", "lm", "sl"]) assert.ok(e[k] <= prev[k] + 1e-12, `${t}: adding ${id} raised ${k}`);
       assert.ok(e.cost >= prev.cost);
       prev = e;
     }
@@ -127,8 +125,9 @@ test("ctlEffects: a control works fully on its own scenario types and partly (35
   const other = app.get(`Object.keys(SCTYPES).find(t=>!${JSON.stringify(c.t)}.includes(t))`);
   const on = app.get(`(()=>{S.scen.type=${JSON.stringify(c.t[0])};return ctlEffects([${JSON.stringify(c.id)}]);})()`);
   const off = app.get(`(()=>{S.scen.type=${JSON.stringify(other)};return ctlEffects([${JSON.stringify(c.id)}]);})()`);
-  assert.ok(on.rs > off.rs, `${c.id} should add more resistance on its own type`);
-  near(off.rs, on.rs * 0.35, 1e-9, "off-type effect is 35%");
+  assert.ok(on.vf < off.vf, `${c.id} should cut vulnerability more on its own type`);
+  near(1 - off.vf, Math.min(0.5, c.rs * 0.025 * 0.35), 1e-9, "off-type effect is 35%");
+  near(1 - on.vf, Math.min(0.5, c.rs * 0.025), 1e-9, "on-type effect");
   app.js("S.scen.type='ransomware'");
 });
 

@@ -16,13 +16,16 @@ function decide({ inh90, res90, res95 = res90, rosi, n = 5, type = "ransomware",
     return recommend();})()`);
 }
 
-test("inherent risk within appetite → accept, whatever the controls", () => {
-  for (const c of [{ rosi: 0.4 }, { rosi: -0.3 }, { rosi: 0, n: 0 }]) {
+test("inherent risk within appetite → accept, unless the chosen controls pay for themselves", () => {
+  for (const c of [{ rosi: -0.3 }, { rosi: 0 }, { rosi: 0, n: 0 }, { rosi: 0.4, n: 0 }]) {
     const r = decide({ inh90: 1e6, res90: 2e5, ...c });
     assert.equal(r.k, "accept", JSON.stringify(c));
     assert.match(r.why, /ضمن شهية المخاطر/);
   }
-  assert.equal(decide({ inh90: 2e6, res90: 2e5, rosi: 1 }).k, "accept", "exactly at appetite");
+  // within appetite but the selected controls have a positive return: mitigation is economically justified
+  const m = decide({ inh90: 1e6, res90: 2e5, rosi: 0.4 });
+  assert.equal(m.k, "mitigate"); assert.match(m.why, /ضمن شهية المخاطر/);
+  assert.equal(decide({ inh90: 2e6, res90: 2e5, rosi: -0.1 }).k, "accept", "exactly at appetite");
 });
 
 test("critical third-party risk with controls that don't pay back → avoid", () => {
@@ -51,7 +54,7 @@ test("decision invariants hold across thousands of random cases", () => {
     const c = { inh90, res90, res95, rosi, n, type, bra, ap }, k = decide(c).k, ctx = JSON.stringify(c);
     assert.ok(["accept", "mitigate", "transfer", "avoid"].includes(k), ctx);
     if (k === "accept") assert.ok(inh90 <= ap, `accept with inherent above appetite: ${ctx}`);
-    if (inh90 <= ap) assert.equal(k, "accept", `inherent within appetite must be accept: ${ctx}`);
+    if (inh90 <= ap) assert.equal(k, rosi > 0 && n > 0 ? "mitigate" : "accept", `inherent within appetite: accept, or mitigate when controls pay back: ${ctx}`);
     if (inh90 > ap && k !== "avoid" && rosi > 0 && res90 <= ap) assert.equal(k, "mitigate", `controls pay back and bring risk under appetite: ${ctx}`);
     if (k === "avoid") assert.ok(type === "thirdparty" && bra === "C" && rosi < 0, `avoid outside its rule: ${ctx}`);
     if (k === "transfer") assert.ok(res95 > ap, `transfer while the tail is within appetite: ${ctx}`);
@@ -76,9 +79,8 @@ test("every preset scenario analyzes cleanly with a sensible result", () => {
 });
 
 // Known gap in v6.0: the GitHub copy fixed this in v3.1 (controls scale vulnerability instead of adding up to +18
-// resistance points). v6.0 still has the old engine, so these are marked todo: they run and report, but do not fail.
-const TODO_V31 = "v6.0 still has the pre-v3.1 control model; the v3.1 engine fix has not been ported";
-test("no preset's residual collapses to almost nothing (v3.1 regression)", { todo: TODO_V31 }, () => {
+// resistance points). v6.2 ported the fix: each control scales vulnerability multiplicatively (ctlEffects().vf).
+test("no preset's residual collapses to almost nothing (v3.1 regression)", () => {
   const n = app.js("PRESETS.length"), bad = [];
   for (let i = 0; i < n; i++) {
     const r = app.get(`(()=>{S.org.appetite=SIZE[S.org.size].app;loadPreset(${i});S.scen.type=PRESETS[${i}].t;applyScenarioDefaults(S.scen.type);S.chosen=null;recompute(true);
@@ -88,7 +90,7 @@ test("no preset's residual collapses to almost nothing (v3.1 regression)", { tod
   assert.deepEqual(bad, []);
 });
 
-test("the BEC / accounts-payable preset keeps a realistic residual (v3.1 fix)", { todo: TODO_V31 }, () => {
+test("the BEC / accounts-payable preset keeps a realistic residual (v3.1 fix)", () => {
   const i = app.js("PRESETS.findIndex(p=>p.t==='phishing')");
   const r = app.get(`(()=>{S.org.size='medium';S.org.appetite=SIZE.medium.app;S.org.mPeople=2.5;S.org.mProcess=2.5;S.org.mTech=3;S.org.pressure='high';
     loadPreset(${i});S.scen.type='phishing';applyScenarioDefaults('phishing');recompute(true);return {inh:R.inh.mean,res:R.res.mean};})()`);
