@@ -40,4 +40,5 @@ fs.writeFileSync(path.join(APP, "index.html"), html);
 fs.cpSync(path.join(ROOT, "icons"), path.join(APP, "icons"), { recursive: true });
 fs.mkdirSync(path.join(__dirname, "build"), { recursive: true });
 fs.copyFileSync(path.join(ROOT, "icons", "icon-512.png"), path.join(__dirname, "build", "icon.png"));
+fs.copyFileSync(path.join(ROOT, "icons", "icon.ico"), path.join(__dirname, "build", "icon.ico")); // Windows exe + installer icon
 console.log("desktop/app ready");
