@@ -2440,7 +2440,7 @@ function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"over
  renderChrome(t);
  if(_lastTab&&_lastTab!==t)window.scrollTo({top:0,behavior:REDUCED?"auto":"smooth"});_lastTab=t;
  Object.values(charts).forEach(c=>{try{c.resize();}catch(e){}});
- if(t==="overview")requestAnimationFrame(()=>{drawMap3d();drawGlobe();});
+ if(t==="overview"){try{renderCC();}catch(e){}requestAnimationFrame(()=>{drawMap3d();drawGlobe();});} // v6.1: refresh dashboard tiles (vulns/tasks/scans change in other tabs)
  if(t==="scan")renderScan();
  if(t==="vulns")renderVulns();
  if(t==="tasks")renderTasks();
