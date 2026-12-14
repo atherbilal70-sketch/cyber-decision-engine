@@ -99,3 +99,16 @@ test("the BEC / accounts-payable preset keeps a realistic residual (v3.1 fix)", 
 });
 
 // v4.0 GitHub test for optimizeControls() is not ported: v6.0 has no control optimizer.
+
+test("control-mix optimizer: stays within budget, pays for itself, and Apply selects it", async () => {
+  app.js(`window.__opt=null;S.org.size="medium";loadPreset(0);S.scen.type="ransomware";applyScenarioDefaults("ransomware");recompute(true);
+    optimizeControls(400000).then(()=>{window.__opt={cost:OPT.cost,net:OPT.net,ids:OPT.ids,base:OPT.base,res:OPT.res}})`);
+  let o = null;
+  for (let i = 0; i < 1200 && !(o = app.get("window.__opt")); i++) await new Promise(res => setTimeout(res, 50));
+  assert.ok(o, "optimizer finished");
+  assert.ok(o.cost <= 400000, `cost ${o.cost} within budget`);
+  assert.ok(o.ids.length === 0 || (o.net > 0 && o.res < o.base), "a chosen mix must pay for itself");
+  app.js(`$("#btnOptApply").click()`);
+  assert.deepEqual(app.get("S.ctl.slice().sort()"), o.ids.slice().sort(), "apply sets the selected controls");
+  assert.deepEqual(app.errors, []);
+});
