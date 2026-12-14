@@ -1,0 +1,19 @@
+<?xml version="1.0" ?>
+<!-- Fictional sample for tests: structure of a Nessus v2 export -->
+<NessusClientData_v2>
+<Report name="Test scan">
+<ReportHost name="10.0.0.5">
+<HostProperties><tag name="host-ip">10.0.0.5</tag></HostProperties>
+<ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server" pluginFamily="Windows">
+<cvss3_base_score>8.1</cvss3_base_score><cve>CVE-2017-0144</cve><cve>CVE-2017-0145</cve><exploit_available>true</exploit_available>
+<solution>Apply the patches listed in Microsoft Security Bulletin MS17-010.</solution><risk_factor>Critical</risk_factor></ReportItem>
+<ReportItem port="0" svc_name="general" protocol="tcp" severity="0" pluginID="19506" pluginName="Nessus Scan Information" pluginFamily="Settings"></ReportItem>
+<ReportItem port="3389" svc_name="msrdp" protocol="tcp" severity="2" pluginID="58453" pluginName="Terminal Services Doesn't Use Network Level Authentication (NLA) Only" pluginFamily="Misc.">
+<cvss_base_score>5.1</cvss_base_score><solution>Enable Network Level Authentication.</solution></ReportItem>
+</ReportHost>
+<ReportHost name="10.0.0.9">
+<ReportItem port="445" svc_name="cifs" protocol="tcp" severity="4" pluginID="97833" pluginName="MS17-010: Security Update for Microsoft Windows SMB Server" pluginFamily="Windows">
+<cvss3_base_score>8.1</cvss3_base_score><cve>CVE-2017-0144</cve><exploit_available>true</exploit_available><solution>Apply MS17-010.</solution></ReportItem>
+</ReportHost>
+</Report>
+</NessusClientData_v2>

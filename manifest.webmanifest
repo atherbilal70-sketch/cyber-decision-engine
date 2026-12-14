@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "محرك القرارات للأمن السيبراني · Cybersecurity Decision Engine",
+  "short_name": "محرك القرارات",
+  "description": "حوّل أي مشكلة أمنية إلى أرقام مالية وقرار وخطة عمل — Open FAIR · Monte Carlo · NIST CSF · RACI",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./#overview",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0f1c",
+  "theme_color": "#0a0f1c",
+  "categories": ["business", "productivity", "education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ],
+  "shortcuts": [
+    { "name": "تحليل سيناريو", "short_name": "تحليل", "url": "./#triage", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "لوحة القيادة", "short_name": "اللوحة", "url": "./#overview", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "حاسبة Open FAIR", "short_name": "FAIR", "url": "./#fair", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

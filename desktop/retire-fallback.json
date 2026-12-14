@@ -1,0 +1,25 @@
+{
+  "jquery": { "vulnerabilities": [
+    { "below": "1.6.3", "severity": "medium", "identifiers": { "CVE": ["CVE-2011-4969"], "summary": "XSS with location.hash" }, "cwe": ["CWE-79"] },
+    { "below": "1.9.0", "atOrAbove": "1.4.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2012-6708"], "summary": "Selector interpreted as HTML (XSS)" }, "cwe": ["CWE-79"] },
+    { "below": "3.0.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2015-9251"], "summary": "Cross-site scripting via cross-domain ajax requests" }, "cwe": ["CWE-79"] },
+    { "below": "3.4.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2019-11358"], "summary": "Prototype pollution in jQuery.extend" }, "cwe": ["CWE-1321"] },
+    { "below": "3.5.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2020-11022", "CVE-2020-11023"], "summary": "XSS via HTML containing untrusted markup" }, "cwe": ["CWE-79"] }
+  ] },
+  "bootstrap": { "vulnerabilities": [
+    { "below": "3.4.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2018-14041", "CVE-2018-14042"], "summary": "XSS in data-target / data-container" }, "cwe": ["CWE-79"] },
+    { "below": "4.3.1", "atOrAbove": "4.0.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2019-8331"], "summary": "XSS in tooltip/popover data-template" }, "cwe": ["CWE-79"] }
+  ] },
+  "angularjs": { "vulnerabilities": [
+    { "below": "1.8.0", "severity": "medium", "identifiers": { "CVE": ["CVE-2020-7676"], "summary": "XSS via unsanitized SVG/attributes" }, "cwe": ["CWE-79"] },
+    { "below": "1.6.3", "severity": "high", "identifiers": { "CVE": ["CVE-2024-8372"], "summary": "Multiple sandbox bypass / XSS issues" }, "cwe": ["CWE-79"] }
+  ] },
+  "lodash": { "vulnerabilities": [
+    { "below": "4.17.12", "severity": "high", "identifiers": { "CVE": ["CVE-2019-10744"], "summary": "Prototype pollution in defaultsDeep" }, "cwe": ["CWE-1321"] },
+    { "below": "4.17.21", "severity": "high", "identifiers": { "CVE": ["CVE-2021-23337"], "summary": "Command injection via template" }, "cwe": ["CWE-94"] }
+  ] },
+  "moment.js": { "vulnerabilities": [
+    { "below": "2.29.2", "severity": "high", "identifiers": { "CVE": ["CVE-2022-24785"], "summary": "Path traversal in locale loading" }, "cwe": ["CWE-22"] },
+    { "below": "2.29.4", "severity": "high", "identifiers": { "CVE": ["CVE-2022-31129"], "summary": "ReDoS in string parsing" }, "cwe": ["CWE-1333"] }
+  ] }
+}
