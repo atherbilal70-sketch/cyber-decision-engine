@@ -128,10 +128,13 @@ th{color:var(--mu);font-weight:600;font-size:12px;background:var(--bg2)}
 .pc .k{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:700;margin-bottom:6px;font-size:14px}
 .pc b{display:block;margin-bottom:4px}
 .pc p{margin:0;color:#c5cde0}
-.fair3{display:grid;grid-template-columns:1.2fr repeat(3,1fr);gap:6px;align-items:center;margin-bottom:6px}
+.fair3{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin-bottom:6px}
 .fair3 .h{font-size:11px;color:var(--mu2);text-align:center}
 .fair3 b{font-size:12.5px;font-weight:600}
-.fair3 input{padding:6px 7px;font-size:12.5px;direction:ltr;text-align:center}
+.fair3 input{padding:6px 3px;font-size:12.5px;direction:ltr;text-align:center;font-variant-numeric:tabular-nums;min-width:0}
+/* v6.1: number inputs show the full value (no spinner arrows eating the space) */
+input[type=number]{-moz-appearance:textfield;appearance:textfield}
+input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .ledger{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line2);border-radius:12px;overflow:hidden}
 @media(max-width:640px){.ledger{grid-template-columns:1fr}}
 .ledger .hd{padding:10px 14px;font-weight:700;font-size:13.5px;display:flex;justify-content:space-between}
@@ -704,7 +707,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <aside class="side" id="side">
   <div class="brand">
     <div class="logo logo3d"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10V6z"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg></div>
-    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v6.0</span></span></div>
+    <div class="bt"><b data-en="Decision Engine">محرك القرارات</b><span><span data-en="Cybersecurity">للأمن السيبراني</span><span class="ver">v6.1</span></span></div>
   </div>
   <button class="ws-btn" id="btnWs" type="button" title="Organizations"><span data-i="building"></span><span class="lb"><small data-en="Organization">المؤسسة</small><b id="wsName"></b></span><i id="wsCount"></i><span class="lb" data-i="swapv"></span></button>
   <button class="sbtn" id="btnPalette" type="button"><span data-i="search"></span><span class="lb" data-en="Search or run a command…">ابحث أو نفّذ أمراً…</span><kbd>Ctrl K</kbd></button>
@@ -1070,7 +1073,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 <footer class="site">
   <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
-  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.0">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.0</div>
+  <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.1</div>
 </footer>
 </div>
 </div>
@@ -2373,7 +2376,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v6.0 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.0 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v6.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.1 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
