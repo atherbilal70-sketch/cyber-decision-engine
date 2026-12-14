@@ -697,6 +697,15 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
  .toast{bottom:calc(var(--bnh) + 24px + var(--sab))}
 }
 @media (hover:none){.card:hover{box-shadow:var(--depth)}}
+/* v6.2: case studies */
+.cs-hd{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.cs-scale{position:relative;padding:4px 0 18px;margin-top:6px}
+.cs-lane{position:relative;height:22px;margin:4px 0 4px 58px;background:var(--bg2);border:1px solid var(--line);border-radius:7px}
+.cs-lane em{position:absolute;right:calc(100% + 8px);top:3px;font-size:11px;color:var(--mu);font-style:normal;white-space:nowrap}
+.cs-bar{position:absolute;top:5px;height:10px;border-radius:5px}.cs-bar.d{background:rgba(148,163,184,.55)}.cs-bar.s{background:linear-gradient(90deg,#3b6cf6,#7c5cff)}
+.cs-tick{position:absolute;top:2px;width:2px;height:16px;border-radius:1px}.cs-tick.d{background:#94a3b8}.cs-tick.s{background:#a9c1ff}
+.cs-act{position:absolute;top:1px;height:18px;border-radius:4px;background:rgba(245,165,36,.35);border:2px solid #f5a524;box-sizing:border-box;min-width:6px}
+.cs-axis{position:relative;height:14px;margin-inline-start:58px;font-size:10px;color:var(--mu2)}.cs-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 /* v6.1: Agentic SOAR */
 input.sminp,select.sminp{width:auto;flex:1 1 110px;min-width:0;max-width:none;background:var(--bg2);border:1px solid var(--line2);color:var(--tx);border-radius:9px;padding:7px 9px;font:inherit;font-size:13px;outline:none}
 input.sminp.w{flex:0 1 110px;max-width:130px}input.sminp.grow{flex:1 1 240px}
@@ -749,6 +758,7 @@ input.sminp:focus,select.sminp:focus{border-color:var(--ac)}
     <a href="#scan" data-t="scan"><span class="n" data-i="radar"></span><span class="lb" data-en="Automated scan">الفحص التلقائي</span></a>
     <a href="#vulns" data-t="vulns"><span class="n" data-i="bars"></span><span class="lb" data-en="Company vulnerabilities">ثغرات الشركة</span></a>
     <a href="#soar" data-t="soar"><span class="n" data-i="bot"></span><span class="lb" data-en="Agentic SOAR">مركز الاستجابة الذكي</span></a>
+    <a href="#cases" data-t="cases"><span class="n" data-i="book"></span><span class="lb" data-en="Real case studies">دراسات حالة حقيقية</span></a>
     <a href="#" data-go="report"><span class="n" data-i="printer"></span><span class="lb" data-en="Executive report">التقرير التنفيذي</span></a>
     <a href="#" data-go="settings"><span class="n" data-i="spark"></span><span class="lb" data-en="AI settings">إعدادات الذكاء الاصطناعي</span></a>
     <a href="#" data-go="tour"><span class="n" data-i="help"></span><span class="lb" data-en="Guide">دليل الاستخدام</span></a>
@@ -1072,6 +1082,11 @@ input.sminp:focus,select.sminp:focus{border-color:var(--ac)}
 <!-- ============ TAB: COMPANY VULNERABILITIES ============ -->
 <section class="tab" id="t-vulns">
   <div id="vulnApp"></div>
+</section>
+
+<!-- ============ TAB: CASE STUDIES ============ -->
+<section class="tab" id="t-cases">
+  <div id="caseApp"></div>
 </section>
 
 <!-- ============ TAB: AGENTIC SOAR ============ -->
@@ -2536,7 +2551,7 @@ $("#tourM").addEventListener("click",e=>{if(e.target.id==="tourM")closeTour();})
 $("#btnHelp").onclick=openTour;$("#btnTour").onclick=openTour;$("#lnkTour").onclick=e=>{e.preventDefault();openTour();};
 
 /* ===================== Tabs routing ===================== */
-const TABS=["overview","calibrate","triage","fair","treat","plan","scan","vulns","tasks","services","billing","soar"];
+const TABS=["overview","calibrate","triage","fair","treat","plan","scan","vulns","tasks","services","billing","soar","cases"];
 let _lastTab=null;
 function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"overview";
  $$("a[data-t]").forEach(a=>a.classList.toggle("act",a.dataset.t===t));$$("section.tab").forEach(s=>s.classList.toggle("act",s.id==="t-"+t));
@@ -2550,6 +2565,7 @@ function route(){const h=location.hash.slice(1);const t=TABS.includes(h)?h:"over
  if(t==="services")renderServices();
  if(t==="billing")renderBilling();
  if(t==="soar")renderSoar();
+ if(t==="cases")renderCases();
  globeState();}
 window.addEventListener("hashchange",route);
 
@@ -2580,7 +2596,8 @@ const TABMETA={
  tasks:{i:"kanban",n:["خطة العمل ومتابعة التنفيذ","Action plan & tracking"],c:["الأدوات","Tools"]},
  services:{i:"handshake",n:["خدمات للشركات: عرض وتفويض","Services for companies: proposal & authorization"],c:["الأدوات","Tools"]},
  billing:{i:"coins",n:["العملاء والفوترة والاشتراكات","Clients, billing & subscriptions"],c:["الأدوات","Tools"]},
- soar:{i:"bot",n:["مركز الاستجابة الذكي SOAR","Agentic SOAR: intelligence to response"],c:["الأدوات","Tools"]}
+ soar:{i:"bot",n:["مركز الاستجابة الذكي SOAR","Agentic SOAR: intelligence to response"],c:["الأدوات","Tools"]},
+ cases:{i:"book",n:["دراسات حالة: التحقق من النموذج بحوادث حقيقية","Case studies: validating the model on real breaches"],c:["الأدوات","Tools"]}
 };
 function renderChrome(t){
  const m=TABMETA[t];if(!m)return;
@@ -4597,6 +4614,117 @@ function renderSoar(){
  const cl=$("#soClr");if(cl)cl.onclick=()=>{if(!_soarClr){_soarClr=true;renderSoar();clearTimeout(_soarClrT);_soarClrT=setTimeout(()=>{_soarClr=false;renderSoar();},3500);return;}_soarClr=false;const k=o.kill;S.soar=cleanSoar({kill:k});ensureSoar();slog("user",["مسح بيانات SOAR","Cleared SOAR data"]);save();renderSoar();};
  $("#soAsk").onsubmit=e=>{e.preventDefault();soarCopilot($("#soQ").value);};
  on("soDay",()=>showDoc(soarSummaryHTML(1),L("ملخص-يومي","daily-summary")+"-"+todayStr()));on("soWeek",()=>showDoc(soarSummaryHTML(7),L("ملخص-أسبوعي","weekly-summary")+"-"+todayStr()));
+}
+
+/* ===================== v6.2: Case studies (back-testing against published breaches) ===================== */
+/* Each case uses only figures the company or a regulator published (sources listed). The back-test asks:
+   where does the published loss of ONE incident fall in the model's single-event loss-magnitude range?
+   (a) "default": the scenario type's built-in ranges for a large organization (SIZE.large);
+   (b) "scaled": the same ranges scaled linearly by the company's annual revenue, taking SIZE.large as a
+       ~US$1B-revenue organization (CASE_REF). Both are stated assumptions, shown to the user. */
+const CASE_REF=1e9;
+const CASES=[
+ {id:"maersk",type:"ransomware",year:2017,rev:30.9e9,revY:2017,lo:200e6,hi:300e6,
+  n:"A.P. Møller-Maersk — NotPetya",nE:"A.P. Møller-Maersk — NotPetya",
+  sec:["الشحن والخدمات اللوجستية","Shipping & logistics"],
+  what:["برمجية تخريبية (NotPetya) دخلت عبر تحديث مخترَق لبرنامج ضرائب أوكراني (M.E.Doc) وانتشرت داخل الشبكة العالمية، فتوقفت أنظمة الحجز والموانئ لأيام.","A destructive wiper (NotPetya) arrived through a hijacked update of Ukrainian tax software (M.E.Doc) and spread across the global network, halting booking and terminal systems for days."],
+  loss:["قدّرت الشركة الأثر المالي بين 200 و300 مليون دولار، معظمه إيرادات مفقودة مؤقتاً.","The company estimated the financial impact at US$200–300 million, mostly temporarily lost revenue."],
+  src:[["Maersk interim report Q2 2017","https://investor.maersk.com/static-files/0ed2b2c8-518c-48ce-b009-c7b06308ad71"],["Computer Weekly, Aug 2017","https://www.computerweekly.com/news/450424559/NotPetya-attack-cost-up-to-300m-says-Maersk"]]},
+ {id:"hydro",type:"ransomware",year:2019,rev:19.6e9,revY:2018,lo:60e6,hi:71e6,
+  n:"Norsk Hydro — LockerGoga",nE:"Norsk Hydro — LockerGoga",
+  sec:["الألمنيوم والطاقة","Aluminium & energy"],
+  what:["برمجية فدية LockerGoga شفّرت أنظمة الشركة في 40 دولة؛ تحولت بعض المصانع للتشغيل اليدوي، ورفضت الشركة دفع الفدية وأعلنت عن الحادثة بشفافية.","LockerGoga ransomware encrypted systems across 40 countries; some plants switched to manual operation. The company refused to pay and disclosed the incident openly."],
+  loss:["بلغت التكلفة المعلنة حتى الربع الثالث من 2019 بين 60 و71 مليون دولار، واستلمت تعويض تأمين أولياً بنحو 3.6 مليون.","Reported costs through Q3 2019 were US$60–71 million, with an initial insurance payout of about US$3.6 million."],
+  src:[["Microsoft customer story","https://news.microsoft.com/source/features/digital-transformation/hackers-hit-norsk-hydro-ransomware-company-responded-transparency/"],["Insurance Journal, Apr 2019","https://www.insurancejournal.com/news/international/2019/04/30/525093.htm"]]},
+ {id:"ubiquiti",type:"phishing",year:2015,rev:596e6,revY:2015,lo:38.6e6,hi:46.7e6,
+  n:"Ubiquiti Networks — احتيال بريد الأعمال",nE:"Ubiquiti Networks — business email compromise",
+  sec:["معدات الشبكات","Networking equipment"],
+  what:["انتحال موظفين وطلبات مزيفة استهدفت القسم المالي لفرع الشركة في هونغ كونغ، فحُوّلت أموال إلى حسابات خارجية. لم يُخترق أي نظام تقني.","Employee impersonation and fraudulent requests targeted the finance team of the Hong Kong subsidiary, and funds were wired to overseas accounts. No system was breached."],
+  loss:["حُوّل 46.7 مليون دولار؛ استُرد 8.1 مليون فوراً، فبقي صافي الخسارة نحو 38.6 مليون عند الإفصاح.","US$46.7 million was transferred; US$8.1 million was recovered quickly, leaving about US$38.6 million at disclosure."],
+  src:[["SEC Form 8-K, Aug 2015","https://www.sec.gov/Archives/edgar/data/1511737/000157104915006288/t1501817_8k.htm"],["KrebsOnSecurity, Aug 2015","https://krebsonsecurity.com/2015/08/tech-firm-ubiquiti-suffers-46m-cyberheist/"]]},
+ {id:"target",type:"thirdparty",year:2013,rev:72.6e9,revY:2013,lo:202e6,hi:292e6,
+  n:"Target — بيانات مورد التكييف",nE:"Target — HVAC vendor credentials",
+  sec:["التجزئة","Retail"],
+  what:["دخل المهاجمون بحساب مسروق لمورد تكييف وتبريد، ثم زرعوا برمجية على أجهزة نقاط البيع وسرقوا بيانات نحو 40 مليون بطاقة.","Attackers entered with stolen credentials of an HVAC vendor, then planted malware on point-of-sale terminals and stole about 40 million card records."],
+  loss:["بلغت النفقات المرتبطة نحو 292 مليون دولار، غطى التأمين منها نحو 90 مليوناً (صافي ≈ 202 مليون).","Related expenses reached about US$292 million, of which insurance covered about US$90 million (net ≈ US$202 million)."],
+  src:[["Target press release, Aug 2014","https://corporate.target.com/press/release/2014/08/target-provides-preliminary-update-on-second-quarter-expenses-related-to-the-data-breach-and-debt-re"],["Dark Reading, Nov 2019","https://www.darkreading.com/attacks-breaches/target-seeks-$74m-in-data-breach-reimbursement-from-insurance-company/d/d-id/1336443"]]},
+ {id:"capone",type:"cloud",year:2019,rev:28.6e9,revY:2019,lo:270e6,hi:270e6,
+  n:"Capital One — خلل تهيئة سحابية",nE:"Capital One — cloud misconfiguration",
+  sec:["المصارف","Banking"],
+  what:["استغلت مهاجمة خطأ تهيئة في جدار حماية تطبيقات الويب على منصة سحابية للوصول إلى بيانات طلبات بطاقات لنحو 106 ملايين شخص.","An attacker exploited a misconfigured web application firewall in the public cloud to reach card-application data of about 106 million people."],
+  loss:["غرامة 80 مليون دولار من OCC وتسوية جماعية بـ190 مليوناً: 270 مليوناً على الأقل (دون تكاليف الاستجابة الداخلية).","An US$80 million OCC penalty and a US$190 million class settlement: at least US$270 million (internal response costs not included)."],
+  src:[["OCC news release 2020-101","https://www.occ.treas.gov/news-issuances/news-releases/2020/nr-occ-2020-101.html"],["CBS News, Aug 2020","https://www.cbsnews.com/news/capital-one-hack-credit-card-applications-settlement"]]}
+];
+// Single-event loss magnitude: primary loss always, secondary loss with probability slef (same PERT ranges the engine uses).
+function caseMagnitudes(type,k,Nn=20000,seed=777){
+ const T=SCTYPES[type],r=rng(seed),out=new Float64Array(Nn),m=SIZE.large.m*k;
+ for(let i=0;i<Nn;i++){let x=pert(r,T.pl.map(v=>v*m));if(r()<T.slef/100)x+=pert(r,T.sl.map(v=>v*m));out[i]=x;}
+ return out.sort();
+}
+function caseBacktest(c){
+ const actual=Math.sqrt(c.lo*c.hi),run=k=>{const s=caseMagnitudes(c.type,k),n=s.length,q=p=>s[Math.min(n-1,Math.floor(p*n))];
+  let lo=0,hi=n;while(lo<hi){const mid=(lo+hi)>>1;if(s[mid]<actual)lo=mid+1;else hi=mid;}
+  return {k,p10:q(.1),p50:q(.5),p90:q(.9),p99:q(.99),max:s[n-1],pct:lo/n};};
+ return {actual,def:run(1),scl:run(c.rev/CASE_REF)};
+}
+function caseVerdict(pct){
+ if(pct<.05)return {k:"low",c:"a",t:["أقل من النطاق: النموذج يبالغ","Below range: model over-estimates"]};
+ if(pct<=.95)return {k:"in",c:"g",t:["ضمن النطاق المتوقع","Within the expected range"]};
+ if(pct<=.99)return {k:"tail",c:"a",t:["في الذيل (P95–P99)","In the tail (P95–P99)"]};
+ return {k:"out",c:"r",t:["أعلى من P99: النموذج يبخس","Beyond P99: model under-estimates"]};
+}
+function caseSummary(){
+ const rows=CASES.map(c=>({c,b:caseBacktest(c)}));
+ const ok=x=>x>=.05&&x<=.99;
+ return {rows,def:rows.filter(x=>ok(x.b.def.pct)).length,scl:rows.filter(x=>ok(x.b.scl.pct)).length,n:rows.length};
+}
+let _caseSum=null;
+function renderCases(){
+ const box=$("#caseApp");if(!box)return;
+ const S_=_caseSum||(_caseSum=caseSummary()),LO=Math.log10(1e4),HI=Math.log10(3e9),X=v=>Math.max(0,Math.min(100,(Math.log10(Math.max(v,1e4))-LO)/(HI-LO)*100));
+ const ticks=[1e5,1e6,1e7,1e8,1e9].map(v=>`<span style="left:${X(v)}%">${money(v)}</span>`).join("");
+ const bar=(r,cls)=>`<div class="cs-bar ${cls}" style="left:${X(r.p10)}%;width:${Math.max(.6,X(r.p90)-X(r.p10))}%"></div><div class="cs-tick ${cls}" style="left:${X(r.p99)}%" title="P99 ${money(r.p99)}"></div>`;
+ const row=({c,b})=>{const vd=caseVerdict(b.def.pct),vs=caseVerdict(b.scl.pct);
+  return `<div class="card cs-card"><div class="cs-hd"><div><h3 style="margin:0"><span class="ic">${ICO("book")}</span>${esc(N(c,"n"))}</h3>
+   <div class="small muted">${c.year} · ${P(c.sec)} · ${N(SCTYPES[c.type],"n")} · ${L("الإيراد السنوي ≈ ","Annual revenue ≈ ")}${money(c.rev)} (${c.revY})</div></div>
+   <button class="btn sm" data-case="${c.id}">${ICO("zap")}${L("حمّلها في المحرك","Load into the engine")}</button></div>
+   <p style="margin:8px 0 4px">${P(c.what)}</p><p class="small" style="margin:0 0 8px"><b>${L("الخسارة المنشورة: ","Published loss: ")}</b>${P(c.loss)}</p>
+   <div class="cs-scale" dir="ltr">
+    <div class="cs-lane"><em>${L("افتراضي","Default")}</em>${bar(b.def,"d")}<div class="cs-act" style="left:${X(c.lo)}%;width:${Math.max(.8,X(c.hi)-X(c.lo))}%" title="${money(c.lo)}–${money(c.hi)}"></div></div>
+    <div class="cs-lane"><em>${L("مُعايَر","Scaled")}</em>${bar(b.scl,"s")}<div class="cs-act" style="left:${X(c.lo)}%;width:${Math.max(.8,X(c.hi)-X(c.lo))}%"></div></div>
+    <div class="cs-axis">${ticks}</div>
+   </div>
+   <div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">
+    <span class="tag ${vd.c}">${L("الافتراضي","Default")}: ${P(vd.t)} · ${L("المئين","percentile")} ${Math.round(b.def.pct*100)}</span>
+    <span class="tag ${vs.c}">${L("المُعايَر بالإيراد","Revenue-scaled")} (×${(b.scl.k).toFixed(b.scl.k<10?1:0)}): ${P(vs.t)} · ${L("المئين","percentile")} ${Math.round(b.scl.pct*100)}</span>
+   </div>
+   <div class="small muted" style="margin-top:6px">${L("المصادر: ","Sources: ")}${c.src.map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</div>
+  </div>`;};
+ box.innerHTML=`<div class="grid g3">
+  <div class="card s2"><h3><span class="ic">${ICO("book")}</span>${L("التحقق من النموذج بحوادث حقيقية","Validating the model against real breaches")}</h3>
+   <p style="margin:0 0 8px">${L("نقارن الخسارة المنشورة لكل حادثة بنطاق «خسارة الحادثة الواحدة» الذي يولّده المحرك لنفس نوع السيناريو (20,000 محاكاة PERT، الخسارة الأولية + الثانوية باحتمالها).","For each incident we compare the published loss with the engine's single-event loss range for the same scenario type (20,000 PERT draws, primary loss plus secondary loss at its probability).")}</p>
+   <ul class="small" style="margin:0;padding-inline-start:18px">
+    <li>${L("<b>الافتراضي:</b> نطاقات المحرك الجاهزة لمؤسسة «كبيرة».","<b>Default:</b> the engine's built-in ranges for a \"large\" organization.")}</li>
+    <li>${L(`<b>المُعايَر:</b> نفس النطاقات مضروبة بإيراد الشركة ÷ ${money(CASE_REF)} (نعتبر المؤسسة «الكبيرة» بإيراد ≈ ${money(CASE_REF)}).`,`<b>Scaled:</b> the same ranges multiplied by company revenue ÷ ${money(CASE_REF)} (a "large" organization is taken as ≈ ${money(CASE_REF)} revenue).`)}</li>
+    <li>${L("الشريط = P10–P90، والخط الرفيع = P99، والمستطيل البرتقالي = الخسارة المنشورة (مقياس لوغاريتمي).","Bar = P10–P90, thin line = P99, orange block = published loss (log scale).")}</li>
+   </ul></div>
+  <div class="card"><h3><span class="ic">${ICO("target")}</span>${L("النتيجة","Result")}</h3>
+   <div class="hist-k" style="grid-template-columns:1fr 1fr"><div><span>${L("الافتراضي","Default")}</span><b>${S_.def}/${S_.n}</b></div><div><span>${L("المُعايَر","Scaled")}</span><b>${S_.scl}/${S_.n}</b></div></div>
+   <p class="small" style="margin:8px 0 0">${L(`حوادث وقعت بين المئين 5 و99. الخلاصة: نطاقات المحرك الافتراضية مناسبة للمؤسسات الصغيرة والمتوسطة، أما الشركات الكبرى فيجب معايرة نطاقات الخسارة بحجمها، وحوادث الاحتيال المالي الكبيرة (BEC) تحتاج حداً أعلى يساوي أكبر تحويل ممكن.`,`Incidents that fall between the 5th and 99th percentile. Takeaway: the default ranges suit small and mid-size organizations; very large companies need loss ranges calibrated to their size, and large wire-fraud (BEC) cases need an upper bound equal to the largest possible transfer.`)}</p></div>
+ </div>
+ <div class="grid g2" style="margin-top:14px">${S_.rows.map(row).join("")}</div>
+ <div class="note i" style="margin-top:14px">${ICO("alert")} ${L("الأرقام المنشورة تقديرات الشركات أو مبالغ غرامات وتسويات، ولا تشمل دائماً كل التكاليف. المقارنة لأغراض تعليمية للتحقق من معقولية النموذج، وليست تدقيقاً مالياً.","Published figures are company estimates or penalty/settlement amounts and do not always include every cost. The comparison is educational, to check the model's plausibility; it is not a financial audit.")}</div>`;
+ $$("[data-case]").forEach(b=>b.onclick=()=>loadCase(b.dataset.case));
+}
+function loadCase(id){
+ const c=CASES.find(x=>x.id===id);if(!c)return;const k=c.rev/CASE_REF;
+ S.org.size="large";S.org.appetite=Math.round(SIZE.large.app*k/1e6)*1e6;S.preset=-1;
+ S.scen.text=L(`دراسة حالة (${c.year}) — ${c.n}: ${c.what[0]}`,`Case study (${c.year}) — ${c.nE}: ${c.what[1]}`);S.scen.type=c.type;
+ Object.assign(S.asset,{name:N(c,"n"),revDay:Math.round(c.rev/365),regulated:true,internet:true});delete S.asset.nameE;
+ applyScenarioDefaults(c.type);
+ S.fair.pl=S.fair.pl.map(v=>Math.round(v*k/1000)*1000);S.fair.sl=S.fair.sl.map(v=>Math.round(v*k/1000)*1000);
+ S.chosen=null;recompute(true);save();location.hash="fair";
+ toast(L(`حُمّلت حالة ${c.n} بنطاقات معايَرة ×${k.toFixed(1)}`,`Loaded ${c.nE} with ranges scaled ×${k.toFixed(1)}`));
 }
 
 /* ===================== Init ===================== */
