@@ -732,7 +732,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
   </nav>
   <div class="side-foot">
     <button class="btn install" id="btnInstall" type="button" hidden><span data-i="phone"></span><span class="lb" data-en="Install app">تثبيت التطبيق</span></button>
-    <div class="side-credit"><span data-i="grad"></span><span class="lb" data-en="Ather Bilal Mohammed">أثير بلال محمد</span></div>
+    
     <button class="btn ghost sm collapse" id="btnCollapse" type="button" aria-label="Collapse sidebar"><span data-i="sidebar"></span><span class="lb" data-en="Collapse">طيّ القائمة</span></button>
   </div>
 </aside>
@@ -1071,7 +1071,7 @@ body.rail .ws-btn{width:52px;justify-content:center;padding-inline:0}body.rail .
 </main>
 
 <footer class="site">
-  <div class="credit"><span data-i="grad"></span><span data-en="Prepared by student &lt;b&gt;Ather Bilal Mohammed&lt;/b&gt;">تم إعداده بواسطة الطالب <b>أثير بلال محمد</b></span></div>
+  
   <div class="links"><a href="https://github.com/atherbilal70-sketch/cyber-decision-engine" target="_blank" rel="noopener"><span data-i="code"></span>GitHub</a><a href="#" id="lnkTour"><span data-i="help"></span><span data-en="Guide">دليل الاستخدام</span></a><a href="#" id="lnkReport"><span data-i="printer"></span><span data-en="Executive report">التقرير التنفيذي</span></a></div>
   <div class="disc" data-en="Figures are probabilistic modelling estimates for decision support, not certain forecasts · Methodology based on Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · v6.1">الأرقام تقديرات نمذجة احتمالية لدعم القرار وليست تنبؤات مؤكدة · المنهجية مستندة إلى كتاب Rational Cybersecurity for Business (Dan Blum, Apress 2020, CC BY 4.0) · الإصدار 6.1</div>
 </footer>
@@ -2376,7 +2376,7 @@ function buildReport(){
  <div class="pb"></div>
  ${sec(_rptNo,L("ملحق: مذكرة القرار","Appendix: decision memo"))}
  <div class="memo">${memoText()}</div>
- <div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني v6.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.1 — probabilistic estimates for decision support")}</span></div>
+ <div class="foot"><span>${L("محرك القرارات للأمن السيبراني v6.1 — تقديرات نمذجة احتمالية لدعم القرار","Cybersecurity Decision Engine v6.1 — probabilistic estimates for decision support")}</span></div>
  </div>`;
 }
 let _rptNo=8;
@@ -2415,7 +2415,7 @@ function tourSlides(){return [
  ["funnel",L("٢. صف المشكلة واضغط «تحليل»","2. Describe the issue, press “Analyze”"),L("اكتب السيناريو أو اختر واحداً جاهزاً، وعبّئ معلومات الأصل، ثم اضغط زر التحليل في الأعلى.","Write a scenario or pick a ready one, fill in the asset details, then press the Analyze button at the top.")],
  ["calc",L("٣. اقرأ الأرقام وقرّر","3. Read the numbers & decide"),L("لوحة القيادة تعرض القرار الموصى به ومؤشر الخطر مقابل الشهية. عدّل الضوابط في تبويب المعالجة وراقب تغيّر الخسارة والعائد فوراً.","The dashboard shows the recommended decision and risk vs appetite. Adjust controls in Treatment and watch loss and ROI update instantly.")],
  ["phone",L("٤. تطبيق على جهازك","4. An app on your device"),L("ثبّته على الهاتف أو الحاسوب من زر «تثبيت التطبيق» ليعمل حتى دون إنترنت. اضغط <b>Ctrl K</b> لفتح لوحة الأوامر والانتقال لأي مكان، واسحب «خريطة المخاطر ثلاثية الأبعاد» لتدويرها.","Install it on your phone or computer with “Install app” so it works even offline. Press <b>Ctrl K</b> for the command palette to jump anywhere, and drag the “3D risk map” to rotate it.")],
- ["printer",L("٥. اطبع التقرير وشارك الخطة","5. Print the report, share the plan"),L("أنشئ تقريراً تنفيذياً جاهزاً لمجلس الإدارة بضغطة واحدة، واحفظ السيناريوهات في المحفظة لمقارنتها.<br><br><b style='color:#f5c66b'>تم إعداده بواسطة الطالب أثير بلال محمد</b>","Generate a board-ready executive report in one click, and save scenarios to the portfolio to compare them.<br><br><b style='color:#f5c66b'>Prepared by student Ather Bilal Mohammed</b>")]
+ ["printer",L("٥. اطبع التقرير وشارك الخطة","5. Print the report, share the plan"),L("أنشئ تقريراً تنفيذياً جاهزاً لمجلس الإدارة بضغطة واحدة، واحفظ السيناريوهات في المحفظة لمقارنتها.","Generate a board-ready executive report in one click, and save scenarios to the portfolio to compare them.")]
 ];}
 function renderTour(){
  const sl=tourSlides(),[ic,t,d]=sl[_tour];
@@ -3471,14 +3471,14 @@ const SVC=[
   d:[["نموذج الحوكمة وهرم السياسات","Governance model and policy pyramid"],["خطة 90 يوماً ومتابعة التنفيذ","90-day plan and execution tracking"],["تقرير ربع سنوي للمجلس بتطور الوضع","Quarterly board report on posture trend"]],u:"overview"}
 ];
 function ensureSvc(){if(!S.svc||!Array.isArray(S.svc.sel))S.svc={sel:["ext","vm","crq"],p:{},a:{}};}
-function docShell(inner){return `<div class="rpt" dir="${RTL()?"rtl":"ltr"}" lang="${LANG}">${inner}<div class="foot"><span class="credit">${L("تم إعداده بواسطة الطالب أثير بلال محمد","Prepared by student Ather Bilal Mohammed")}</span><span>${L("محرك القرارات للأمن السيبراني","Cybersecurity Decision Engine")} · ${todayStr()}</span></div></div>`;}
+function docShell(inner){return `<div class="rpt" dir="${RTL()?"rtl":"ltr"}" lang="${LANG}">${inner}<div class="foot"><span>${L("محرك القرارات للأمن السيبراني","Cybersecurity Decision Engine")} · ${todayStr()}</span></div></div>`;}
 function showDoc(html,name){_rptHTML=html;_rptName=name;$("#rpBody").innerHTML=`<style>${RPT_CSS}</style>`+html;$("#rpPrint").style.display=IN_CLAUDE?"none":"";$("#rpPdf").hidden=!(window.desktop&&window.desktop.pdf);$("#rpPdf").onclick=reportPDF;$("#reportView").classList.add("on");$("#reportView").scrollTop=0;}
 const lines=t=>String(t||"").split(/\n+/).map(x=>x.trim()).filter(Boolean);
 function buildProposal(){
  ensureSvc();const p=S.svc.p,sel=SVC.filter(s=>S.svc.sel.includes(s.id)),sec=(n,t)=>`<h2><span class="no">${n}</span>${t}</h2>`;
  const client=p.client||S.org.name,scope=lines(p.scope);
  return docShell(`<div class="cover"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">${L("عرض خدمات — سري","SERVICE PROPOSAL — CONFIDENTIAL")}</div><h1>${L("عرض خدمات الأمن السيبراني","Cybersecurity Services Proposal")}</h1><div class="sub">${esc(client)}</div>
-  <div class="meta"><span>${L("مقدَّم إلى","Prepared for")}: <b>${esc(p.contact||"—")}</b></span><span>${L("مقدَّم من","Prepared by")}: <b>${esc(p.consultant||L("أثير بلال محمد","Ather Bilal Mohammed"))}</b></span><span>${L("التاريخ","Date")}: <b>${todayStr()}</b></span></div></div>
+  <div class="meta"><span>${L("مقدَّم إلى","Prepared for")}: <b>${esc(p.contact||"—")}</b></span><span>${L("مقدَّم من","Prepared by")}: <b>${esc(p.consultant||"—")}</b></span><span>${L("التاريخ","Date")}: <b>${todayStr()}</b></span></div></div>
   ${sec(1,L("السياق","Context"))}<p>${L(`مؤسسة ${esc(client)} تعمل في قطاع ${P(SECTOR[S.org.sector])}. الأطر التنظيمية المرجّح انطباقها: ${R.compl.join("، ")||"ISO 27001"}. يهدف هذا العرض إلى تحويل الأمن السيبراني إلى أرقام وقرارات وخطة عمل قابلة للمتابعة.`,`${esc(client)} operates in ${P(SECTOR[S.org.sector])}. Frameworks likely to apply: ${R.compl.join(", ")||"ISO 27001"}. This proposal turns cybersecurity into numbers, decisions and a trackable action plan.`)}</p>
   ${sec(2,L("النطاق","Scope"))}${scope.length?`<ul>${scope.map(x=>`<li class="num" style="direction:ltr;text-align:start">${esc(x)}</li>`).join("")}</ul>`:`<p>${L("يُحدد النطاق التفصيلي في خطاب التفويض.","Detailed scope is set in the authorization letter.")}</p>`}
   ${sec(3,L("الخدمات والمخرجات","Services & deliverables"))}${sel.map(s=>`<div class="dec" style="border-color:#c7d2fe;background:#f8faff"><b style="color:#1e3a8a">${P(s.n)}</b> <span class="tagx">${P(s.w)}</span><div style="color:#475569;margin:4px 0">${P(s.p)}</div><ul style="margin:4px 0">${s.d.map(d=>`<li>${P(d)}</li>`).join("")}</ul></div>`).join("")||"—"}
@@ -3493,14 +3493,14 @@ function buildAuthLetter(){
  ensureSvc();const a=S.svc.a,sec=(n,t)=>`<h2><span class="no">${n}</span>${t}</h2>`,scope=lines(a.scope),act=a.act||{passive:true};
  const A_=[["passive",["فحص سلبي: HTTPS والشهادة والترويسات والكوكيز وسجلات DNS العامة","Passive checks: HTTPS, certificate, headers, cookies, public DNS"]],["active",["فحص نشط غير تخريبي: فحص اتصال المنافذ الشائعة، قراءة إعلانات الخدمات، اختبار بروتوكولات TLS القديمة، وطلبات GET لملفات مكشوفة معروفة","Non-destructive active checks: common-port connect check, service banners, legacy TLS test, GET requests for well-known exposed files"]],["subs",["اكتشاف النطاقات الفرعية من سجلات الشهادات العامة","Subdomain discovery from public certificate logs"]],["reports",["تحليل تقارير أدوات الفحص الداخلية التي يقدمها العميل","Analysis of internal scanner reports provided by the client"]]];
  return docShell(`<div class="cover"><div style="font-size:11px;letter-spacing:.1em;opacity:.8">${L("تفويض وقواعد اشتباك","AUTHORIZATION & RULES OF ENGAGEMENT")}</div><h1>${L("تفويض بإجراء تقييم أمني","Authorization to Perform a Security Assessment")}</h1><div class="sub">${esc(a.client||S.org.name)}</div></div>
-  <p>${L(`تُقر ${esc(a.client||S.org.name)} («الجهة») بأنها تملك الأصول المذكورة أدناه أو تملك صلاحية التفويض بشأنها، وتفوّض ${esc(a.consultant||"أثير بلال محمد")} («المقيّم») بإجراء الأنشطة المحددة في هذا الخطاب فقط، خلال الفترة المحددة.`,`${esc(a.client||S.org.name)} (“the Organization”) confirms it owns, or is entitled to authorize testing of, the assets listed below, and authorizes ${esc(a.consultant||"Ather Bilal Mohammed")} (“the Assessor”) to perform only the activities stated in this letter, within the stated period.`)}</p>
+  <p>${L(`تُقر ${esc(a.client||S.org.name)} («الجهة») بأنها تملك الأصول المذكورة أدناه أو تملك صلاحية التفويض بشأنها، وتفوّض ${esc(a.consultant||"المقيّم")} («المقيّم») بإجراء الأنشطة المحددة في هذا الخطاب فقط، خلال الفترة المحددة.`,`${esc(a.client||S.org.name)} (“the Organization”) confirms it owns, or is entitled to authorize testing of, the assets listed below, and authorizes ${esc(a.consultant||"the Assessor")} (“the Assessor”) to perform only the activities stated in this letter, within the stated period.`)}</p>
   ${sec(1,L("الأصول المشمولة","Assets in scope"))}${scope.length?`<ul>${scope.map(x=>`<li class="num" style="direction:ltr;text-align:start">${esc(x)}</li>`).join("")}</ul>`:"<p>—</p>"}
   ${lines(a.excl).length?`<p><b>${L("مستثنى من النطاق:","Out of scope:")}</b></p><ul>${lines(a.excl).map(x=>`<li class="num" style="direction:ltr;text-align:start">${esc(x)}</li>`).join("")}</ul>`:""}
   ${sec(2,L("الأنشطة المسموحة","Permitted activities"))}<ul>${A_.filter(([k])=>act[k]).map(([,t])=>`<li>✓ ${P(t)}</li>`).join("")}</ul>
   ${sec(3,L("الأنشطة غير المسموحة","Prohibited activities"))}<ul><li>${L("استغلال الثغرات أو محاولة الدخول بكلمات مرور (تخمين/حشو).","Exploiting vulnerabilities or attempting logins (guessing / credential stuffing).")}</li><li>${L("أي اختبار يعطّل الخدمة (DoS) أو يعدّل البيانات.","Any test that disrupts service (DoS) or modifies data.")}</li><li>${L("الهندسة الاجتماعية للموظفين ما لم تُذكر صراحةً.","Social engineering of staff unless explicitly listed.")}</li><li>${L("نسخ أو الاحتفاظ بأي بيانات شخصية أو سرية يُعثر عليها.","Copying or retaining any personal or confidential data encountered.")}</li></ul>
   ${sec(4,L("الفترة وجهات الاتصال","Window & contacts"))}<table><tr><th>${L("من","From")}</th><td class="num">${esc(a.from||todayStr())}</td><th>${L("إلى","To")}</th><td class="num">${esc(a.to||addDays(30))}</td></tr><tr><th>${L("الأوقات المسموحة","Permitted hours")}</th><td colspan="3">${esc(a.hours||L("أي وقت، مع إيقاف فوري عند طلب الجهة","Any time; stop immediately on the Organization's request"))}</td></tr><tr><th>${L("جهة اتصال الطوارئ","Emergency contact")}</th><td colspan="3">${esc(a.emergency||"—")}</td></tr></table>
   ${sec(5,L("التعامل مع النتائج","Handling of results"))}<p>${L("تُسلَّم النتائج للجهة فقط وتُعامل بسرية. يُبلَّغ فوراً عن أي ثغرة حرجة أو مؤشر اختراق قائم. يتوقف المقيّم فوراً إذا لاحظ تأثيراً على الخدمة.","Results are delivered to the Organization only and kept confidential. Any critical vulnerability or sign of an active compromise is reported immediately. The Assessor stops at once if any service impact is observed.")}</p>
-  <table><tr><th>${L("عن الجهة (المفوِّض)","For the Organization (authorizer)")}</th><th>${L("المقيّم","Assessor")}</th></tr><tr><td style="height:80px">${esc(a.signer||"")}<br>${esc(a.title||"")}<br>${L("التوقيع والتاريخ والختم","Signature, date, stamp")}</td><td>${esc(a.consultant||L("أثير بلال محمد","Ather Bilal Mohammed"))}<br>${L("التوقيع والتاريخ","Signature, date")}</td></tr></table>
+  <table><tr><th>${L("عن الجهة (المفوِّض)","For the Organization (authorizer)")}</th><th>${L("المقيّم","Assessor")}</th></tr><tr><td style="height:80px">${esc(a.signer||"")}<br>${esc(a.title||"")}<br>${L("التوقيع والتاريخ والختم","Signature, date, stamp")}</td><td>${esc(a.consultant||"—")}<br>${L("التوقيع والتاريخ","Signature, date")}</td></tr></table>
   <p style="font-size:11px;color:#64748b">${L("نموذج إرشادي وليس استشارة قانونية — يُنصح بمراجعته مع المستشار القانوني للجهة.","Template for guidance, not legal advice — have it reviewed by the Organization's legal counsel.")}</p>`);
 }
 function renderServices(){
@@ -3512,12 +3512,12 @@ function renderServices(){
  <div class="grid g2" style="margin-top:14px">
   <div class="card"><h3><span class="ic">${ICO("handshake")}</span>${L("عرض خدمات للعميل","Client proposal")}</h3>
    <label class="f"><span>${L("اسم العميل","Client name")}</span><input type="text" data-sp="client" value="${esc(p.client||S.org.name)}"></label>
-   <div class="grid g2" style="gap:8px"><label class="f"><span>${L("مقدَّم إلى (الاسم/المنصب)","Attention of (name/title)")}</span><input type="text" data-sp="contact" value="${esc(p.contact||"")}"></label><label class="f"><span>${L("مقدّم الخدمة","Provider")}</span><input type="text" data-sp="consultant" value="${esc(p.consultant||L("أثير بلال محمد","Ather Bilal Mohammed"))}"></label></div>
+   <div class="grid g2" style="gap:8px"><label class="f"><span>${L("مقدَّم إلى (الاسم/المنصب)","Attention of (name/title)")}</span><input type="text" data-sp="contact" value="${esc(p.contact||"")}"></label><label class="f"><span>${L("مقدّم الخدمة","Provider")}</span><input type="text" data-sp="consultant" value="${esc(p.consultant||"—")}"></label></div>
    <label class="f"><span>${L("النطاق (سطر لكل نطاق أو نظام)","Scope (one domain or system per line)")}</span><textarea data-sp="scope" style="min-height:70px" dir="ltr">${esc(p.scope||"")}</textarea></label>
    <label class="f"><span>${L("الأتعاب (اختياري)","Fees (optional)")}</span><input type="text" data-sp="fees" value="${esc(p.fees||"")}"></label>
    <button class="btn pri" id="svcProp" style="width:100%;justify-content:center">${ICO("file")}${L("أنشئ عرض الخدمات","Generate proposal")} (${sv.sel.length})</button></div>
   <div class="card"><h3><span class="ic">${ICO("stamp")}</span>${L("خطاب تفويض بالفحص","Scan authorization letter")}</h3>
-   <div class="grid g2" style="gap:8px"><label class="f"><span>${L("الجهة","Organization")}</span><input type="text" data-sa="client" value="${esc(a.client||S.org.name)}"></label><label class="f"><span>${L("المقيّم","Assessor")}</span><input type="text" data-sa="consultant" value="${esc(a.consultant||L("أثير بلال محمد","Ather Bilal Mohammed"))}"></label>
+   <div class="grid g2" style="gap:8px"><label class="f"><span>${L("الجهة","Organization")}</span><input type="text" data-sa="client" value="${esc(a.client||S.org.name)}"></label><label class="f"><span>${L("المقيّم","Assessor")}</span><input type="text" data-sa="consultant" value="${esc(a.consultant||"—")}"></label>
    <label class="f"><span>${L("اسم المفوِّض","Authorizer name")}</span><input type="text" data-sa="signer" value="${esc(a.signer||"")}"></label><label class="f"><span>${L("منصبه","Title")}</span><input type="text" data-sa="title" value="${esc(a.title||"")}"></label></div>
    <label class="f"><span>${L("الأصول المشمولة (سطر لكل نطاق/عنوان)","Assets in scope (one per line)")}</span><textarea data-sa="scope" style="min-height:60px" dir="ltr">${esc(a.scope||S.scan?.targets?.map(t=>t.raw?t.raw.domain:t.domain).join("\n")||"")}</textarea></label>
    <label class="f"><span>${L("مستثنى (اختياري)","Exclusions (optional)")}</span><textarea data-sa="excl" style="min-height:44px" dir="ltr">${esc(a.excl||"")}</textarea></label>

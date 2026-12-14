@@ -29,7 +29,7 @@ exports.default = async function afterPack(ctx) {
   vi.setStringValues({ lang, codepage: cp }, {
     FileDescription: pkg.productName,
     ProductName: pkg.productName,
-    CompanyName: "Ather Bilal Mohammed",
+    CompanyName: pkg.productName,
     LegalCopyright: ctx.packager.config.copyright || "",
     InternalName: pkg.productName,
     OriginalFilename: `${pkg.productFilename}.exe`,
